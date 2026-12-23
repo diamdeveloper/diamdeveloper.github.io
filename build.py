@@ -676,8 +676,9 @@ def main() -> int:
 
     copy_static_assets()
 
-    # GitHub Pages custom domain
+    # GitHub Pages custom domain + skip Jekyll processing
     (OUT / "CNAME").write_text("developer.diamsystems.co.uk\n", encoding="utf-8")
+    (OUT / ".nojekyll").write_text("", encoding="utf-8")
 
     print(f"Built {len(pages)} documentation pages into {OUT}")
     return 0
