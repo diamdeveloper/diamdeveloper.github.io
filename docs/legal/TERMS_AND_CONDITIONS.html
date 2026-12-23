@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>diamOS™ Terms and Conditions — diam Systems Developer</title>
+<meta name="description" content="diamOS™ Terms and Conditions — Legal — diam Systems developer documentation">
+<link rel="icon" type="image/png" href="../images/favicon.png">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="../assets/docs.css">
+<script>
+    (function() {
+        if (localStorage.getItem('diam_dark_mode') === '1') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#111111');
+        }
+    })();
+</script>
+</head>
+<body>
+<header class="docs-header">
+    <button type="button" class="docs-nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <a class="docs-header__logo" href="../index.html">
+        <img src="../images/star.png" alt="diam Systems">
+        <span>developer</span>
+        <span class="docs-header__domain">diamsystems.co.uk</span>
+    </a>
+    <span class="docs-header__spacer"></span>
+    <a class="docs-header__link" href="https://diamsystems.co.uk">diamsystems.co.uk</a>
+    <button type="button" class="docs-header__btn" id="theme-toggle" aria-label="Toggle dark mode">
+        <svg id="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <svg id="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    </button>
+</header>
+<div class="docs-shell">
+<nav class="docs-nav" id="docs-nav" aria-label="Documentation">
+<div class="docs-nav__section"><span class="docs-nav__label">Getting started</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../developing-apps.html">Developing for diamOS</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Tutorials</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../tutorials/hello-world.html">Tutorial: Hello World Driver</a></li>
+<li><a class="docs-nav__link" href="../tutorials/filesystem-driver.html">Tutorial: User-Space Filesystem Driver</a></li>
+<li><a class="docs-nav__link" href="../tutorials/block-encryption.html">Tutorial: Block Encryption Driver</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Era</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../era/overview.html">Era — language overview</a></li>
+<li><a class="docs-nav__link" href="../era/backstage.html">Backstage API reference</a></li>
+<li><a class="docs-nav__link" href="../era/language.html">Era language reference</a></li>
+<li><a class="docs-nav__link" href="../era/systemstarter.html">SystemStarter — service management for Era daemons</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">DriverKit</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../driverkit/getting-started.html">Getting Started with DriverKit</a></li>
+<li><a class="docs-nav__link" href="../driverkit/DKDictionary.html">DKDictionary — Property Dictionary</a></li>
+<li><a class="docs-nav__link" href="../driverkit/DKObject.html">DKObject — Reference-Counted Base Class</a></li>
+<li><a class="docs-nav__link" href="../driverkit/DKService.html">DKService — Base Driver Class</a></li>
+<li><a class="docs-nav__link" href="../driverkit/DKWorkLoop.html">DKWorkLoop — Event Dispatch Loop</a></li>
+<li><a class="docs-nav__link" href="../driverkit/logging.html">Logging</a></li>
+<li><a class="docs-nav__link" href="../driverkit/registration.html">Driver Registration</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Portal</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../portal/overview.html">Portal Overview</a></li>
+<li><a class="docs-nav__link" href="../portal/api-libportal.html">libportal API Reference</a></li>
+<li><a class="docs-nav__link" href="../portal/api-portal-h.html">portal.h API Reference</a></li>
+<li><a class="docs-nav__link" href="../portal/capabilities.html">Capability System</a></li>
+<li><a class="docs-nav__link" href="../portal/priority.html">Priority &amp; QoS</a></li>
+<li><a class="docs-nav__link" href="../portal/wire-protocol.html">Wire Protocol</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Shims</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../shims/overview.html">Kernel Shims Overview</a></li>
+<li><a class="docs-nav__link" href="../shims/blk.html">portal_blk — Block Device Shim</a></li>
+<li><a class="docs-nav__link" href="../shims/input.html">portal_input — Input Device Shim</a></li>
+<li><a class="docs-nav__link" href="../shims/net.html">portal_net — Network Shim</a></li>
+<li><a class="docs-nav__link" href="../shims/vfs.html">portal_vfs — Filesystem Shim</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">diamFS</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../diamfs/api.html">diamFS API</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">diamOS Server</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../server/backup.html">diamOS™ Server — backups with diambackup</a></li>
+<li><a class="docs-nav__link" href="../server/console.html">diamOS™ Console — administrator guide</a></li>
+<li><a class="docs-nav__link" href="../server/directory.html">diamOS™ Server — directory services</a></li>
+<li><a class="docs-nav__link" href="../server/first-boot.html">diamOS™ Server — your first 10 minutes</a></li>
+<li><a class="docs-nav__link" href="../server/hardening.html">diamOS™ Server — hardening checklist</a></li>
+<li><a class="docs-nav__link" href="../server/high-availability.html">diamOS™ Server — high availability</a></li>
+<li><a class="docs-nav__link" href="../server/monitoring.html">diamOS™ Server — monitoring</a></li>
+<li><a class="docs-nav__link" href="../server/remote-access.html">diamOS™ Server — remote access &amp; VPN</a></li>
+<li><a class="docs-nav__link" href="../server/roles.html">diamOS™ Server — role catalog</a></li>
+<li><a class="docs-nav__link" href="../server/storage.html">diamOS™ Server — storage guide</a></li>
+<li><a class="docs-nav__link" href="../server/upgrades.html">diamOS™ Server — system updates &amp; rollback</a></li>
+<li><a class="docs-nav__link" href="../server/virtualization.html">diamOS™ Server — virtualization</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Updates</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../updates/channels.html">Update channels</a></li>
+<li><a class="docs-nav__link" href="../updates/format.html">Update Bundle Format</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Whitepaper</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../whitepaper/whitepaper.html">diamOS™ Bloom — Core Technologies Overview</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Legal</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link is-active" href="../legal/TERMS_AND_CONDITIONS.html">diamOS™ Terms and Conditions</a></li>
+</ul></div>
+</nav>
+<div class="docs-nav-backdrop" id="nav-backdrop"></div>
+<main class="docs-article">
+<div class="docs-breadcrumb"><a href="../index.html">Docs</a><span class="docs-breadcrumb__sep">/</span><a href="../index.html#legal">Legal</a><span class="docs-breadcrumb__sep">/</span>diamOS™ Terms and Conditions</div>
+<article class="prose">
+<h1 id="diamos-terms-and-conditions">diamOS™ Terms and Conditions</h1>
+<p><strong>diam Systems™ Ltd</strong><br>
+Registered in the United Kingdom<br>
+Last Updated: May 2026</p>
+<hr>
+<h2 id="english">English</h2>
+<h3 id="1-acceptance-of-terms">1. Acceptance of Terms</h3>
+<p>By installing, downloading, or using diamOS™ Bloom (the &quot;Software&quot;), you agree to be bound by these Terms and Conditions (&quot;Terms&quot;). If you do not agree to these Terms, do not use the Software.</p>
+<h3 id="2-license-grant">2. License Grant</h3>
+<p>diam Systems Ltd grants you a personal, non-exclusive, non-transferable license to use diamOS Bloom on devices you own or control. The Software is protected by copyright laws and international treaties.</p>
+<h3 id="3-proprietary-rights">3. Proprietary Rights</h3>
+<p>diamOS Bloom is proprietary software owned by diam Systems Ltd. All rights, title, and interest in and to the Software remain with diam Systems Ltd. Some components of the Software may be open source and are subject to their respective licenses, which can be found on our website.</p>
+<h3 id="4-cloud-services">4. Cloud Services</h3>
+<p>diamOS includes cloud integration features that automatically version your documents using git technology, encrypt them, and securely transmit them to our cloud servers. By using these features, you agree to:</p>
+<ul>
+<li>Store only content you have the right to store</li>
+<li>Maintain the security of your account credentials</li>
+<li>Understand that encrypted data is stored on our servers</li>
+</ul>
+<h3 id="5-app-store-and-third-party-applications">5. App Store and Third-Party Applications</h3>
+<p>diamOS includes an app store that provides access to applications, including open source software. Third-party applications are provided by their respective developers and are not owned or controlled by diam Systems Ltd. We are not responsible for the content, functionality, or privacy practices of third-party applications.</p>
+<h3 id="6-user-responsibilities">6. User Responsibilities</h3>
+<p>You agree to use the Software only for lawful purposes and in accordance with these Terms. You are responsible for maintaining the confidentiality of your account information and for all activities that occur under your account. You must not:</p>
+<ul>
+<li>Use the Software for any illegal purpose</li>
+<li>Attempt to reverse engineer, decompile, or disassemble the Software</li>
+<li>Remove or modify any proprietary notices on the Software</li>
+<li>Distribute copies of the Software to others</li>
+<li>Exploit vulnerabilities in the Software</li>
+</ul>
+<h3 id="7-updates-and-modifications">7. Updates and Modifications</h3>
+<p>diam Systems Ltd may automatically update the Software to improve functionality, security, or add new features. These updates are installed automatically to ensure you have the latest version. You may disable automatic updates, but this may affect functionality and security.</p>
+<h3 id="8-disclaimer-of-warranties">8. Disclaimer of Warranties</h3>
+<p>THE SOFTWARE IS PROVIDED &quot;AS IS&quot; WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL DIAM SYSTEMS LTD BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p>
+<h3 id="9-limitation-of-liability">9. Limitation of Liability</h3>
+<p>TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, DIAM SYSTEMS LTD SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, INCLUDING WITHOUT LIMITATION, LOSS OF PROFITS, DATA, USE, GOODWILL, OR OTHER INTANGIBLE LOSSES, RESULTING FROM YOUR USE OF THE SOFTWARE.</p>
+<h3 id="10-privacy">10. Privacy</h3>
+<p>Your privacy is important to us. We collect minimal data necessary to provide and improve our services. We do not sell your personal data to third parties. A detailed Privacy Policy will be provided separately.</p>
+<h3 id="11-termination">11. Termination</h3>
+<p>diam Systems Ltd may terminate or suspend your access to the Software at any time, with or without cause, with or without notice.</p>
+<h3 id="12-governing-law">12. Governing Law</h3>
+<p>These Terms shall be governed by and construed in accordance with the laws of England and Wales. Any disputes arising under these Terms shall be subject to the exclusive jurisdiction of the courts of England and Wales.</p>
+<h3 id="13-changes-to-terms">13. Changes to Terms</h3>
+<p>diam Systems Ltd reserves the right to modify these Terms at any time. Continued use of the Software after such modifications constitutes your acceptance of the new Terms.</p>
+<h3 id="14-contact-information">14. Contact Information</h3>
+<p>For questions about these Terms, please contact:<br>
+diam Systems Ltd<br>
+United Kingdom<br>
+Email: legal@diamos.com</p>
+<hr>
+<h2 id="persian-iran">فارسی (Persian - Iran)</h2>
+<h3 id="section">۱. پذیرش شرایط</h3>
+<p>با نصب، دانلود یا استفاده از diamOS Bloom (&quot;نرم‌افزار&quot;)، شما موافقت می‌کنید که تحت این شرایط و ضوابط (&quot;شرایط&quot;) قرار بگیرید. اگر با این شرایط موافق نیستید، از نرم‌افزار استفاده نکنید.</p>
+<h3 id="section-2">۲. اعطای مجوز</h3>
+<p>شرکت diam Systems Ltd به شما یک مجوز شخصی، انحصاری و غیرقابل انتقال برای استفاده از diamOS Bloom در دستگاه‌هایی که مالک یا کنترل آن‌ها هستید، اعطا می‌کند. نرم‌افزار توسط قوانین کپی‌رایت و معاهدات بین‌المللی محافظت می‌شود.</p>
+<h3 id="section-3">۳. حقوق اختصاصی</h3>
+<p>diamOS Bloom نرم‌افزار اختصاصی متعلق به شرکت diam Systems Ltd است. تمام حقوق، عنوان و علاقه در و به نرم‌افزار با شرکت diam Systems Ltd باقی می‌ماند. برخی از اجزای نرم‌افزار ممکن است متن‌باز باشند و تحت مجوزهای مربوطه خود قرار دارند که می‌توانید در وب‌سایت ما پیدا کنید.</p>
+<h3 id="section-4">۴. خدمات ابری</h3>
+<p>diamOS شامل ویژگی‌های یکپارچه‌سازی ابری است که به طور خودکار اسناد شما را با استفاده از تکنولوژی git نسخه‌بندی می‌کند، آنها را رمزگذاری کرده و به طور ایمن به سرورهای ابری ما منتقل می‌کند. با استفاده از این ویژگی‌ها، شما موافقت می‌کنید که:</p>
+<ul>
+<li>فقط محتوایی را ذخیره کنید که حق ذخیره آن را دارید</li>
+<li>امنیت اعتبارنامه‌های حساب خود را حفظ کنید</li>
+<li>درک کنید که داده‌های رمزگذاری شده در سرورهای ما ذخیره می‌شوند</li>
+</ul>
+<h3 id="section-5">۵. فروشگاه برنامه و برنامه‌های شخص ثالث</h3>
+<p>diamOS شامل یک فروشگاه برنامه است که دسترسی به برنامه‌ها، از جمله نرم‌افزارهای متن‌باز را فراهم می‌کند. برنامه‌های شخص ثالث توسط توسعه‌دهندگان مربوطه ارائه می‌شوند و تحت مالکیت یا کنترل شرکت diam Systems Ltd نیستند. ما مسئول محتوا، عملکرد یا شیوه‌های حریم خصوصی برنامه‌های شخص ثالث نیستیم.</p>
+<h3 id="section-6">۶. مسئولیت‌های کاربر</h3>
+<p>شما موافقت می‌کنید که نرم‌افزار را فقط برای اهداف قانونی و مطابق با این شرایط استفاده کنید. شما مسئول حفظ محرمانگی اطلاعات حساب خود و تمام فعالیت‌هایی که تحت حساب شما انجام می‌شود هستید. شما نباید:</p>
+<ul>
+<li>از نرم‌افزار برای هیچ هدف غیرقانونی استفاده کنید</li>
+<li>سعی در مهندسی معکوس، دیکامپایل یا دیاسمبل نرم‌افزار داشته باشید</li>
+<li>هرگونه اعلان اختصاصی را از نرم‌افزار حذف یا تغییر دهید</li>
+<li>نسخه‌هایی از نرم‌افزار را به دیگران توزیع کنید</li>
+<li>از آسیب‌پذیری‌های نرم‌افزار سوءاستفاده کنید</li>
+</ul>
+<h3 id="section-7">۷. به‌روزرسانی‌ها و اصلاحات</h3>
+<p>شرکت diam Systems Ltd ممکن است نرم‌افزار را به طور خودکار به‌روزرسانی کند تا عملکرد، امنیت را بهبود بخشد یا ویژگی‌های جدید اضافه کند. این به‌روزرسانی‌ها به طور خودکار نصب می‌شوند تا اطمینان حاصل شود که شما آخرین نسخه را دارید. شما می‌توانید به‌روزرسانی‌های خودکار را غیرفعال کنید، اما این ممکن است بر عملکرد و امنیت تأثیر بگذارد.</p>
+<h3 id="section-8">۸. سلب ضمانت‌ها</h3>
+<p>نرم‌افزار &quot;همان‌طور که هست&quot; بدون هیچ نوع ضمانت، صریح یا ضمنی، از جمله اما نه محدود به ضمانت‌های قابلیت فروش، تناسب برای یک هدف خاص و عدم نقض، ارائه می‌شود. در هیچ موردی شرکت diam Systems Ltd مسئول هیچ ادعا، خسارت یا مسئولیت دیگری نخواهد بود، چه در یک اقدام قراردادی، جرمی یا غیره، که از استفاده از نرم‌افزار ناشی شود.</p>
+<h3 id="section-9">۹. محدودیت مسئولیت</h3>
+<p>تا حداکثر حد مجاز توسط قانون قابل اجرا، شرکت diam Systems Ltd مسئول هیچ خسارت غیرمستقیم، تصادفی، خاص، ناشی از یا تنبیهی، از جمله اما نه محدود به از دست دادن سود، داده، استفاده، حسن نیت یا سایر زیان‌های ناملموس ناشی از استفاده شما از نرم‌افزار نخواهد بود.</p>
+<h3 id="section-10">۱۰. حریم خصوصی</h3>
+<p>حریم خصوصی شما برای ما مهم است. ما حداقل داده‌های لازم برای ارائه و بهبود خدمات خود را جمع‌آوری می‌کنیم. ما داده‌های شخصی شما را به اشخاص ثالث نمی‌فروشیم. یک سیاست حریم خصوصی تفصیلی به طور جداگانه ارائه خواهد شد.</p>
+<h3 id="section-11">۱۱. خاتمه</h3>
+<p>شرکت diam Systems Ltd ممکن است دسترسی شما به نرم‌افزار را در هر زمان، با یا بدون دلیل، با یا بدون اطلاع قبلی خاتمه یا تعلیق کند.</p>
+<h3 id="section-12">۱۲. قانون حاکم</h3>
+<p>این شرایط توسط و تفسیر طبق قوانین انگلستان و ولز حاکم خواهد بود. هرگونه اختلاف ناشی از این شرایط تحت صلاحیت انحصاری دادگاه‌های انگلستان و ولز خواهد بود.</p>
+<h3 id="section-13">۱۳. تغییرات در شرایط</h3>
+<p>شرکت diam Systems Ltd حق اصلاح این شرایط را در هر زمان محفوظ می‌دارد. ادامه استفاده از نرم‌افزار پس از چنین اصلاحاتی، پذیرش شما از شرایط جدید را نشان می‌دهد.</p>
+<h3 id="section-14">۱۴. اطلاعات تماس</h3>
+<p>برای سوالات در مورد این شرایط، لطفاً تماس بگیرید:<br>
+شرکت diam Systems Ltd<br>
+بریتانیا<br>
+ایمیل: legal@diamos.com</p>
+<hr>
+<h2 id="persian-afghanistan">دری (Persian - Afghanistan)</h2>
+<h3 id="section-15">۱. پذیرش شرایط</h3>
+<p>با نصب، دانلود یا استفاده از diamOS Bloom (&quot;نرم‌افزار&quot;)، شما موافقت می‌کنید که تحت این شرایط و ضوابط (&quot;شرایط&quot;) قرار بگیرید. اگر با این شرایط موافق نیستید، از نرم‌افزار استفاده نکنید.</p>
+<h3 id="section-16">۲. اعطای مجوز</h3>
+<p>شرکت diam Systems Ltd به شما یک مجوز شخصی، انحصاری و غیرقابل انتقال برای استفاده از diamOS Bloom در دستگاه‌هایی که مالک یا کنترل آن‌ها هستید، اعطا می‌کند. نرم‌افزار توسط قوانین کپی‌رایت و معاهدات بین‌المللی محافظت می‌شود.</p>
+<h3 id="section-17">۳. حقوق اختصاصی</h3>
+<p>diamOS Bloom نرم‌افزار اختصاصی متعلق به شرکت diam Systems Ltd است. تمام حقوق، عنوان و علاقه در و به نرم‌افزار با شرکت diam Systems Ltd باقی می‌ماند. برخی از اجزای نرم‌افزار ممکن است متن‌باز باشند و تحت مجوزهای مربوطه خود قرار دارند که می‌توانید در وب‌سایت ما پیدا کنید.</p>
+<h3 id="section-18">۴. خدمات ابری</h3>
+<p>diamOS شامل ویژگی‌های یکپارچه‌سازی ابری است که به طور خودکار اسناد شما را با استفاده از تکنولوژی git نسخه‌بندی می‌کند، آنها را رمزگذاری کرده و به طور ایمن به سرورهای ابری ما منتقل می‌کند. با استفاده از این ویژگی‌ها، شما موافقت می‌کنید که:</p>
+<ul>
+<li>فقط محتوایی را ذخیره کنید که حق ذخیره آن را دارید</li>
+<li>امنیت اعتبارنامه‌های حساب خود را حفظ کنید</li>
+<li>درک کنید که داده‌های رمزگذاری شده در سرورهای ما ذخیره می‌شوند</li>
+</ul>
+<h3 id="section-19">۵. فروشگاه برنامه و برنامه‌های شخص ثالث</h3>
+<p>diamOS شامل یک فروشگاه برنامه است که دسترسی به برنامه‌ها، از جمله نرم‌افزارهای متن‌باز را فراهم می‌کند. برنامه‌های شخص ثالث توسط توسعه‌دهندگان مربوطه ارائه می‌شوند و تحت مالکیت یا کنترل شرکت diam Systems Ltd نیستند. ما مسئول محتوا، عملکرد یا شیوه‌های حریم خصوصی برنامه‌های شخص ثالث نیستیم.</p>
+<h3 id="section-20">۶. مسئولیت‌های کاربر</h3>
+<p>شما موافقت می‌کنید که نرم‌افزار را فقط برای اهداف قانونی و مطابق با این شرایط استفاده کنید. شما مسئول حفظ محرمانگی اطلاعات حساب خود و تمام فعالیت‌هایی که تحت حساب شما انجام می‌شود هستید. شما نباید:</p>
+<ul>
+<li>از نرم‌افزار برای هیچ هدف غیرقانونی استفاده کنید</li>
+<li>سعی در مهندسی معکوس، دیکامپایل یا دیاسمبل نرم‌افزار داشته باشید</li>
+<li>هرگونه اعلان اختصاصی را از نرم‌افزار حذف یا تغییر دهید</li>
+<li>نسخه‌هایی از نرم‌افزار را به دیگران توزیع کنید</li>
+<li>از آسیب‌پذیری‌های نرم‌افزار سوءاستفاده کنید</li>
+</ul>
+<h3 id="section-21">۷. به‌روزرسانی‌ها و اصلاحات</h3>
+<p>شرکت diam Systems Ltd ممکن است نرم‌افزار را به طور خودکار به‌روزرسانی کند تا عملکرد، امنیت را بهبود بخشد یا ویژگی‌های جدید اضافه کند. این به‌روزرسانی‌ها به طور خودکار نصب می‌شوند تا اطمینان حاصل شود که شما آخرین نسخه را دارید. شما می‌توانید به‌روزرسانی‌های خودکار را غیرفعال کنید، اما این ممکن است بر عملکرد و امنیت تأثیر بگذارد.</p>
+<h3 id="section-22">۸. سلب ضمانت‌ها</h3>
+<p>نرم‌افزار &quot;همان‌طور که هست&quot; بدون هیچ نوع ضمانت، صریح یا ضمنی، از جمله اما نه محدود به ضمانت‌های قابلیت فروش، تناسب برای یک هدف خاص و عدم نقض، ارائه می‌شود. در هیچ موردی شرکت diam Systems Ltd مسئول هیچ ادعا، خسارت یا مسئولیت دیگری نخواهد بود، چه در یک اقدام قراردادی، جرمی یا غیره، که از استفاده از نرم‌افزار ناشی شود.</p>
+<h3 id="section-23">۹. محدودیت مسئولیت</h3>
+<p>تا حداکثر حد مجاز توسط قانون قابل اجرا، شرکت diam Systems Ltd مسئول هیچ خسارت غیرمستقیم، تصادفی، خاص، ناشی از یا تنبیهی، از جمله اما نه محدود به از دست دادن سود، داده، استفاده، حسن نیت یا سایر زیان‌های ناملموس ناشی از استفاده شما از نرم‌افزار نخواهد بود.</p>
+<h3 id="section-24">۱۰. حریم خصوصی</h3>
+<p>حریم خصوصی شما برای ما مهم است. ما حداقل داده‌های لازم برای ارائه و بهبود خدمات خود را جمع‌آوری می‌کنیم. ما داده‌های شخصی شما را به اشخاص ثالث نمی‌فروشیم. یک سیاست حریم خصوصی تفصیلی به طور جداگانه ارائه خواهد شد.</p>
+<h3 id="section-25">۱۱. خاتمه</h3>
+<p>شرکت diam Systems Ltd ممکن است دسترسی شما به نرم‌افزار را در هر زمان، با یا بدون دلیل، با یا بدون اطلاع قبلی خاتمه یا تعلیق کند.</p>
+<h3 id="section-26">۱۲. قانون حاکم</h3>
+<p>این شرایط توسط و تفسیر طبق قوانین انگلستان و ولز حاکم خواهد بود. هرگونه اختلاف ناشی از این شرایط تحت صلاحیت انحصاری دادگاه‌های انگلستان و ولز خواهد بود.</p>
+<h3 id="section-27">۱۳. تغییرات در شرایط</h3>
+<p>شرکت diam Systems Ltd حق اصلاح این شرایط را در هر زمان محفوظ می‌دارد. ادامه استفاده از نرم‌افزار پس از چنین اصلاحاتی، پذیرش شما از شرایط جدید را نشان می‌دهد.</p>
+<h3 id="section-28">۱۴. اطلاعات تماس</h3>
+<p>برای سوالات در مورد این شرایط، لطفاً تماس بگیرید:<br>
+شرکت diam Systems Ltd<br>
+بریتانیا<br>
+ایمیل: legal@diamos.com</p>
+
+</article>
+<nav class="docs-pager" aria-label="Pagination">
+<a href="../whitepaper/whitepaper.html"><span class="docs-pager__dir">Previous</span><span class="docs-pager__title">diamOS™ Bloom — Core Technologies Overview</span></a>
+</nav>
+</main>
+<aside class="docs-toc"><span class="docs-toc__label">On this page</span><ul><li><a class="" href="#english">English</a></li><li><a class="toc-h3" href="#1-acceptance-of-terms">1. Acceptance of Terms</a></li><li><a class="toc-h3" href="#2-license-grant">2. License Grant</a></li><li><a class="toc-h3" href="#3-proprietary-rights">3. Proprietary Rights</a></li><li><a class="toc-h3" href="#4-cloud-services">4. Cloud Services</a></li><li><a class="toc-h3" href="#5-app-store-and-third-party-applications">5. App Store and Third-Party Applications</a></li><li><a class="toc-h3" href="#6-user-responsibilities">6. User Responsibilities</a></li><li><a class="toc-h3" href="#7-updates-and-modifications">7. Updates and Modifications</a></li><li><a class="toc-h3" href="#8-disclaimer-of-warranties">8. Disclaimer of Warranties</a></li><li><a class="toc-h3" href="#9-limitation-of-liability">9. Limitation of Liability</a></li><li><a class="toc-h3" href="#10-privacy">10. Privacy</a></li><li><a class="toc-h3" href="#11-termination">11. Termination</a></li><li><a class="toc-h3" href="#12-governing-law">12. Governing Law</a></li><li><a class="toc-h3" href="#13-changes-to-terms">13. Changes to Terms</a></li><li><a class="toc-h3" href="#14-contact-information">14. Contact Information</a></li><li><a class="" href="#persian-iran">فارسی (Persian - Iran)</a></li><li><a class="toc-h3" href="#section">۱. پذیرش شرایط</a></li><li><a class="toc-h3" href="#section-2">۲. اعطای مجوز</a></li><li><a class="toc-h3" href="#section-3">۳. حقوق اختصاصی</a></li><li><a class="toc-h3" href="#section-4">۴. خدمات ابری</a></li><li><a class="toc-h3" href="#section-5">۵. فروشگاه برنامه و برنامه‌های شخص ثالث</a></li><li><a class="toc-h3" href="#section-6">۶. مسئولیت‌های کاربر</a></li><li><a class="toc-h3" href="#section-7">۷. به‌روزرسانی‌ها و اصلاحات</a></li><li><a class="toc-h3" href="#section-8">۸. سلب ضمانت‌ها</a></li><li><a class="toc-h3" href="#section-9">۹. محدودیت مسئولیت</a></li><li><a class="toc-h3" href="#section-10">۱۰. حریم خصوصی</a></li><li><a class="toc-h3" href="#section-11">۱۱. خاتمه</a></li><li><a class="toc-h3" href="#section-12">۱۲. قانون حاکم</a></li><li><a class="toc-h3" href="#section-13">۱۳. تغییرات در شرایط</a></li><li><a class="toc-h3" href="#section-14">۱۴. اطلاعات تماس</a></li><li><a class="" href="#persian-afghanistan">دری (Persian - Afghanistan)</a></li><li><a class="toc-h3" href="#section-15">۱. پذیرش شرایط</a></li><li><a class="toc-h3" href="#section-16">۲. اعطای مجوز</a></li><li><a class="toc-h3" href="#section-17">۳. حقوق اختصاصی</a></li><li><a class="toc-h3" href="#section-18">۴. خدمات ابری</a></li><li><a class="toc-h3" href="#section-19">۵. فروشگاه برنامه و برنامه‌های شخص ثالث</a></li><li><a class="toc-h3" href="#section-20">۶. مسئولیت‌های کاربر</a></li><li><a class="toc-h3" href="#section-21">۷. به‌روزرسانی‌ها و اصلاحات</a></li><li><a class="toc-h3" href="#section-22">۸. سلب ضمانت‌ها</a></li><li><a class="toc-h3" href="#section-23">۹. محدودیت مسئولیت</a></li><li><a class="toc-h3" href="#section-24">۱۰. حریم خصوصی</a></li><li><a class="toc-h3" href="#section-25">۱۱. خاتمه</a></li><li><a class="toc-h3" href="#section-26">۱۲. قانون حاکم</a></li><li><a class="toc-h3" href="#section-27">۱۳. تغییرات در شرایط</a></li><li><a class="toc-h3" href="#section-28">۱۴. اطلاعات تماس</a></li></ul></aside>
+</div>
+<footer class="docs-footer">
+    <span>&copy; diam Systems Ltd</span>
+    <span>
+        <a href="https://diamsystems.co.uk">diamsystems.co.uk</a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://diamsystems.co.uk/legal/terms">Terms</a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://diamsystems.co.uk/privacy">Privacy</a>
+    </span>
+</footer>
+<script>
+(function() {
+    var root = document.documentElement;
+    var moon = document.getElementById('theme-icon-moon');
+    var sun = document.getElementById('theme-icon-sun');
+    function syncIcon() {
+        var dark = root.getAttribute('data-theme') === 'dark';
+        moon.style.display = dark ? 'none' : '';
+        sun.style.display = dark ? '' : 'none';
+    }
+    syncIcon();
+    document.getElementById('theme-toggle').addEventListener('click', function() {
+        var dark = root.getAttribute('data-theme') === 'dark';
+        if (dark) {
+            root.removeAttribute('data-theme');
+            localStorage.removeItem('diam_dark_mode');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff');
+        } else {
+            root.setAttribute('data-theme', 'dark');
+            localStorage.setItem('diam_dark_mode', '1');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#111111');
+        }
+        syncIcon();
+    });
+
+    var toggle = document.getElementById('nav-toggle');
+    var nav = document.getElementById('docs-nav');
+    var backdrop = document.getElementById('nav-backdrop');
+    if (toggle && nav) {
+        function setNav(open) {
+            nav.classList.toggle('is-open', open);
+            backdrop.classList.toggle('is-open', open);
+            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        toggle.addEventListener('click', function() { setNav(!nav.classList.contains('is-open')); });
+        backdrop.addEventListener('click', function() { setNav(false); });
+    }
+
+    var search = document.getElementById('docs-search');
+    var results = document.getElementById('docs-search-results');
+    if (search && results && window.DOCS_PAGES) {
+        var pages = window.DOCS_PAGES;
+        var activeIndex = -1;
+
+        function hideResults() {
+            results.hidden = true;
+            results.innerHTML = '';
+            activeIndex = -1;
+            search.setAttribute('aria-expanded', 'false');
+        }
+
+        function renderResults(query) {
+            var q = query.trim().toLowerCase();
+            if (!q) { hideResults(); return; }
+            var matches = pages.filter(function(p) {
+                return p.t.toLowerCase().indexOf(q) !== -1 ||
+                       p.s.toLowerCase().indexOf(q) !== -1;
+            }).slice(0, 8);
+            if (!matches.length) {
+                results.innerHTML = '<div class="docs-home__result-empty">No pages found</div>';
+            } else {
+                results.innerHTML = matches.map(function(p, i) {
+                    return '<a class="docs-home__result" href="' + p.u + '" data-i="' + i + '">' +
+                        '<span class="docs-home__result-title"></span>' +
+                        '<span class="docs-home__result-section"></span></a>';
+                }).join('');
+                var links = results.querySelectorAll('.docs-home__result');
+                links.forEach(function(a, i) {
+                    var p = matches[i];
+                    a.querySelector('.docs-home__result-title').textContent = p.t;
+                    a.querySelector('.docs-home__result-section').textContent = p.s;
+                });
+            }
+            results.hidden = false;
+            search.setAttribute('aria-expanded', 'true');
+            activeIndex = -1;
+        }
+
+        search.addEventListener('input', function() { renderResults(search.value); });
+        search.addEventListener('keydown', function(e) {
+            var links = results.querySelectorAll('.docs-home__result');
+            if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                if (!links.length) return;
+                activeIndex = e.key === 'ArrowDown'
+                    ? (activeIndex + 1) % links.length
+                    : (activeIndex - 1 + links.length) % links.length;
+                links.forEach(function(a, i) { a.classList.toggle('is-active', i === activeIndex); });
+            } else if (e.key === 'Enter' && activeIndex >= 0 && links[activeIndex]) {
+                window.location.href = links[activeIndex].getAttribute('href');
+            } else if (e.key === 'Escape') {
+                hideResults();
+            }
+        });
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.docs-home__search')) hideResults();
+        });
+    }
+})();
+</script>
+</body>
+</html>

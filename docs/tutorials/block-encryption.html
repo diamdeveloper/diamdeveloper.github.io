@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tutorial: Block Encryption Driver — diam Systems Developer</title>
+<meta name="description" content="Tutorial: Block Encryption Driver — Tutorials — diam Systems developer documentation">
+<link rel="icon" type="image/png" href="../images/favicon.png">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="../assets/docs.css">
+<script>
+    (function() {
+        if (localStorage.getItem('diam_dark_mode') === '1') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#111111');
+        }
+    })();
+</script>
+</head>
+<body>
+<header class="docs-header">
+    <button type="button" class="docs-nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <a class="docs-header__logo" href="../index.html">
+        <img src="../images/star.png" alt="diam Systems">
+        <span>developer</span>
+        <span class="docs-header__domain">diamsystems.co.uk</span>
+    </a>
+    <span class="docs-header__spacer"></span>
+    <a class="docs-header__link" href="https://diamsystems.co.uk">diamsystems.co.uk</a>
+    <button type="button" class="docs-header__btn" id="theme-toggle" aria-label="Toggle dark mode">
+        <svg id="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <svg id="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    </button>
+</header>
+<div class="docs-shell">
+<nav class="docs-nav" id="docs-nav" aria-label="Documentation">
+<div class="docs-nav__section"><span class="docs-nav__label">Getting started</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../developing-apps.html">Developing for diamOS</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Tutorials</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../tutorials/hello-world.html">Tutorial: Hello World Driver</a></li>
+<li><a class="docs-nav__link" href="../tutorials/filesystem-driver.html">Tutorial: User-Space Filesystem Driver</a></li>
+<li><a class="docs-nav__link is-active" href="../tutorials/block-encryption.html">Tutorial: Block Encryption Driver</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Era</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../era/overview.html">Era — language overview</a></li>
+<li><a class="docs-nav__link" href="../era/backstage.html">Backstage API reference</a></li>
+<li><a class="docs-nav__link" href="../era/language.html">Era language reference</a></li>
+<li><a class="docs-nav__link" href="../era/systemstarter.html">SystemStarter — service management for Era daemons</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">DriverKit</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../driverkit/getting-started.html">Getting Started with DriverKit</a></li>
+<li><a class="docs-nav__link" href="../driverkit/DKDictionary.html">DKDictionary — Property Dictionary</a></li>
+<li><a class="docs-nav__link" href="../driverkit/DKObject.html">DKObject — Reference-Counted Base Class</a></li>
+<li><a class="docs-nav__link" href="../driverkit/DKService.html">DKService — Base Driver Class</a></li>
+<li><a class="docs-nav__link" href="../driverkit/DKWorkLoop.html">DKWorkLoop — Event Dispatch Loop</a></li>
+<li><a class="docs-nav__link" href="../driverkit/logging.html">Logging</a></li>
+<li><a class="docs-nav__link" href="../driverkit/registration.html">Driver Registration</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Portal</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../portal/overview.html">Portal Overview</a></li>
+<li><a class="docs-nav__link" href="../portal/api-libportal.html">libportal API Reference</a></li>
+<li><a class="docs-nav__link" href="../portal/api-portal-h.html">portal.h API Reference</a></li>
+<li><a class="docs-nav__link" href="../portal/capabilities.html">Capability System</a></li>
+<li><a class="docs-nav__link" href="../portal/priority.html">Priority &amp; QoS</a></li>
+<li><a class="docs-nav__link" href="../portal/wire-protocol.html">Wire Protocol</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Shims</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../shims/overview.html">Kernel Shims Overview</a></li>
+<li><a class="docs-nav__link" href="../shims/blk.html">portal_blk — Block Device Shim</a></li>
+<li><a class="docs-nav__link" href="../shims/input.html">portal_input — Input Device Shim</a></li>
+<li><a class="docs-nav__link" href="../shims/net.html">portal_net — Network Shim</a></li>
+<li><a class="docs-nav__link" href="../shims/vfs.html">portal_vfs — Filesystem Shim</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">diamFS</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../diamfs/api.html">diamFS API</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">diamOS Server</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../server/backup.html">diamOS™ Server — backups with diambackup</a></li>
+<li><a class="docs-nav__link" href="../server/console.html">diamOS™ Console — administrator guide</a></li>
+<li><a class="docs-nav__link" href="../server/directory.html">diamOS™ Server — directory services</a></li>
+<li><a class="docs-nav__link" href="../server/first-boot.html">diamOS™ Server — your first 10 minutes</a></li>
+<li><a class="docs-nav__link" href="../server/hardening.html">diamOS™ Server — hardening checklist</a></li>
+<li><a class="docs-nav__link" href="../server/high-availability.html">diamOS™ Server — high availability</a></li>
+<li><a class="docs-nav__link" href="../server/monitoring.html">diamOS™ Server — monitoring</a></li>
+<li><a class="docs-nav__link" href="../server/remote-access.html">diamOS™ Server — remote access &amp; VPN</a></li>
+<li><a class="docs-nav__link" href="../server/roles.html">diamOS™ Server — role catalog</a></li>
+<li><a class="docs-nav__link" href="../server/storage.html">diamOS™ Server — storage guide</a></li>
+<li><a class="docs-nav__link" href="../server/upgrades.html">diamOS™ Server — system updates &amp; rollback</a></li>
+<li><a class="docs-nav__link" href="../server/virtualization.html">diamOS™ Server — virtualization</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Updates</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../updates/channels.html">Update channels</a></li>
+<li><a class="docs-nav__link" href="../updates/format.html">Update Bundle Format</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Whitepaper</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../whitepaper/whitepaper.html">diamOS™ Bloom — Core Technologies Overview</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Legal</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../legal/TERMS_AND_CONDITIONS.html">diamOS™ Terms and Conditions</a></li>
+</ul></div>
+</nav>
+<div class="docs-nav-backdrop" id="nav-backdrop"></div>
+<main class="docs-article">
+<div class="docs-breadcrumb"><a href="../index.html">Docs</a><span class="docs-breadcrumb__sep">/</span><a href="../index.html#tutorials">Tutorials</a><span class="docs-breadcrumb__sep">/</span>Tutorial: Block Encryption Driver</div>
+<article class="prose">
+<h1 id="tutorial-block-encryption-driver">Tutorial: Block Encryption Driver</h1>
+<p>This tutorial builds a user-space block encryption layer — like dm-crypt, but running entirely in user-space via the portal block shim.</p>
+<h2 id="architecture">Architecture</h2>
+<pre><code>Application: write to /dev/portalblk0
+  → blk-mq → portal_blk.ko
+    → Portal → CryptoBlock driver (this tutorial)
+      → encrypt data → write to real block device
+    ← reply OK
+  ← application write completes
+</code></pre>
+<h2 id="prerequisites">Prerequisites</h2>
+<pre><code class="language-bash">sudo modprobe portal
+sudo modprobe portal_blk size_mb=64
+</code></pre>
+<h2 id="the-complete-driver">The Complete Driver</h2>
+<p>Create <code>crypto_blk.cpp</code>:</p>
+<pre><code class="language-cpp">#include &lt;driverkit/DriverKit.h&gt;
+
+extern &quot;C&quot; {
+#include &lt;portal_shim.h&gt;
+}
+
+#include &lt;cstring&gt;
+#include &lt;vector&gt;
+#include &lt;fcntl.h&gt;
+#include &lt;unistd.h&gt;
+
+using namespace dk;
+
+/*
+ * Simple XOR encryption for demonstration.
+ * In production, use OpenSSL AES-XTS or libsodium.
+ */
+
+class CryptoBlock : public DKService {
+    std::vector&lt;uint8_t&gt; m_storage;   // in-memory backend
+    uint8_t              m_key[32];
+    uint64_t             m_reads  = 0;
+    uint64_t             m_writes = 0;
+
+    void xorCrypt(const uint8_t *in, uint8_t *out, uint32_t len,
+                  uint64_t sector) {
+        for (uint32_t i = 0; i &lt; len; i++)
+            out[i] = in[i] ^ m_key[(i + sector) % 32];
+    }
+
+public:
+    bool init(DKDictionary *props) override {
+        if (!DKService::init(props)) return false;
+        setProperty(&quot;encryption&quot;, &quot;XOR-demo&quot;);
+        setProperty(&quot;vendor&quot;, &quot;diamSystems&quot;);
+        return true;
+    }
+
+    bool start() override {
+        // Generate a demo key
+        for (int i = 0; i &lt; 32; i++)
+            m_key[i] = (uint8_t)(0xA5 ^ i);
+
+        // 64 MB in-memory backend
+        m_storage.resize(64 * 1024 * 1024, 0);
+
+        // Stats timer
+        getWorkLoop()-&gt;addTimer(10000, [this]() {
+            DKLogInfo(&quot;stats: reads=%lu writes=%lu&quot;, m_reads, m_writes);
+        });
+
+        DKLogInfo(&quot;crypto block device ready (64 MB, XOR encryption)&quot;);
+        return true;
+    }
+
+    DKMessageResult handleMessage(const portal_message &amp;msg) override {
+        if (msg.payload_len &lt; sizeof(portal_blk_req))
+            return DKMessageResult::NotHandled;
+
+        auto *req = (portal_blk_req *)msg.payload;
+        size_t offset = req-&gt;sector * 512;
+        size_t length = req-&gt;nr_sectors * 512;
+
+        switch (req-&gt;op) {
+        case PORTAL_BLK_OP_READ:
+            return doRead(msg, offset, length, req-&gt;sector);
+        case PORTAL_BLK_OP_WRITE:
+            return doWrite(msg, req, offset, length, req-&gt;sector);
+        case PORTAL_BLK_OP_FLUSH:
+            replyOK(msg);
+            return DKMessageResult::Handled;
+        case PORTAL_BLK_OP_DISCARD:
+            if (offset + length &lt;= m_storage.size())
+                memset(m_storage.data() + offset, 0, length);
+            replyOK(msg);
+            return DKMessageResult::Handled;
+        default:
+            return DKMessageResult::NotHandled;
+        }
+    }
+
+    DKMessageResult handleUrgentMessage(const portal_message &amp;msg) override {
+        // Emergency flush on power loss
+        DKLogWarn(&quot;urgent: flushing!&quot;);
+        replyOK(msg);
+        return DKMessageResult::Handled;
+    }
+
+    void stop() override {
+        memset(m_key, 0, sizeof(m_key));  // scrub key
+        DKLogInfo(&quot;stopped, key scrubbed (reads=%lu writes=%lu)&quot;,
+                  m_reads, m_writes);
+    }
+
+private:
+    DKMessageResult doRead(const portal_message &amp;msg,
+                           size_t offset, size_t length, uint64_t sector) {
+        if (offset + length &gt; m_storage.size()) {
+            replyError(msg, &quot;read out of bounds&quot;);
+            return DKMessageResult::Handled;
+        }
+
+        uint8_t buf[PORTAL_MAX_PAYLOAD];
+        portal_blk_resp resp = {0, (uint32_t)length};
+        memcpy(buf, &amp;resp, sizeof(resp));
+
+        // Decrypt: storage is encrypted, so decrypt before returning
+        uint8_t plaintext[4096];
+        uint32_t copy = (length &gt; sizeof(plaintext)) ?
+                        sizeof(plaintext) : (uint32_t)length;
+        xorCrypt(m_storage.data() + offset, plaintext, copy, sector);
+
+        memcpy(buf + sizeof(resp), plaintext, copy);
+        replyRaw(msg, PORTAL_RESP_OK, buf, sizeof(resp) + copy);
+
+        m_reads++;
+        return DKMessageResult::Handled;
+    }
+
+    DKMessageResult doWrite(const portal_message &amp;msg,
+                            const portal_blk_req *req,
+                            size_t offset, size_t length, uint64_t sector) {
+        if (offset + length &gt; m_storage.size()) {
+            replyError(msg, &quot;write out of bounds&quot;);
+            return DKMessageResult::Handled;
+        }
+
+        const uint8_t *data = msg.payload + sizeof(*req);
+        uint32_t data_len = msg.payload_len - sizeof(*req);
+        if (data_len &gt; length) data_len = (uint32_t)length;
+
+        // Encrypt before storing
+        xorCrypt(data, m_storage.data() + offset, data_len, sector);
+
+        portal_blk_resp resp = {0, data_len};
+        replyRaw(msg, PORTAL_RESP_OK, &amp;resp, sizeof(resp));
+
+        m_writes++;
+        return DKMessageResult::Handled;
+    }
+};
+
+DKDRIVER_REGISTER(CryptoBlock, &quot;crypto-blk&quot;, PORTAL_CAP_BLOCK);
+
+int main(int argc, char *argv[]) {
+    return dk::driverkit_main(argc, argv);
+}
+</code></pre>
+<h2 id="compile-and-run">Compile and Run</h2>
+<pre><code class="language-bash">g++ -std=c++17 -o crypto_blk crypto_blk.cpp \
+    -I/usr/include -ldriverkit -lportal -lpthread
+
+# Start the driver
+sudo ./crypto_blk &amp;
+
+# Format and mount
+sudo mkfs.ext4 /dev/portalblk0
+sudo mount /dev/portalblk0 /mnt
+
+# Use it — data is transparently encrypted
+echo &quot;secret data&quot; &gt; /mnt/secret.txt
+cat /mnt/secret.txt
+
+# Unmount
+sudo umount /mnt
+</code></pre>
+<h2 id="key-takeaways">Key Takeaways</h2>
+<ol>
+<li><strong>The driver encrypts all data</strong> before storing it — applications see plaintext, storage sees ciphertext</li>
+<li><strong>Zero kernel code</strong> — the entire encryption layer runs in user-space</li>
+<li><strong>Hot-upgradable</strong> — swap the encryption algorithm by restarting the driver</li>
+<li><strong>Debuggable</strong> — attach gdb, add logging, run valgrind</li>
+<li><strong>Crash-safe</strong> — if the driver crashes, the kernel block device just returns I/O errors; no kernel panic</li>
+</ol>
+<h2 id="production-improvements">Production Improvements</h2>
+<p>For a real encryption driver, replace the XOR demo with:</p>
+<ul>
+<li>OpenSSL <code>EVP_aes_256_xts()</code> for AES-XTS (standard disk encryption)</li>
+<li>Key derivation from a passphrase via PBKDF2 or Argon2</li>
+<li>IV per sector (sector number as tweak)</li>
+<li>Key stored in TPM via <code>PORTAL_CAP_SECURITY</code> server</li>
+<li>Backend: <code>pread()</code>/<code>pwrite()</code> on a real block device instead of in-memory</li>
+</ul>
+
+</article>
+<nav class="docs-pager" aria-label="Pagination">
+<a href="../tutorials/filesystem-driver.html"><span class="docs-pager__dir">Previous</span><span class="docs-pager__title">Tutorial: User-Space Filesystem Driver</span></a>
+<a class="docs-pager__next" href="../era/overview.html"><span class="docs-pager__dir">Next</span><span class="docs-pager__title">Era — language overview</span></a>
+</nav>
+</main>
+<aside class="docs-toc"><span class="docs-toc__label">On this page</span><ul><li><a class="" href="#architecture">Architecture</a></li><li><a class="" href="#prerequisites">Prerequisites</a></li><li><a class="" href="#the-complete-driver">The Complete Driver</a></li><li><a class="" href="#compile-and-run">Compile and Run</a></li><li><a class="" href="#key-takeaways">Key Takeaways</a></li><li><a class="" href="#production-improvements">Production Improvements</a></li></ul></aside>
+</div>
+<footer class="docs-footer">
+    <span>&copy; diam Systems Ltd</span>
+    <span>
+        <a href="https://diamsystems.co.uk">diamsystems.co.uk</a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://diamsystems.co.uk/legal/terms">Terms</a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://diamsystems.co.uk/privacy">Privacy</a>
+    </span>
+</footer>
+<script>
+(function() {
+    var root = document.documentElement;
+    var moon = document.getElementById('theme-icon-moon');
+    var sun = document.getElementById('theme-icon-sun');
+    function syncIcon() {
+        var dark = root.getAttribute('data-theme') === 'dark';
+        moon.style.display = dark ? 'none' : '';
+        sun.style.display = dark ? '' : 'none';
+    }
+    syncIcon();
+    document.getElementById('theme-toggle').addEventListener('click', function() {
+        var dark = root.getAttribute('data-theme') === 'dark';
+        if (dark) {
+            root.removeAttribute('data-theme');
+            localStorage.removeItem('diam_dark_mode');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff');
+        } else {
+            root.setAttribute('data-theme', 'dark');
+            localStorage.setItem('diam_dark_mode', '1');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#111111');
+        }
+        syncIcon();
+    });
+
+    var toggle = document.getElementById('nav-toggle');
+    var nav = document.getElementById('docs-nav');
+    var backdrop = document.getElementById('nav-backdrop');
+    if (toggle && nav) {
+        function setNav(open) {
+            nav.classList.toggle('is-open', open);
+            backdrop.classList.toggle('is-open', open);
+            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        toggle.addEventListener('click', function() { setNav(!nav.classList.contains('is-open')); });
+        backdrop.addEventListener('click', function() { setNav(false); });
+    }
+
+    var search = document.getElementById('docs-search');
+    var results = document.getElementById('docs-search-results');
+    if (search && results && window.DOCS_PAGES) {
+        var pages = window.DOCS_PAGES;
+        var activeIndex = -1;
+
+        function hideResults() {
+            results.hidden = true;
+            results.innerHTML = '';
+            activeIndex = -1;
+            search.setAttribute('aria-expanded', 'false');
+        }
+
+        function renderResults(query) {
+            var q = query.trim().toLowerCase();
+            if (!q) { hideResults(); return; }
+            var matches = pages.filter(function(p) {
+                return p.t.toLowerCase().indexOf(q) !== -1 ||
+                       p.s.toLowerCase().indexOf(q) !== -1;
+            }).slice(0, 8);
+            if (!matches.length) {
+                results.innerHTML = '<div class="docs-home__result-empty">No pages found</div>';
+            } else {
+                results.innerHTML = matches.map(function(p, i) {
+                    return '<a class="docs-home__result" href="' + p.u + '" data-i="' + i + '">' +
+                        '<span class="docs-home__result-title"></span>' +
+                        '<span class="docs-home__result-section"></span></a>';
+                }).join('');
+                var links = results.querySelectorAll('.docs-home__result');
+                links.forEach(function(a, i) {
+                    var p = matches[i];
+                    a.querySelector('.docs-home__result-title').textContent = p.t;
+                    a.querySelector('.docs-home__result-section').textContent = p.s;
+                });
+            }
+            results.hidden = false;
+            search.setAttribute('aria-expanded', 'true');
+            activeIndex = -1;
+        }
+
+        search.addEventListener('input', function() { renderResults(search.value); });
+        search.addEventListener('keydown', function(e) {
+            var links = results.querySelectorAll('.docs-home__result');
+            if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                if (!links.length) return;
+                activeIndex = e.key === 'ArrowDown'
+                    ? (activeIndex + 1) % links.length
+                    : (activeIndex - 1 + links.length) % links.length;
+                links.forEach(function(a, i) { a.classList.toggle('is-active', i === activeIndex); });
+            } else if (e.key === 'Enter' && activeIndex >= 0 && links[activeIndex]) {
+                window.location.href = links[activeIndex].getAttribute('href');
+            } else if (e.key === 'Escape') {
+                hideResults();
+            }
+        });
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.docs-home__search')) hideResults();
+        });
+    }
+})();
+</script>
+</body>
+</html>

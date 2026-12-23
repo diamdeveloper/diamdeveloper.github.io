@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DKObject — Reference-Counted Base Class — diam Systems Developer</title>
+<meta name="description" content="DKObject — Reference-Counted Base Class — DriverKit — diam Systems developer documentation">
+<link rel="icon" type="image/png" href="../images/favicon.png">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="../assets/docs.css">
+<script>
+    (function() {
+        if (localStorage.getItem('diam_dark_mode') === '1') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#111111');
+        }
+    })();
+</script>
+</head>
+<body>
+<header class="docs-header">
+    <button type="button" class="docs-nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <a class="docs-header__logo" href="../index.html">
+        <img src="../images/star.png" alt="diam Systems">
+        <span>developer</span>
+        <span class="docs-header__domain">diamsystems.co.uk</span>
+    </a>
+    <span class="docs-header__spacer"></span>
+    <a class="docs-header__link" href="https://diamsystems.co.uk">diamsystems.co.uk</a>
+    <button type="button" class="docs-header__btn" id="theme-toggle" aria-label="Toggle dark mode">
+        <svg id="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <svg id="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    </button>
+</header>
+<div class="docs-shell">
+<nav class="docs-nav" id="docs-nav" aria-label="Documentation">
+<div class="docs-nav__section"><span class="docs-nav__label">Getting started</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../developing-apps.html">Developing for diamOS</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Tutorials</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../tutorials/hello-world.html">Tutorial: Hello World Driver</a></li>
+<li><a class="docs-nav__link" href="../tutorials/filesystem-driver.html">Tutorial: User-Space Filesystem Driver</a></li>
+<li><a class="docs-nav__link" href="../tutorials/block-encryption.html">Tutorial: Block Encryption Driver</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Era</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../era/overview.html">Era — language overview</a></li>
+<li><a class="docs-nav__link" href="../era/backstage.html">Backstage API reference</a></li>
+<li><a class="docs-nav__link" href="../era/language.html">Era language reference</a></li>
+<li><a class="docs-nav__link" href="../era/systemstarter.html">SystemStarter — service management for Era daemons</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">DriverKit</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../driverkit/getting-started.html">Getting Started with DriverKit</a></li>
+<li><a class="docs-nav__link" href="../driverkit/DKDictionary.html">DKDictionary — Property Dictionary</a></li>
+<li><a class="docs-nav__link is-active" href="../driverkit/DKObject.html">DKObject — Reference-Counted Base Class</a></li>
+<li><a class="docs-nav__link" href="../driverkit/DKService.html">DKService — Base Driver Class</a></li>
+<li><a class="docs-nav__link" href="../driverkit/DKWorkLoop.html">DKWorkLoop — Event Dispatch Loop</a></li>
+<li><a class="docs-nav__link" href="../driverkit/logging.html">Logging</a></li>
+<li><a class="docs-nav__link" href="../driverkit/registration.html">Driver Registration</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Portal</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../portal/overview.html">Portal Overview</a></li>
+<li><a class="docs-nav__link" href="../portal/api-libportal.html">libportal API Reference</a></li>
+<li><a class="docs-nav__link" href="../portal/api-portal-h.html">portal.h API Reference</a></li>
+<li><a class="docs-nav__link" href="../portal/capabilities.html">Capability System</a></li>
+<li><a class="docs-nav__link" href="../portal/priority.html">Priority &amp; QoS</a></li>
+<li><a class="docs-nav__link" href="../portal/wire-protocol.html">Wire Protocol</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Shims</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../shims/overview.html">Kernel Shims Overview</a></li>
+<li><a class="docs-nav__link" href="../shims/blk.html">portal_blk — Block Device Shim</a></li>
+<li><a class="docs-nav__link" href="../shims/input.html">portal_input — Input Device Shim</a></li>
+<li><a class="docs-nav__link" href="../shims/net.html">portal_net — Network Shim</a></li>
+<li><a class="docs-nav__link" href="../shims/vfs.html">portal_vfs — Filesystem Shim</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">diamFS</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../diamfs/api.html">diamFS API</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">diamOS Server</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../server/backup.html">diamOS™ Server — backups with diambackup</a></li>
+<li><a class="docs-nav__link" href="../server/console.html">diamOS™ Console — administrator guide</a></li>
+<li><a class="docs-nav__link" href="../server/directory.html">diamOS™ Server — directory services</a></li>
+<li><a class="docs-nav__link" href="../server/first-boot.html">diamOS™ Server — your first 10 minutes</a></li>
+<li><a class="docs-nav__link" href="../server/hardening.html">diamOS™ Server — hardening checklist</a></li>
+<li><a class="docs-nav__link" href="../server/high-availability.html">diamOS™ Server — high availability</a></li>
+<li><a class="docs-nav__link" href="../server/monitoring.html">diamOS™ Server — monitoring</a></li>
+<li><a class="docs-nav__link" href="../server/remote-access.html">diamOS™ Server — remote access &amp; VPN</a></li>
+<li><a class="docs-nav__link" href="../server/roles.html">diamOS™ Server — role catalog</a></li>
+<li><a class="docs-nav__link" href="../server/storage.html">diamOS™ Server — storage guide</a></li>
+<li><a class="docs-nav__link" href="../server/upgrades.html">diamOS™ Server — system updates &amp; rollback</a></li>
+<li><a class="docs-nav__link" href="../server/virtualization.html">diamOS™ Server — virtualization</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Updates</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../updates/channels.html">Update channels</a></li>
+<li><a class="docs-nav__link" href="../updates/format.html">Update Bundle Format</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Whitepaper</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../whitepaper/whitepaper.html">diamOS™ Bloom — Core Technologies Overview</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Legal</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../legal/TERMS_AND_CONDITIONS.html">diamOS™ Terms and Conditions</a></li>
+</ul></div>
+</nav>
+<div class="docs-nav-backdrop" id="nav-backdrop"></div>
+<main class="docs-article">
+<div class="docs-breadcrumb"><a href="../index.html">Docs</a><span class="docs-breadcrumb__sep">/</span><a href="../index.html#driverkit">DriverKit</a><span class="docs-breadcrumb__sep">/</span>DKObject — Reference-Counted Base Class</div>
+<article class="prose">
+<h1 id="dkobject-reference-counted-base-class">DKObject — Reference-Counted Base Class</h1>
+<p>Header: <code>&lt;driverkit/DKObject.h&gt;</code></p>
+<h2 id="overview">Overview</h2>
+<p><code>DKObject</code> is the root base class for all DriverKit objects. It provides <strong>intrusive reference counting</strong> (retain/release), similar to Apple IOKit's <code>OSObject</code> or Objective-C's <code>NSObject</code>.</p>
+<p>Every DriverKit object starts with a retain count of 1 at construction.</p>
+<h2 id="class-definition">Class Definition</h2>
+<pre><code class="language-cpp">namespace dk {
+
+class DKObject {
+public:
+    DKObject();
+    virtual ~DKObject();
+
+    void retain();
+    void release();
+    int  retainCount() const;
+
+    virtual const char *getClassName() const;
+
+protected:
+    virtual void free();
+};
+
+}
+</code></pre>
+<h2 id="methods">Methods</h2>
+<h3 id="retain">retain()</h3>
+<p>Increment the reference count by 1 (atomic, relaxed ordering).</p>
+<h3 id="release">release()</h3>
+<p>Decrement the reference count by 1 (atomic, acquire-release). When the count reaches zero:</p>
+<ol>
+<li><code>free()</code> is called (override for cleanup)</li>
+<li><code>delete this</code> is called</li>
+</ol>
+<h3 id="retaincount">retainCount()</h3>
+<p>Return the current reference count. Useful for debugging only.</p>
+<h3 id="getclassname">getClassName()</h3>
+<p>Return the class name as a C string. Override in subclasses:</p>
+<pre><code class="language-cpp">const char *getClassName() const override { return &quot;MyDriver&quot;; }
+</code></pre>
+<h3 id="free">free()</h3>
+<p>Called when the reference count reaches zero, before the destructor. Override to release resources that depend on the object still being partially valid:</p>
+<pre><code class="language-cpp">void free() override {
+    // cleanup resources
+    DKObject::free();  // call super
+}
+</code></pre>
+<h2 id="dkptr-t-smart-pointer">DKPtr&lt;T&gt; — Smart Pointer</h2>
+<p>A RAII wrapper for <code>DKObject*</code> that automatically calls <code>retain()</code> and <code>release()</code>:</p>
+<pre><code class="language-cpp">template &lt;typename T&gt;
+class DKPtr {
+public:
+    DKPtr();                              // null
+    explicit DKPtr(T *p, bool retain = true);
+    DKPtr(const DKPtr &amp;o);               // retains
+    DKPtr(DKPtr &amp;&amp;o) noexcept;           // moves
+    ~DKPtr();                             // releases
+
+    DKPtr &amp;operator=(const DKPtr &amp;o);
+    DKPtr &amp;operator=(DKPtr &amp;&amp;o) noexcept;
+
+    T *get() const;
+    T *operator-&gt;() const;
+    T &amp;operator*() const;
+    explicit operator bool() const;
+    void reset(T *p = nullptr, bool retain = true);
+};
+</code></pre>
+<h3 id="dkmakeptr-t">DKMakePtr&lt;T&gt;</h3>
+<p>Convenience: create a new object with retain count 1, wrapped in <code>DKPtr</code>:</p>
+<pre><code class="language-cpp">auto dict = DKMakePtr&lt;DKDictionary&gt;();
+dict-&gt;setString(&quot;key&quot;, &quot;value&quot;);
+// automatically released when dict goes out of scope
+</code></pre>
+<h2 id="example">Example</h2>
+<pre><code class="language-cpp">class MyObject : public DKObject {
+public:
+    const char *getClassName() const override { return &quot;MyObject&quot;; }
+
+protected:
+    void free() override {
+        printf(&quot;MyObject freed!\n&quot;);
+        DKObject::free();
+    }
+};
+
+// Manual retain/release
+MyObject *obj = new MyObject();  // refcount = 1
+obj-&gt;retain();                    // refcount = 2
+obj-&gt;release();                   // refcount = 1
+obj-&gt;release();                   // refcount = 0 → free() → delete
+
+// Smart pointer (preferred)
+{
+    auto ptr = DKMakePtr&lt;MyObject&gt;();   // refcount = 1
+    ptr-&gt;retain();                       // refcount = 2
+    ptr-&gt;release();                      // refcount = 1
+}   // ptr destructor → release() → refcount = 0 → freed
+</code></pre>
+<h2 id="thread-safety">Thread Safety</h2>
+<p><code>retain()</code> and <code>release()</code> are <strong>atomic</strong> and safe to call from any thread. The ref count uses <code>std::atomic&lt;int&gt;</code> with appropriate memory ordering:</p>
+<ul>
+<li><code>retain()</code>: relaxed</li>
+<li><code>release()</code>: acquire-release (ensures all prior writes are visible before <code>free()</code>)</li>
+</ul>
+
+</article>
+<nav class="docs-pager" aria-label="Pagination">
+<a href="../driverkit/DKDictionary.html"><span class="docs-pager__dir">Previous</span><span class="docs-pager__title">DKDictionary — Property Dictionary</span></a>
+<a class="docs-pager__next" href="../driverkit/DKService.html"><span class="docs-pager__dir">Next</span><span class="docs-pager__title">DKService — Base Driver Class</span></a>
+</nav>
+</main>
+<aside class="docs-toc"><span class="docs-toc__label">On this page</span><ul><li><a class="" href="#overview">Overview</a></li><li><a class="" href="#class-definition">Class Definition</a></li><li><a class="" href="#methods">Methods</a></li><li><a class="toc-h3" href="#retain">retain()</a></li><li><a class="toc-h3" href="#release">release()</a></li><li><a class="toc-h3" href="#retaincount">retainCount()</a></li><li><a class="toc-h3" href="#getclassname">getClassName()</a></li><li><a class="toc-h3" href="#free">free()</a></li><li><a class="" href="#dkptr-t-smart-pointer">DKPtr&lt;T&gt; — Smart Pointer</a></li><li><a class="toc-h3" href="#dkmakeptr-t">DKMakePtr&lt;T&gt;</a></li><li><a class="" href="#example">Example</a></li><li><a class="" href="#thread-safety">Thread Safety</a></li></ul></aside>
+</div>
+<footer class="docs-footer">
+    <span>&copy; diam Systems Ltd</span>
+    <span>
+        <a href="https://diamsystems.co.uk">diamsystems.co.uk</a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://diamsystems.co.uk/legal/terms">Terms</a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://diamsystems.co.uk/privacy">Privacy</a>
+    </span>
+</footer>
+<script>
+(function() {
+    var root = document.documentElement;
+    var moon = document.getElementById('theme-icon-moon');
+    var sun = document.getElementById('theme-icon-sun');
+    function syncIcon() {
+        var dark = root.getAttribute('data-theme') === 'dark';
+        moon.style.display = dark ? 'none' : '';
+        sun.style.display = dark ? '' : 'none';
+    }
+    syncIcon();
+    document.getElementById('theme-toggle').addEventListener('click', function() {
+        var dark = root.getAttribute('data-theme') === 'dark';
+        if (dark) {
+            root.removeAttribute('data-theme');
+            localStorage.removeItem('diam_dark_mode');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff');
+        } else {
+            root.setAttribute('data-theme', 'dark');
+            localStorage.setItem('diam_dark_mode', '1');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#111111');
+        }
+        syncIcon();
+    });
+
+    var toggle = document.getElementById('nav-toggle');
+    var nav = document.getElementById('docs-nav');
+    var backdrop = document.getElementById('nav-backdrop');
+    if (toggle && nav) {
+        function setNav(open) {
+            nav.classList.toggle('is-open', open);
+            backdrop.classList.toggle('is-open', open);
+            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        toggle.addEventListener('click', function() { setNav(!nav.classList.contains('is-open')); });
+        backdrop.addEventListener('click', function() { setNav(false); });
+    }
+
+    var search = document.getElementById('docs-search');
+    var results = document.getElementById('docs-search-results');
+    if (search && results && window.DOCS_PAGES) {
+        var pages = window.DOCS_PAGES;
+        var activeIndex = -1;
+
+        function hideResults() {
+            results.hidden = true;
+            results.innerHTML = '';
+            activeIndex = -1;
+            search.setAttribute('aria-expanded', 'false');
+        }
+
+        function renderResults(query) {
+            var q = query.trim().toLowerCase();
+            if (!q) { hideResults(); return; }
+            var matches = pages.filter(function(p) {
+                return p.t.toLowerCase().indexOf(q) !== -1 ||
+                       p.s.toLowerCase().indexOf(q) !== -1;
+            }).slice(0, 8);
+            if (!matches.length) {
+                results.innerHTML = '<div class="docs-home__result-empty">No pages found</div>';
+            } else {
+                results.innerHTML = matches.map(function(p, i) {
+                    return '<a class="docs-home__result" href="' + p.u + '" data-i="' + i + '">' +
+                        '<span class="docs-home__result-title"></span>' +
+                        '<span class="docs-home__result-section"></span></a>';
+                }).join('');
+                var links = results.querySelectorAll('.docs-home__result');
+                links.forEach(function(a, i) {
+                    var p = matches[i];
+                    a.querySelector('.docs-home__result-title').textContent = p.t;
+                    a.querySelector('.docs-home__result-section').textContent = p.s;
+                });
+            }
+            results.hidden = false;
+            search.setAttribute('aria-expanded', 'true');
+            activeIndex = -1;
+        }
+
+        search.addEventListener('input', function() { renderResults(search.value); });
+        search.addEventListener('keydown', function(e) {
+            var links = results.querySelectorAll('.docs-home__result');
+            if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                if (!links.length) return;
+                activeIndex = e.key === 'ArrowDown'
+                    ? (activeIndex + 1) % links.length
+                    : (activeIndex - 1 + links.length) % links.length;
+                links.forEach(function(a, i) { a.classList.toggle('is-active', i === activeIndex); });
+            } else if (e.key === 'Enter' && activeIndex >= 0 && links[activeIndex]) {
+                window.location.href = links[activeIndex].getAttribute('href');
+            } else if (e.key === 'Escape') {
+                hideResults();
+            }
+        });
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.docs-home__search')) hideResults();
+        });
+    }
+})();
+</script>
+</body>
+</html>

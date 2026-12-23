@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Developer Documentation — diam Systems Developer</title>
+<meta name="description" content="diamOS developer documentation — apps, drivers, the Era language, the portal, and more.">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="assets/docs.css">
+<script>
+    (function() {
+        if (localStorage.getItem('diam_dark_mode') === '1') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#111111');
+        }
+    })();
+</script>
+</head>
+<body>
+<header class="docs-header">
+    <button type="button" class="docs-nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <a class="docs-header__logo" href="index.html">
+        <img src="images/star.png" alt="diam Systems">
+        <span>developer</span>
+        <span class="docs-header__domain">diamsystems.co.uk</span>
+    </a>
+    <span class="docs-header__spacer"></span>
+    <a class="docs-header__link" href="https://diamsystems.co.uk">diamsystems.co.uk</a>
+    <button type="button" class="docs-header__btn" id="theme-toggle" aria-label="Toggle dark mode">
+        <svg id="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <svg id="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    </button>
+</header>
+<div class="docs-shell">
+<main class="docs-home">
+<p class="docs-home__eyebrow">diam Systems</p>
+<h1 class="docs-home__title">Build on <em>diamOS</em></h1>
+<p class="docs-home__lede">Developer documentation for the diamOS platform — applications, DriverKit drivers, Era daemons, portal clients, shims and system services.</p>
+<div class="docs-home__search">
+    <input type="search" id="docs-search" placeholder="Search the docs&hellip;" autocomplete="off" aria-label="Search documentation" role="combobox" aria-expanded="false" aria-controls="docs-search-results">
+    <div class="docs-home__results" id="docs-search-results" hidden></div>
+</div>
+<div class="docs-home__quick">
+    <span class="docs-home__quick-label">Start here</span>
+    <a class="docs-home__quick-link" href="developing-apps.html">Developing apps</a><a class="docs-home__quick-link" href="tutorials/hello-world.html">Hello World driver</a><a class="docs-home__quick-link" href="driverkit/getting-started.html">DriverKit start</a><a class="docs-home__quick-link" href="era/overview.html">Era overview</a><a class="docs-home__quick-link" href="portal/overview.html">Portal overview</a>
+</div>
+<div class="docs-home__grid">
+<div class="docs-home__card" id="start"><a class="docs-home__card-title" href="developing-apps.html">Getting started</a><span class="docs-home__card-desc">What diamOS is and how to build apps for it.</span><ul class="docs-home__card-links"><li><a href="developing-apps.html">Developing for diamOS</a></li></ul><a class="docs-home__card-all" href="developing-apps.html">All 1 pages &rarr;</a></div>
+<div class="docs-home__card" id="tutorials"><a class="docs-home__card-title" href="tutorials/hello-world.html">Tutorials</a><span class="docs-home__card-desc">Step-by-step guides: drivers, filesystems, encryption.</span><ul class="docs-home__card-links"><li><a href="tutorials/hello-world.html">Tutorial: Hello World Driver</a></li><li><a href="tutorials/filesystem-driver.html">Tutorial: User-Space Filesystem Driver</a></li><li><a href="tutorials/block-encryption.html">Tutorial: Block Encryption Driver</a></li></ul><a class="docs-home__card-all" href="tutorials/hello-world.html">All 3 pages &rarr;</a></div>
+<div class="docs-home__card" id="era"><a class="docs-home__card-title" href="era/overview.html">Era</a><span class="docs-home__card-desc">The Era systems language and its toolchain.</span><ul class="docs-home__card-links"><li><a href="era/overview.html">Era — language overview</a></li><li><a href="era/backstage.html">Backstage API reference</a></li><li><a href="era/language.html">Era language reference</a></li><li><a href="era/systemstarter.html">SystemStarter — service management for Era daemons</a></li></ul><a class="docs-home__card-all" href="era/overview.html">All 4 pages &rarr;</a></div>
+<div class="docs-home__card" id="driverkit"><a class="docs-home__card-title" href="driverkit/getting-started.html">DriverKit</a><span class="docs-home__card-desc">C++17 framework for writing real drivers in user space.</span><ul class="docs-home__card-links"><li><a href="driverkit/getting-started.html">Getting Started with DriverKit</a></li><li><a href="driverkit/DKDictionary.html">DKDictionary — Property Dictionary</a></li><li><a href="driverkit/DKObject.html">DKObject — Reference-Counted Base Class</a></li><li><a href="driverkit/DKService.html">DKService — Base Driver Class</a></li><li><a href="driverkit/DKWorkLoop.html">DKWorkLoop — Event Dispatch Loop</a></li></ul><a class="docs-home__card-all" href="driverkit/getting-started.html">All 7 pages &rarr;</a></div>
+<div class="docs-home__card" id="portal"><a class="docs-home__card-title" href="portal/overview.html">Portal</a><span class="docs-home__card-desc">Hardware services, wire protocol and client APIs.</span><ul class="docs-home__card-links"><li><a href="portal/overview.html">Portal Overview</a></li><li><a href="portal/api-libportal.html">libportal API Reference</a></li><li><a href="portal/api-portal-h.html">portal.h API Reference</a></li><li><a href="portal/capabilities.html">Capability System</a></li><li><a href="portal/priority.html">Priority &amp; QoS</a></li></ul><a class="docs-home__card-all" href="portal/overview.html">All 6 pages &rarr;</a></div>
+<div class="docs-home__card" id="shims"><a class="docs-home__card-title" href="shims/overview.html">Shims</a><span class="docs-home__card-desc">POSIX compatibility layer over portal services.</span><ul class="docs-home__card-links"><li><a href="shims/overview.html">Kernel Shims Overview</a></li><li><a href="shims/blk.html">portal_blk — Block Device Shim</a></li><li><a href="shims/input.html">portal_input — Input Device Shim</a></li><li><a href="shims/net.html">portal_net — Network Shim</a></li><li><a href="shims/vfs.html">portal_vfs — Filesystem Shim</a></li></ul><a class="docs-home__card-all" href="shims/overview.html">All 5 pages &rarr;</a></div>
+<div class="docs-home__card" id="diamfs"><a class="docs-home__card-title" href="diamfs/api.html">diamFS</a><span class="docs-home__card-desc">The filesystem index daemon behind file search.</span><ul class="docs-home__card-links"><li><a href="diamfs/api.html">diamFS API</a></li></ul><a class="docs-home__card-all" href="diamfs/api.html">All 1 pages &rarr;</a></div>
+<div class="docs-home__card" id="server"><a class="docs-home__card-title" href="server/backup.html">diamOS Server</a><span class="docs-home__card-desc">Running, securing and operating diamOS Server.</span><ul class="docs-home__card-links"><li><a href="server/backup.html">diamOS™ Server — backups with diambackup</a></li><li><a href="server/console.html">diamOS™ Console — administrator guide</a></li><li><a href="server/directory.html">diamOS™ Server — directory services</a></li><li><a href="server/first-boot.html">diamOS™ Server — your first 10 minutes</a></li><li><a href="server/hardening.html">diamOS™ Server — hardening checklist</a></li></ul><a class="docs-home__card-all" href="server/backup.html">All 12 pages &rarr;</a></div>
+<div class="docs-home__card" id="updates"><a class="docs-home__card-title" href="updates/channels.html">Updates</a><span class="docs-home__card-desc">Update channels and the bundle format.</span><ul class="docs-home__card-links"><li><a href="updates/channels.html">Update channels</a></li><li><a href="updates/format.html">Update Bundle Format</a></li></ul><a class="docs-home__card-all" href="updates/channels.html">All 2 pages &rarr;</a></div>
+<div class="docs-home__card" id="whitepaper"><a class="docs-home__card-title" href="whitepaper/whitepaper.html">Whitepaper</a><span class="docs-home__card-desc">Core technologies overview for diamOS Bloom.</span><ul class="docs-home__card-links"><li><a href="whitepaper/whitepaper.html">diamOS™ Bloom — Core Technologies Overview</a></li></ul><a class="docs-home__card-all" href="whitepaper/whitepaper.html">All 1 pages &rarr;</a></div>
+<div class="docs-home__card" id="legal"><a class="docs-home__card-title" href="legal/TERMS_AND_CONDITIONS.html">Legal</a><span class="docs-home__card-desc">Terms and conditions for diamOS.</span><ul class="docs-home__card-links"><li><a href="legal/TERMS_AND_CONDITIONS.html">diamOS™ Terms and Conditions</a></li></ul><a class="docs-home__card-all" href="legal/TERMS_AND_CONDITIONS.html">All 1 pages &rarr;</a></div>
+</div>
+</main>
+</div>
+<script>window.DOCS_PAGES = [{"t": "Developing for diamOS", "s": "Getting started", "u": "developing-apps.html"}, {"t": "Tutorial: Hello World Driver", "s": "Tutorials", "u": "tutorials/hello-world.html"}, {"t": "Tutorial: User-Space Filesystem Driver", "s": "Tutorials", "u": "tutorials/filesystem-driver.html"}, {"t": "Tutorial: Block Encryption Driver", "s": "Tutorials", "u": "tutorials/block-encryption.html"}, {"t": "Era \u2014 language overview", "s": "Era", "u": "era/overview.html"}, {"t": "Backstage API reference", "s": "Era", "u": "era/backstage.html"}, {"t": "Era language reference", "s": "Era", "u": "era/language.html"}, {"t": "SystemStarter \u2014 service management for Era daemons", "s": "Era", "u": "era/systemstarter.html"}, {"t": "Getting Started with DriverKit", "s": "DriverKit", "u": "driverkit/getting-started.html"}, {"t": "DKDictionary \u2014 Property Dictionary", "s": "DriverKit", "u": "driverkit/DKDictionary.html"}, {"t": "DKObject \u2014 Reference-Counted Base Class", "s": "DriverKit", "u": "driverkit/DKObject.html"}, {"t": "DKService \u2014 Base Driver Class", "s": "DriverKit", "u": "driverkit/DKService.html"}, {"t": "DKWorkLoop \u2014 Event Dispatch Loop", "s": "DriverKit", "u": "driverkit/DKWorkLoop.html"}, {"t": "Logging", "s": "DriverKit", "u": "driverkit/logging.html"}, {"t": "Driver Registration", "s": "DriverKit", "u": "driverkit/registration.html"}, {"t": "Portal Overview", "s": "Portal", "u": "portal/overview.html"}, {"t": "libportal API Reference", "s": "Portal", "u": "portal/api-libportal.html"}, {"t": "portal.h API Reference", "s": "Portal", "u": "portal/api-portal-h.html"}, {"t": "Capability System", "s": "Portal", "u": "portal/capabilities.html"}, {"t": "Priority & QoS", "s": "Portal", "u": "portal/priority.html"}, {"t": "Wire Protocol", "s": "Portal", "u": "portal/wire-protocol.html"}, {"t": "Kernel Shims Overview", "s": "Shims", "u": "shims/overview.html"}, {"t": "portal_blk \u2014 Block Device Shim", "s": "Shims", "u": "shims/blk.html"}, {"t": "portal_input \u2014 Input Device Shim", "s": "Shims", "u": "shims/input.html"}, {"t": "portal_net \u2014 Network Shim", "s": "Shims", "u": "shims/net.html"}, {"t": "portal_vfs \u2014 Filesystem Shim", "s": "Shims", "u": "shims/vfs.html"}, {"t": "diamFS API", "s": "diamFS", "u": "diamfs/api.html"}, {"t": "diamOS\u2122 Server \u2014 backups with diambackup", "s": "diamOS Server", "u": "server/backup.html"}, {"t": "diamOS\u2122 Console \u2014 administrator guide", "s": "diamOS Server", "u": "server/console.html"}, {"t": "diamOS\u2122 Server \u2014 directory services", "s": "diamOS Server", "u": "server/directory.html"}, {"t": "diamOS\u2122 Server \u2014 your first 10 minutes", "s": "diamOS Server", "u": "server/first-boot.html"}, {"t": "diamOS\u2122 Server \u2014 hardening checklist", "s": "diamOS Server", "u": "server/hardening.html"}, {"t": "diamOS\u2122 Server \u2014 high availability", "s": "diamOS Server", "u": "server/high-availability.html"}, {"t": "diamOS\u2122 Server \u2014 monitoring", "s": "diamOS Server", "u": "server/monitoring.html"}, {"t": "diamOS\u2122 Server \u2014 remote access & VPN", "s": "diamOS Server", "u": "server/remote-access.html"}, {"t": "diamOS\u2122 Server \u2014 role catalog", "s": "diamOS Server", "u": "server/roles.html"}, {"t": "diamOS\u2122 Server \u2014 storage guide", "s": "diamOS Server", "u": "server/storage.html"}, {"t": "diamOS\u2122 Server \u2014 system updates & rollback", "s": "diamOS Server", "u": "server/upgrades.html"}, {"t": "diamOS\u2122 Server \u2014 virtualization", "s": "diamOS Server", "u": "server/virtualization.html"}, {"t": "Update channels", "s": "Updates", "u": "updates/channels.html"}, {"t": "Update Bundle Format", "s": "Updates", "u": "updates/format.html"}, {"t": "diamOS\u2122 Bloom \u2014 Core Technologies Overview", "s": "Whitepaper", "u": "whitepaper/whitepaper.html"}, {"t": "diamOS\u2122 Terms and Conditions", "s": "Legal", "u": "legal/TERMS_AND_CONDITIONS.html"}];</script>
+<footer class="docs-footer">
+    <span>&copy; diam Systems Ltd</span>
+    <span>
+        <a href="https://diamsystems.co.uk">diamsystems.co.uk</a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://diamsystems.co.uk/legal/terms">Terms</a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://diamsystems.co.uk/privacy">Privacy</a>
+    </span>
+</footer>
+<script>
+(function() {
+    var root = document.documentElement;
+    var moon = document.getElementById('theme-icon-moon');
+    var sun = document.getElementById('theme-icon-sun');
+    function syncIcon() {
+        var dark = root.getAttribute('data-theme') === 'dark';
+        moon.style.display = dark ? 'none' : '';
+        sun.style.display = dark ? '' : 'none';
+    }
+    syncIcon();
+    document.getElementById('theme-toggle').addEventListener('click', function() {
+        var dark = root.getAttribute('data-theme') === 'dark';
+        if (dark) {
+            root.removeAttribute('data-theme');
+            localStorage.removeItem('diam_dark_mode');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff');
+        } else {
+            root.setAttribute('data-theme', 'dark');
+            localStorage.setItem('diam_dark_mode', '1');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#111111');
+        }
+        syncIcon();
+    });
+
+    var toggle = document.getElementById('nav-toggle');
+    var nav = document.getElementById('docs-nav');
+    var backdrop = document.getElementById('nav-backdrop');
+    if (toggle && nav) {
+        function setNav(open) {
+            nav.classList.toggle('is-open', open);
+            backdrop.classList.toggle('is-open', open);
+            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        toggle.addEventListener('click', function() { setNav(!nav.classList.contains('is-open')); });
+        backdrop.addEventListener('click', function() { setNav(false); });
+    }
+
+    var search = document.getElementById('docs-search');
+    var results = document.getElementById('docs-search-results');
+    if (search && results && window.DOCS_PAGES) {
+        var pages = window.DOCS_PAGES;
+        var activeIndex = -1;
+
+        function hideResults() {
+            results.hidden = true;
+            results.innerHTML = '';
+            activeIndex = -1;
+            search.setAttribute('aria-expanded', 'false');
+        }
+
+        function renderResults(query) {
+            var q = query.trim().toLowerCase();
+            if (!q) { hideResults(); return; }
+            var matches = pages.filter(function(p) {
+                return p.t.toLowerCase().indexOf(q) !== -1 ||
+                       p.s.toLowerCase().indexOf(q) !== -1;
+            }).slice(0, 8);
+            if (!matches.length) {
+                results.innerHTML = '<div class="docs-home__result-empty">No pages found</div>';
+            } else {
+                results.innerHTML = matches.map(function(p, i) {
+                    return '<a class="docs-home__result" href="' + p.u + '" data-i="' + i + '">' +
+                        '<span class="docs-home__result-title"></span>' +
+                        '<span class="docs-home__result-section"></span></a>';
+                }).join('');
+                var links = results.querySelectorAll('.docs-home__result');
+                links.forEach(function(a, i) {
+                    var p = matches[i];
+                    a.querySelector('.docs-home__result-title').textContent = p.t;
+                    a.querySelector('.docs-home__result-section').textContent = p.s;
+                });
+            }
+            results.hidden = false;
+            search.setAttribute('aria-expanded', 'true');
+            activeIndex = -1;
+        }
+
+        search.addEventListener('input', function() { renderResults(search.value); });
+        search.addEventListener('keydown', function(e) {
+            var links = results.querySelectorAll('.docs-home__result');
+            if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                if (!links.length) return;
+                activeIndex = e.key === 'ArrowDown'
+                    ? (activeIndex + 1) % links.length
+                    : (activeIndex - 1 + links.length) % links.length;
+                links.forEach(function(a, i) { a.classList.toggle('is-active', i === activeIndex); });
+            } else if (e.key === 'Enter' && activeIndex >= 0 && links[activeIndex]) {
+                window.location.href = links[activeIndex].getAttribute('href');
+            } else if (e.key === 'Escape') {
+                hideResults();
+            }
+        });
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.docs-home__search')) hideResults();
+        });
+    }
+})();
+</script>
+</body>
+</html>

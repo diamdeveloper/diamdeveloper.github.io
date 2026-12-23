@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DKService — Base Driver Class — diam Systems Developer</title>
+<meta name="description" content="DKService — Base Driver Class — DriverKit — diam Systems developer documentation">
+<link rel="icon" type="image/png" href="../images/favicon.png">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="../assets/docs.css">
+<script>
+    (function() {
+        if (localStorage.getItem('diam_dark_mode') === '1') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#111111');
+        }
+    })();
+</script>
+</head>
+<body>
+<header class="docs-header">
+    <button type="button" class="docs-nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <a class="docs-header__logo" href="../index.html">
+        <img src="../images/star.png" alt="diam Systems">
+        <span>developer</span>
+        <span class="docs-header__domain">diamsystems.co.uk</span>
+    </a>
+    <span class="docs-header__spacer"></span>
+    <a class="docs-header__link" href="https://diamsystems.co.uk">diamsystems.co.uk</a>
+    <button type="button" class="docs-header__btn" id="theme-toggle" aria-label="Toggle dark mode">
+        <svg id="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <svg id="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    </button>
+</header>
+<div class="docs-shell">
+<nav class="docs-nav" id="docs-nav" aria-label="Documentation">
+<div class="docs-nav__section"><span class="docs-nav__label">Getting started</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../developing-apps.html">Developing for diamOS</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Tutorials</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../tutorials/hello-world.html">Tutorial: Hello World Driver</a></li>
+<li><a class="docs-nav__link" href="../tutorials/filesystem-driver.html">Tutorial: User-Space Filesystem Driver</a></li>
+<li><a class="docs-nav__link" href="../tutorials/block-encryption.html">Tutorial: Block Encryption Driver</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Era</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../era/overview.html">Era — language overview</a></li>
+<li><a class="docs-nav__link" href="../era/backstage.html">Backstage API reference</a></li>
+<li><a class="docs-nav__link" href="../era/language.html">Era language reference</a></li>
+<li><a class="docs-nav__link" href="../era/systemstarter.html">SystemStarter — service management for Era daemons</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">DriverKit</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../driverkit/getting-started.html">Getting Started with DriverKit</a></li>
+<li><a class="docs-nav__link" href="../driverkit/DKDictionary.html">DKDictionary — Property Dictionary</a></li>
+<li><a class="docs-nav__link" href="../driverkit/DKObject.html">DKObject — Reference-Counted Base Class</a></li>
+<li><a class="docs-nav__link is-active" href="../driverkit/DKService.html">DKService — Base Driver Class</a></li>
+<li><a class="docs-nav__link" href="../driverkit/DKWorkLoop.html">DKWorkLoop — Event Dispatch Loop</a></li>
+<li><a class="docs-nav__link" href="../driverkit/logging.html">Logging</a></li>
+<li><a class="docs-nav__link" href="../driverkit/registration.html">Driver Registration</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Portal</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../portal/overview.html">Portal Overview</a></li>
+<li><a class="docs-nav__link" href="../portal/api-libportal.html">libportal API Reference</a></li>
+<li><a class="docs-nav__link" href="../portal/api-portal-h.html">portal.h API Reference</a></li>
+<li><a class="docs-nav__link" href="../portal/capabilities.html">Capability System</a></li>
+<li><a class="docs-nav__link" href="../portal/priority.html">Priority &amp; QoS</a></li>
+<li><a class="docs-nav__link" href="../portal/wire-protocol.html">Wire Protocol</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Shims</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../shims/overview.html">Kernel Shims Overview</a></li>
+<li><a class="docs-nav__link" href="../shims/blk.html">portal_blk — Block Device Shim</a></li>
+<li><a class="docs-nav__link" href="../shims/input.html">portal_input — Input Device Shim</a></li>
+<li><a class="docs-nav__link" href="../shims/net.html">portal_net — Network Shim</a></li>
+<li><a class="docs-nav__link" href="../shims/vfs.html">portal_vfs — Filesystem Shim</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">diamFS</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../diamfs/api.html">diamFS API</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">diamOS Server</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../server/backup.html">diamOS™ Server — backups with diambackup</a></li>
+<li><a class="docs-nav__link" href="../server/console.html">diamOS™ Console — administrator guide</a></li>
+<li><a class="docs-nav__link" href="../server/directory.html">diamOS™ Server — directory services</a></li>
+<li><a class="docs-nav__link" href="../server/first-boot.html">diamOS™ Server — your first 10 minutes</a></li>
+<li><a class="docs-nav__link" href="../server/hardening.html">diamOS™ Server — hardening checklist</a></li>
+<li><a class="docs-nav__link" href="../server/high-availability.html">diamOS™ Server — high availability</a></li>
+<li><a class="docs-nav__link" href="../server/monitoring.html">diamOS™ Server — monitoring</a></li>
+<li><a class="docs-nav__link" href="../server/remote-access.html">diamOS™ Server — remote access &amp; VPN</a></li>
+<li><a class="docs-nav__link" href="../server/roles.html">diamOS™ Server — role catalog</a></li>
+<li><a class="docs-nav__link" href="../server/storage.html">diamOS™ Server — storage guide</a></li>
+<li><a class="docs-nav__link" href="../server/upgrades.html">diamOS™ Server — system updates &amp; rollback</a></li>
+<li><a class="docs-nav__link" href="../server/virtualization.html">diamOS™ Server — virtualization</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Updates</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../updates/channels.html">Update channels</a></li>
+<li><a class="docs-nav__link" href="../updates/format.html">Update Bundle Format</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Whitepaper</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../whitepaper/whitepaper.html">diamOS™ Bloom — Core Technologies Overview</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Legal</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../legal/TERMS_AND_CONDITIONS.html">diamOS™ Terms and Conditions</a></li>
+</ul></div>
+</nav>
+<div class="docs-nav-backdrop" id="nav-backdrop"></div>
+<main class="docs-article">
+<div class="docs-breadcrumb"><a href="../index.html">Docs</a><span class="docs-breadcrumb__sep">/</span><a href="../index.html#driverkit">DriverKit</a><span class="docs-breadcrumb__sep">/</span>DKService — Base Driver Class</div>
+<article class="prose">
+<h1 id="dkservice-base-driver-class">DKService — Base Driver Class</h1>
+<p>Header: <code>&lt;driverkit/DKService.h&gt;</code></p>
+<h2 id="overview">Overview</h2>
+<p><code>DKService</code> is the base class for all DriverKit drivers. It provides the lifecycle (init → start → message loop → stop → free), message handling, reply helpers, power management callbacks, and property access.</p>
+<p>Every driver you write inherits from <code>DKService</code> and overrides the methods it needs.</p>
+<h2 id="class-definition">Class Definition</h2>
+<pre><code class="language-cpp">namespace dk {
+
+class DKService : public DKObject {
+public:
+    // Lifecycle
+    virtual bool init(DKDictionary *properties);
+    virtual bool start();
+    virtual void stop();
+
+    // Message handling
+    virtual DKMessageResult handleMessage(const portal_message &amp;msg);
+    virtual DKMessageResult handleUrgentMessage(const portal_message &amp;msg);
+
+    // Power management
+    virtual void powerStateWillChangeTo(DKPowerState newState);
+    virtual void powerStateDidChangeTo(DKPowerState newState);
+
+    // Reply helpers
+    int replyOK(const portal_message &amp;req,
+                const void *data = nullptr, uint32_t len = 0);
+    int replyError(const portal_message &amp;req, const char *errmsg);
+    int replyRaw(const portal_message &amp;req, uint32_t type,
+                 const void *data, uint32_t len);
+    int sendCommand(uint32_t type, const void *data, uint32_t len);
+
+    // Properties
+    DKDictionary *getProperties();
+    void setProperty(const std::string &amp;key, const std::string &amp;val);
+    void setProperty(const std::string &amp;key, int64_t val);
+    void setProperty(const std::string &amp;key, bool val);
+    std::string getStringProperty(const std::string &amp;key,
+                                  const std::string &amp;def = &quot;&quot;) const;
+    int64_t getNumberProperty(const std::string &amp;key, int64_t def = 0) const;
+
+    // Accessors
+    const char    *getName() const;
+    uint32_t       getCapabilities() const;
+    uint32_t       getServerID() const;
+    DKWorkLoop    *getWorkLoop();
+    portal_ctx_t  *getPortalContext();
+    bool           isRunning() const;
+};
+
+}
+</code></pre>
+<h2 id="lifecycle-methods">Lifecycle Methods</h2>
+<h3 id="init-dkdictionary-properties">init(DKDictionary *properties)</h3>
+<p>Called first, before the portal is connected. Use for:</p>
+<ul>
+<li>Setting up initial properties</li>
+<li>Parsing configuration</li>
+<li>Validating preconditions</li>
+</ul>
+<p>Return <code>true</code> to continue, <code>false</code> to abort.</p>
+<pre><code class="language-cpp">bool init(DKDictionary *props) override {
+    if (!DKService::init(props)) return false;   // always call super
+    setProperty(&quot;vendor&quot;, &quot;diamSystems&quot;);
+    return true;
+}
+</code></pre>
+<h3 id="start">start()</h3>
+<p>Called after the portal is connected and the work loop is created. The driver is now live. Use for:</p>
+<ul>
+<li>Allocating resources</li>
+<li>Opening files/devices</li>
+<li>Setting up timers</li>
+<li>Starting background threads</li>
+</ul>
+<pre><code class="language-cpp">bool start() override {
+    m_fd = open(&quot;/dev/sda&quot;, O_RDWR);
+    if (m_fd &lt; 0) return false;
+
+    getWorkLoop()-&gt;addTimer(1000, [this]() { checkHealth(); });
+    return true;
+}
+</code></pre>
+<h3 id="stop">stop()</h3>
+<p>Called during shutdown (SIGINT/SIGTERM). Use for:</p>
+<ul>
+<li>Releasing resources</li>
+<li>Flushing buffers</li>
+<li>Closing files</li>
+</ul>
+<pre><code class="language-cpp">void stop() override {
+    close(m_fd);
+    DKLogInfo(&quot;stopped&quot;);
+}
+</code></pre>
+<h2 id="message-handling">Message Handling</h2>
+<h3 id="handlemessage-const-portal-message-msg">handleMessage(const portal_message &amp;msg)</h3>
+<p>Called for every normal-priority message from the kernel. Return:</p>
+<ul>
+<li><code>DKMessageResult::Handled</code> — message was processed</li>
+<li><code>DKMessageResult::NotHandled</code> — message not recognized (framework logs a warning)</li>
+<li><code>DKMessageResult::Deferred</code> — reply will be sent later (async)</li>
+</ul>
+<pre><code class="language-cpp">DKMessageResult handleMessage(const portal_message &amp;msg) override {
+    switch (msg.type) {
+    case PORTAL_REQ_FS_READ:
+        handleRead(msg);
+        return DKMessageResult::Handled;
+    default:
+        return DKMessageResult::NotHandled;
+    }
+}
+</code></pre>
+<h3 id="handleurgentmessage-const-portal-message-msg">handleUrgentMessage(const portal_message &amp;msg)</h3>
+<p>Called for urgent-priority messages. Default implementation forwards to <code>handleMessage()</code>. Override for time-critical handling:</p>
+<pre><code class="language-cpp">DKMessageResult handleUrgentMessage(const portal_message &amp;msg) override {
+    if (msg.type == PORTAL_REQ_PWR_STATE) {
+        emergencyFlush();
+        replyOK(msg);
+        return DKMessageResult::Handled;
+    }
+    return handleMessage(msg);
+}
+</code></pre>
+<h2 id="reply-helpers">Reply Helpers</h2>
+<h3 id="replyok">replyOK</h3>
+<pre><code class="language-cpp">int replyOK(const portal_message &amp;req,
+            const void *data = nullptr, uint32_t len = 0);
+</code></pre>
+<p>Send a <code>PORTAL_RESP_OK</code> response to the given request. Optionally include response data.</p>
+<h3 id="replyerror">replyError</h3>
+<pre><code class="language-cpp">int replyError(const portal_message &amp;req, const char *errmsg);
+</code></pre>
+<p>Send a <code>PORTAL_RESP_ERROR</code> response with an error message string.</p>
+<h3 id="replyraw">replyRaw</h3>
+<pre><code class="language-cpp">int replyRaw(const portal_message &amp;req, uint32_t type,
+             const void *data, uint32_t len);
+</code></pre>
+<p>Send a response with a custom type code. Used when the response format is more complex.</p>
+<h3 id="sendcommand">sendCommand</h3>
+<pre><code class="language-cpp">int sendCommand(uint32_t type, const void *data, uint32_t len);
+</code></pre>
+<p>Send a message to the kernel that is <strong>not</strong> a response to a request. Used for unsolicited notifications.</p>
+<h2 id="power-management">Power Management</h2>
+<h3 id="powerstatewillchangeto-dkpowerstate-newstate">powerStateWillChangeTo(DKPowerState newState)</h3>
+<p>Called before the system transitions to a new power state. Use for pre-sleep flushes:</p>
+<pre><code class="language-cpp">void powerStateWillChangeTo(DKPowerState state) override {
+    if (state == DKPowerState::Standby) {
+        flushAllBuffers();
+    }
+}
+</code></pre>
+<h3 id="powerstatedidchangeto-dkpowerstate-newstate">powerStateDidChangeTo(DKPowerState newState)</h3>
+<p>Called after the transition completes. Use for post-wake reinitialization:</p>
+<pre><code class="language-cpp">void powerStateDidChangeTo(DKPowerState state) override {
+    if (state == DKPowerState::On) {
+        reinitHardware();
+    }
+}
+</code></pre>
+<h3 id="dkpowerstate">DKPowerState</h3>
+<pre><code class="language-cpp">enum class DKPowerState : uint32_t {
+    Off     = 0,
+    Standby = 1,
+    On      = 2,
+};
+</code></pre>
+<h2 id="accessors">Accessors</h2>
+<div class="prose__table-wrap"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>getName()</code></td>
+<td>Driver name (from registration)</td>
+</tr>
+<tr>
+<td><code>getCapabilities()</code></td>
+<td>PORTAL_CAP_* bitmask</td>
+</tr>
+<tr>
+<td><code>getServerID()</code></td>
+<td>Portal slot ID (0–15)</td>
+</tr>
+<tr>
+<td><code>getWorkLoop()</code></td>
+<td>The DKWorkLoop instance</td>
+</tr>
+<tr>
+<td><code>getPortalContext()</code></td>
+<td>Raw <code>portal_ctx_t*</code> for direct libportal calls</td>
+</tr>
+<tr>
+<td><code>isRunning()</code></td>
+<td><code>true</code> while the work loop is active</td>
+</tr>
+</tbody>
+</table></div>
+
+</article>
+<nav class="docs-pager" aria-label="Pagination">
+<a href="../driverkit/DKObject.html"><span class="docs-pager__dir">Previous</span><span class="docs-pager__title">DKObject — Reference-Counted Base Class</span></a>
+<a class="docs-pager__next" href="../driverkit/DKWorkLoop.html"><span class="docs-pager__dir">Next</span><span class="docs-pager__title">DKWorkLoop — Event Dispatch Loop</span></a>
+</nav>
+</main>
+<aside class="docs-toc"><span class="docs-toc__label">On this page</span><ul><li><a class="" href="#overview">Overview</a></li><li><a class="" href="#class-definition">Class Definition</a></li><li><a class="" href="#lifecycle-methods">Lifecycle Methods</a></li><li><a class="toc-h3" href="#init-dkdictionary-properties">init(DKDictionary *properties)</a></li><li><a class="toc-h3" href="#start">start()</a></li><li><a class="toc-h3" href="#stop">stop()</a></li><li><a class="" href="#message-handling">Message Handling</a></li><li><a class="toc-h3" href="#handlemessage-const-portal-message-msg">handleMessage(const portal_message &amp;msg)</a></li><li><a class="toc-h3" href="#handleurgentmessage-const-portal-message-msg">handleUrgentMessage(const portal_message &amp;msg)</a></li><li><a class="" href="#reply-helpers">Reply Helpers</a></li><li><a class="toc-h3" href="#replyok">replyOK</a></li><li><a class="toc-h3" href="#replyerror">replyError</a></li><li><a class="toc-h3" href="#replyraw">replyRaw</a></li><li><a class="toc-h3" href="#sendcommand">sendCommand</a></li><li><a class="" href="#power-management">Power Management</a></li><li><a class="toc-h3" href="#powerstatewillchangeto-dkpowerstate-newstate">powerStateWillChangeTo(DKPowerState newState)</a></li><li><a class="toc-h3" href="#powerstatedidchangeto-dkpowerstate-newstate">powerStateDidChangeTo(DKPowerState newState)</a></li><li><a class="toc-h3" href="#dkpowerstate">DKPowerState</a></li><li><a class="" href="#accessors">Accessors</a></li></ul></aside>
+</div>
+<footer class="docs-footer">
+    <span>&copy; diam Systems Ltd</span>
+    <span>
+        <a href="https://diamsystems.co.uk">diamsystems.co.uk</a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://diamsystems.co.uk/legal/terms">Terms</a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://diamsystems.co.uk/privacy">Privacy</a>
+    </span>
+</footer>
+<script>
+(function() {
+    var root = document.documentElement;
+    var moon = document.getElementById('theme-icon-moon');
+    var sun = document.getElementById('theme-icon-sun');
+    function syncIcon() {
+        var dark = root.getAttribute('data-theme') === 'dark';
+        moon.style.display = dark ? 'none' : '';
+        sun.style.display = dark ? '' : 'none';
+    }
+    syncIcon();
+    document.getElementById('theme-toggle').addEventListener('click', function() {
+        var dark = root.getAttribute('data-theme') === 'dark';
+        if (dark) {
+            root.removeAttribute('data-theme');
+            localStorage.removeItem('diam_dark_mode');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff');
+        } else {
+            root.setAttribute('data-theme', 'dark');
+            localStorage.setItem('diam_dark_mode', '1');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#111111');
+        }
+        syncIcon();
+    });
+
+    var toggle = document.getElementById('nav-toggle');
+    var nav = document.getElementById('docs-nav');
+    var backdrop = document.getElementById('nav-backdrop');
+    if (toggle && nav) {
+        function setNav(open) {
+            nav.classList.toggle('is-open', open);
+            backdrop.classList.toggle('is-open', open);
+            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        toggle.addEventListener('click', function() { setNav(!nav.classList.contains('is-open')); });
+        backdrop.addEventListener('click', function() { setNav(false); });
+    }
+
+    var search = document.getElementById('docs-search');
+    var results = document.getElementById('docs-search-results');
+    if (search && results && window.DOCS_PAGES) {
+        var pages = window.DOCS_PAGES;
+        var activeIndex = -1;
+
+        function hideResults() {
+            results.hidden = true;
+            results.innerHTML = '';
+            activeIndex = -1;
+            search.setAttribute('aria-expanded', 'false');
+        }
+
+        function renderResults(query) {
+            var q = query.trim().toLowerCase();
+            if (!q) { hideResults(); return; }
+            var matches = pages.filter(function(p) {
+                return p.t.toLowerCase().indexOf(q) !== -1 ||
+                       p.s.toLowerCase().indexOf(q) !== -1;
+            }).slice(0, 8);
+            if (!matches.length) {
+                results.innerHTML = '<div class="docs-home__result-empty">No pages found</div>';
+            } else {
+                results.innerHTML = matches.map(function(p, i) {
+                    return '<a class="docs-home__result" href="' + p.u + '" data-i="' + i + '">' +
+                        '<span class="docs-home__result-title"></span>' +
+                        '<span class="docs-home__result-section"></span></a>';
+                }).join('');
+                var links = results.querySelectorAll('.docs-home__result');
+                links.forEach(function(a, i) {
+                    var p = matches[i];
+                    a.querySelector('.docs-home__result-title').textContent = p.t;
+                    a.querySelector('.docs-home__result-section').textContent = p.s;
+                });
+            }
+            results.hidden = false;
+            search.setAttribute('aria-expanded', 'true');
+            activeIndex = -1;
+        }
+
+        search.addEventListener('input', function() { renderResults(search.value); });
+        search.addEventListener('keydown', function(e) {
+            var links = results.querySelectorAll('.docs-home__result');
+            if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                if (!links.length) return;
+                activeIndex = e.key === 'ArrowDown'
+                    ? (activeIndex + 1) % links.length
+                    : (activeIndex - 1 + links.length) % links.length;
+                links.forEach(function(a, i) { a.classList.toggle('is-active', i === activeIndex); });
+            } else if (e.key === 'Enter' && activeIndex >= 0 && links[activeIndex]) {
+                window.location.href = links[activeIndex].getAttribute('href');
+            } else if (e.key === 'Escape') {
+                hideResults();
+            }
+        });
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.docs-home__search')) hideResults();
+        });
+    }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>libportal API Reference — diam Systems Developer</title>
+<meta name="description" content="libportal API Reference — Portal — diam Systems developer documentation">
+<link rel="icon" type="image/png" href="../images/favicon.png">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="../assets/docs.css">
+<script>
+    (function() {
+        if (localStorage.getItem('diam_dark_mode') === '1') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#111111');
+        }
+    })();
+</script>
+</head>
+<body>
+<header class="docs-header">
+    <button type="button" class="docs-nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <a class="docs-header__logo" href="../index.html">
+        <img src="../images/star.png" alt="diam Systems">
+        <span>developer</span>
+        <span class="docs-header__domain">diamsystems.co.uk</span>
+    </a>
+    <span class="docs-header__spacer"></span>
+    <a class="docs-header__link" href="https://diamsystems.co.uk">diamsystems.co.uk</a>
+    <button type="button" class="docs-header__btn" id="theme-toggle" aria-label="Toggle dark mode">
+        <svg id="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <svg id="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    </button>
+</header>
+<div class="docs-shell">
+<nav class="docs-nav" id="docs-nav" aria-label="Documentation">
+<div class="docs-nav__section"><span class="docs-nav__label">Getting started</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../developing-apps.html">Developing for diamOS</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Tutorials</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../tutorials/hello-world.html">Tutorial: Hello World Driver</a></li>
+<li><a class="docs-nav__link" href="../tutorials/filesystem-driver.html">Tutorial: User-Space Filesystem Driver</a></li>
+<li><a class="docs-nav__link" href="../tutorials/block-encryption.html">Tutorial: Block Encryption Driver</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Era</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../era/overview.html">Era — language overview</a></li>
+<li><a class="docs-nav__link" href="../era/backstage.html">Backstage API reference</a></li>
+<li><a class="docs-nav__link" href="../era/language.html">Era language reference</a></li>
+<li><a class="docs-nav__link" href="../era/systemstarter.html">SystemStarter — service management for Era daemons</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">DriverKit</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../driverkit/getting-started.html">Getting Started with DriverKit</a></li>
+<li><a class="docs-nav__link" href="../driverkit/DKDictionary.html">DKDictionary — Property Dictionary</a></li>
+<li><a class="docs-nav__link" href="../driverkit/DKObject.html">DKObject — Reference-Counted Base Class</a></li>
+<li><a class="docs-nav__link" href="../driverkit/DKService.html">DKService — Base Driver Class</a></li>
+<li><a class="docs-nav__link" href="../driverkit/DKWorkLoop.html">DKWorkLoop — Event Dispatch Loop</a></li>
+<li><a class="docs-nav__link" href="../driverkit/logging.html">Logging</a></li>
+<li><a class="docs-nav__link" href="../driverkit/registration.html">Driver Registration</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Portal</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../portal/overview.html">Portal Overview</a></li>
+<li><a class="docs-nav__link is-active" href="../portal/api-libportal.html">libportal API Reference</a></li>
+<li><a class="docs-nav__link" href="../portal/api-portal-h.html">portal.h API Reference</a></li>
+<li><a class="docs-nav__link" href="../portal/capabilities.html">Capability System</a></li>
+<li><a class="docs-nav__link" href="../portal/priority.html">Priority &amp; QoS</a></li>
+<li><a class="docs-nav__link" href="../portal/wire-protocol.html">Wire Protocol</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Shims</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../shims/overview.html">Kernel Shims Overview</a></li>
+<li><a class="docs-nav__link" href="../shims/blk.html">portal_blk — Block Device Shim</a></li>
+<li><a class="docs-nav__link" href="../shims/input.html">portal_input — Input Device Shim</a></li>
+<li><a class="docs-nav__link" href="../shims/net.html">portal_net — Network Shim</a></li>
+<li><a class="docs-nav__link" href="../shims/vfs.html">portal_vfs — Filesystem Shim</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">diamFS</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../diamfs/api.html">diamFS API</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">diamOS Server</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../server/backup.html">diamOS™ Server — backups with diambackup</a></li>
+<li><a class="docs-nav__link" href="../server/console.html">diamOS™ Console — administrator guide</a></li>
+<li><a class="docs-nav__link" href="../server/directory.html">diamOS™ Server — directory services</a></li>
+<li><a class="docs-nav__link" href="../server/first-boot.html">diamOS™ Server — your first 10 minutes</a></li>
+<li><a class="docs-nav__link" href="../server/hardening.html">diamOS™ Server — hardening checklist</a></li>
+<li><a class="docs-nav__link" href="../server/high-availability.html">diamOS™ Server — high availability</a></li>
+<li><a class="docs-nav__link" href="../server/monitoring.html">diamOS™ Server — monitoring</a></li>
+<li><a class="docs-nav__link" href="../server/remote-access.html">diamOS™ Server — remote access &amp; VPN</a></li>
+<li><a class="docs-nav__link" href="../server/roles.html">diamOS™ Server — role catalog</a></li>
+<li><a class="docs-nav__link" href="../server/storage.html">diamOS™ Server — storage guide</a></li>
+<li><a class="docs-nav__link" href="../server/upgrades.html">diamOS™ Server — system updates &amp; rollback</a></li>
+<li><a class="docs-nav__link" href="../server/virtualization.html">diamOS™ Server — virtualization</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Updates</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../updates/channels.html">Update channels</a></li>
+<li><a class="docs-nav__link" href="../updates/format.html">Update Bundle Format</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Whitepaper</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../whitepaper/whitepaper.html">diamOS™ Bloom — Core Technologies Overview</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Legal</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../legal/TERMS_AND_CONDITIONS.html">diamOS™ Terms and Conditions</a></li>
+</ul></div>
+</nav>
+<div class="docs-nav-backdrop" id="nav-backdrop"></div>
+<main class="docs-article">
+<div class="docs-breadcrumb"><a href="../index.html">Docs</a><span class="docs-breadcrumb__sep">/</span><a href="../index.html#portal">Portal</a><span class="docs-breadcrumb__sep">/</span>libportal API Reference</div>
+<article class="prose">
+<h1 id="libportal-api-reference">libportal API Reference</h1>
+<p><code>libportal.so</code> is the C user-space library that wraps the portal kernel interface. Header: <code>server_api.h</code>.</p>
+<h2 id="lifecycle">Lifecycle</h2>
+<h3 id="portal-open">portal_open</h3>
+<pre><code class="language-c">portal_ctx_t *portal_open(uint32_t capabilities, const char *name);
+</code></pre>
+<p>Open <code>/dev/portal</code>, register with the given capability mask and human-readable name, and mmap the per-server shared memory.</p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>capabilities</code> — Bitmask of <code>PORTAL_CAP_*</code> values. Must not be 0.</li>
+<li><code>name</code> — Server name (up to 31 characters). Used for diagnostics. Pass <code>NULL</code> for &quot;unnamed&quot;.</li>
+</ul>
+<p><strong>Returns:</strong> Opaque context pointer on success, <code>NULL</code> on failure (check <code>errno</code>).</p>
+<p><strong>Common errors:</strong></p>
+<ul>
+<li><code>EPERM</code> — not running as root / missing <code>CAP_SYS_ADMIN</code></li>
+<li><code>ENOSPC</code> — all 16 server slots full</li>
+<li><code>EINVAL</code> — capabilities is 0</li>
+<li><code>EPROTO</code> — shared memory magic mismatch (kernel/user version mismatch)</li>
+</ul>
+<hr>
+<h3 id="portal-close">portal_close</h3>
+<pre><code class="language-c">void portal_close(portal_ctx_t *ctx);
+</code></pre>
+<p>Unregister from the portal, unmap shared memory, close the file descriptor, and free the context. Safe to call with <code>NULL</code>.</p>
+<hr>
+<h2 id="receiving-messages">Receiving Messages</h2>
+<h3 id="portal-recv">portal_recv</h3>
+<pre><code class="language-c">int portal_recv(portal_ctx_t *ctx, struct portal_message *msg, int timeout_ms);
+</code></pre>
+<p>Receive the next message, checking the <strong>urgent ring first</strong>, then the normal ring.</p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>ctx</code> — Portal context from <code>portal_open()</code></li>
+<li><code>msg</code> — Output: filled with the next message</li>
+<li><code>timeout_ms</code> — <code>0</code> = non-blocking, <code>&gt;0</code> = block up to N ms, <code>-1</code> = block forever</li>
+</ul>
+<p><strong>Returns:</strong> <code>0</code> on success, <code>-1</code> on error/timeout.</p>
+<p><strong>Common errors:</strong></p>
+<ul>
+<li><code>EAGAIN</code> — non-blocking and no messages available</li>
+<li><code>ETIMEDOUT</code> — timeout expired</li>
+<li><code>EINTR</code> — interrupted by signal</li>
+<li><code>EPROTO</code> — corrupted message (magic mismatch, skipped)</li>
+</ul>
+<hr>
+<h3 id="portal-recv-urgent">portal_recv_urgent</h3>
+<pre><code class="language-c">int portal_recv_urgent(portal_ctx_t *ctx, struct portal_message *msg);
+</code></pre>
+<p>Receive from the urgent ring only (non-blocking). Returns <code>0</code> on success, <code>-1</code> if empty (<code>errno = EAGAIN</code>).</p>
+<hr>
+<h2 id="sending-messages">Sending Messages</h2>
+<h3 id="portal-send">portal_send</h3>
+<pre><code class="language-c">int portal_send(portal_ctx_t *ctx, uint32_t type, uint32_t msg_id,
+                uint32_t flags, const void *payload, uint32_t len);
+</code></pre>
+<p>Post a message to the user-to-kernel ring.</p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>type</code> — Message type (<code>PORTAL_RESP_OK</code>, custom types, etc.)</li>
+<li><code>msg_id</code> — Should echo the request's <code>msg_id</code> for responses</li>
+<li><code>flags</code> — <code>PORTAL_MSG_FLAG_RESPONSE</code> for replies, <code>0</code> for independent commands</li>
+<li><code>payload</code> — Data to send (can be <code>NULL</code> if <code>len</code> is 0)</li>
+<li><code>len</code> — Payload length (0–4096)</li>
+</ul>
+<p><strong>Returns:</strong> <code>0</code> on success, <code>-1</code> on error.</p>
+<p><strong>Common errors:</strong></p>
+<ul>
+<li><code>ENOSPC</code> — u2k ring is full</li>
+<li><code>EMSGSIZE</code> — payload &gt; 4096 bytes</li>
+</ul>
+<hr>
+<h3 id="portal-reply-inline">portal_reply (inline)</h3>
+<pre><code class="language-c">static inline int portal_reply(portal_ctx_t *ctx,
+                               const struct portal_message *req,
+                               uint32_t type,
+                               const void *payload, uint32_t len);
+</code></pre>
+<p>Convenience: reply to a received message with <code>PORTAL_MSG_FLAG_RESPONSE</code> set.</p>
+<hr>
+<h3 id="portal-reply-ok-inline">portal_reply_ok (inline)</h3>
+<pre><code class="language-c">static inline int portal_reply_ok(portal_ctx_t *ctx,
+                                  const struct portal_message *req,
+                                  const void *payload, uint32_t len);
+</code></pre>
+<p>Convenience: reply with <code>PORTAL_RESP_OK</code>.</p>
+<hr>
+<h3 id="portal-reply-error-inline">portal_reply_error (inline)</h3>
+<pre><code class="language-c">static inline int portal_reply_error(portal_ctx_t *ctx,
+                                     const struct portal_message *req,
+                                     const char *errmsg);
+</code></pre>
+<p>Convenience: reply with <code>PORTAL_RESP_ERROR</code> and an error string payload.</p>
+<hr>
+<h3 id="portal-post-to-server">portal_post_to_server</h3>
+<pre><code class="language-c">int portal_post_to_server(portal_ctx_t *ctx, uint32_t server_id,
+                          uint32_t type, uint32_t priority,
+                          const void *payload, uint32_t len);
+</code></pre>
+<p>Post a message into <strong>another</strong> server's k2u ring (server→server via the
+kernel, <code>PORTAL_IOC_POST</code>). The ctl channel portalfs uses: it writes
+commands to a server's ctl file, which lands here and reaches the
+driver as a normal upcall.</p>
+<p><strong>Returns:</strong> <code>0</code> on success, <code>-1</code> on error (<code>ENODEV</code> if no such server).</p>
+<hr>
+<h2 id="capabilities">Capabilities</h2>
+<h3 id="portal-update-caps">portal_update_caps</h3>
+<pre><code class="language-c">int portal_update_caps(portal_ctx_t *ctx, uint32_t new_capabilities);
+</code></pre>
+<p>Update this server's capability mask at runtime. The kernel immediately starts/stops routing messages based on the new mask.</p>
+<hr>
+<h2 id="diagnostics">Diagnostics</h2>
+<h3 id="portal-get-stats">portal_get_stats</h3>
+<pre><code class="language-c">int portal_get_stats(portal_ctx_t *ctx, struct portal_stats *stats);
+</code></pre>
+<p>Fetch ring statistics for this server: pending messages, totals, server info.</p>
+<hr>
+<h3 id="portal-peer-stats">portal_peer_stats</h3>
+<pre><code class="language-c">int portal_peer_stats(portal_ctx_t *ctx, uint32_t server_id,
+                      struct portal_stats *stats);
+</code></pre>
+<p>Fetch ring statistics for another server by slot id
+(<code>PORTAL_IOC_PEER_STATS</code> — unlike <code>portal_get_stats</code>, which is
+self-only). Returns <code>0</code>, or <code>-1</code> with <code>errno = ENODEV</code> if absent.</p>
+<hr>
+<h3 id="portal-list-servers">portal_list_servers</h3>
+<pre><code class="language-c">int portal_list_servers(portal_ctx_t *ctx,
+                        struct portal_server_info *info,
+                        int max_count);
+</code></pre>
+<p>List all connected servers. Fills <code>info[]</code> with up to <code>max_count</code> entries. Returns actual count, or <code>-1</code> on error.</p>
+<hr>
+<h3 id="portal-is-alive">portal_is_alive</h3>
+<pre><code class="language-c">bool portal_is_alive(portal_ctx_t *ctx);
+</code></pre>
+<p>Returns <code>true</code> if the portal connection is healthy (shared memory valid, <code>server_alive</code> flag set).</p>
+<hr>
+<h3 id="portal-server-id">portal_server_id</h3>
+<pre><code class="language-c">uint32_t portal_server_id(portal_ctx_t *ctx);
+</code></pre>
+<p>Get this server's assigned slot ID (0–15).</p>
+<hr>
+<h3 id="portal-fd">portal_fd</h3>
+<pre><code class="language-c">int portal_fd(portal_ctx_t *ctx);
+</code></pre>
+<p>Get the raw file descriptor for integration with <code>epoll()</code>, <code>select()</code>, or <code>poll()</code>.</p>
+<hr>
+<h2 id="example-minimal-server">Example: Minimal Server</h2>
+<pre><code class="language-c">#include &lt;portal/server_api.h&gt;
+#include &lt;stdio.h&gt;
+
+int main(void) {
+    portal_ctx_t *ctx = portal_open(PORTAL_CAP_CUSTOM, &quot;echo-server&quot;);
+    if (!ctx) { perror(&quot;portal_open&quot;); return 1; }
+
+    printf(&quot;Connected as server #%u\n&quot;, portal_server_id(ctx));
+
+    struct portal_message msg;
+    while (portal_recv(ctx, &amp;msg, -1) == 0) {
+        printf(&quot;Got type=0x%04x len=%u\n&quot;, msg.type, msg.payload_len);
+        portal_reply_ok(ctx, &amp;msg, msg.payload, msg.payload_len);
+    }
+
+    portal_close(ctx);
+    return 0;
+}
+</code></pre>
+<p>Compile:</p>
+<pre><code class="language-bash">gcc -o echo-server echo-server.c -lportal
+sudo ./echo-server
+</code></pre>
+
+</article>
+<nav class="docs-pager" aria-label="Pagination">
+<a href="../portal/overview.html"><span class="docs-pager__dir">Previous</span><span class="docs-pager__title">Portal Overview</span></a>
+<a class="docs-pager__next" href="../portal/api-portal-h.html"><span class="docs-pager__dir">Next</span><span class="docs-pager__title">portal.h API Reference</span></a>
+</nav>
+</main>
+<aside class="docs-toc"><span class="docs-toc__label">On this page</span><ul><li><a class="" href="#lifecycle">Lifecycle</a></li><li><a class="toc-h3" href="#portal-open">portal_open</a></li><li><a class="toc-h3" href="#portal-close">portal_close</a></li><li><a class="" href="#receiving-messages">Receiving Messages</a></li><li><a class="toc-h3" href="#portal-recv">portal_recv</a></li><li><a class="toc-h3" href="#portal-recv-urgent">portal_recv_urgent</a></li><li><a class="" href="#sending-messages">Sending Messages</a></li><li><a class="toc-h3" href="#portal-send">portal_send</a></li><li><a class="toc-h3" href="#portal-reply-inline">portal_reply (inline)</a></li><li><a class="toc-h3" href="#portal-reply-ok-inline">portal_reply_ok (inline)</a></li><li><a class="toc-h3" href="#portal-reply-error-inline">portal_reply_error (inline)</a></li><li><a class="toc-h3" href="#portal-post-to-server">portal_post_to_server</a></li><li><a class="" href="#capabilities">Capabilities</a></li><li><a class="toc-h3" href="#portal-update-caps">portal_update_caps</a></li><li><a class="" href="#diagnostics">Diagnostics</a></li><li><a class="toc-h3" href="#portal-get-stats">portal_get_stats</a></li><li><a class="toc-h3" href="#portal-peer-stats">portal_peer_stats</a></li><li><a class="toc-h3" href="#portal-list-servers">portal_list_servers</a></li><li><a class="toc-h3" href="#portal-is-alive">portal_is_alive</a></li><li><a class="toc-h3" href="#portal-server-id">portal_server_id</a></li><li><a class="toc-h3" href="#portal-fd">portal_fd</a></li><li><a class="" href="#example-minimal-server">Example: Minimal Server</a></li></ul></aside>
+</div>
+<footer class="docs-footer">
+    <span>&copy; diam Systems Ltd</span>
+    <span>
+        <a href="https://diamsystems.co.uk">diamsystems.co.uk</a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://diamsystems.co.uk/legal/terms">Terms</a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://diamsystems.co.uk/privacy">Privacy</a>
+    </span>
+</footer>
+<script>
+(function() {
+    var root = document.documentElement;
+    var moon = document.getElementById('theme-icon-moon');
+    var sun = document.getElementById('theme-icon-sun');
+    function syncIcon() {
+        var dark = root.getAttribute('data-theme') === 'dark';
+        moon.style.display = dark ? 'none' : '';
+        sun.style.display = dark ? '' : 'none';
+    }
+    syncIcon();
+    document.getElementById('theme-toggle').addEventListener('click', function() {
+        var dark = root.getAttribute('data-theme') === 'dark';
+        if (dark) {
+            root.removeAttribute('data-theme');
+            localStorage.removeItem('diam_dark_mode');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff');
+        } else {
+            root.setAttribute('data-theme', 'dark');
+            localStorage.setItem('diam_dark_mode', '1');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#111111');
+        }
+        syncIcon();
+    });
+
+    var toggle = document.getElementById('nav-toggle');
+    var nav = document.getElementById('docs-nav');
+    var backdrop = document.getElementById('nav-backdrop');
+    if (toggle && nav) {
+        function setNav(open) {
+            nav.classList.toggle('is-open', open);
+            backdrop.classList.toggle('is-open', open);
+            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        toggle.addEventListener('click', function() { setNav(!nav.classList.contains('is-open')); });
+        backdrop.addEventListener('click', function() { setNav(false); });
+    }
+
+    var search = document.getElementById('docs-search');
+    var results = document.getElementById('docs-search-results');
+    if (search && results && window.DOCS_PAGES) {
+        var pages = window.DOCS_PAGES;
+        var activeIndex = -1;
+
+        function hideResults() {
+            results.hidden = true;
+            results.innerHTML = '';
+            activeIndex = -1;
+            search.setAttribute('aria-expanded', 'false');
+        }
+
+        function renderResults(query) {
+            var q = query.trim().toLowerCase();
+            if (!q) { hideResults(); return; }
+            var matches = pages.filter(function(p) {
+                return p.t.toLowerCase().indexOf(q) !== -1 ||
+                       p.s.toLowerCase().indexOf(q) !== -1;
+            }).slice(0, 8);
+            if (!matches.length) {
+                results.innerHTML = '<div class="docs-home__result-empty">No pages found</div>';
+            } else {
+                results.innerHTML = matches.map(function(p, i) {
+                    return '<a class="docs-home__result" href="' + p.u + '" data-i="' + i + '">' +
+                        '<span class="docs-home__result-title"></span>' +
+                        '<span class="docs-home__result-section"></span></a>';
+                }).join('');
+                var links = results.querySelectorAll('.docs-home__result');
+                links.forEach(function(a, i) {
+                    var p = matches[i];
+                    a.querySelector('.docs-home__result-title').textContent = p.t;
+                    a.querySelector('.docs-home__result-section').textContent = p.s;
+                });
+            }
+            results.hidden = false;
+            search.setAttribute('aria-expanded', 'true');
+            activeIndex = -1;
+        }
+
+        search.addEventListener('input', function() { renderResults(search.value); });
+        search.addEventListener('keydown', function(e) {
+            var links = results.querySelectorAll('.docs-home__result');
+            if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                if (!links.length) return;
+                activeIndex = e.key === 'ArrowDown'
+                    ? (activeIndex + 1) % links.length
+                    : (activeIndex - 1 + links.length) % links.length;
+                links.forEach(function(a, i) { a.classList.toggle('is-active', i === activeIndex); });
+            } else if (e.key === 'Enter' && activeIndex >= 0 && links[activeIndex]) {
+                window.location.href = links[activeIndex].getAttribute('href');
+            } else if (e.key === 'Escape') {
+                hideResults();
+            }
+        });
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.docs-home__search')) hideResults();
+        });
+    }
+})();
+</script>
+</body>
+</html>

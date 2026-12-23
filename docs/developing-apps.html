@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Developing for diamOS — diam Systems Developer</title>
+<meta name="description" content="Developing for diamOS — Getting started — diam Systems developer documentation">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="assets/docs.css">
+<script>
+    (function() {
+        if (localStorage.getItem('diam_dark_mode') === '1') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#111111');
+        }
+    })();
+</script>
+</head>
+<body>
+<header class="docs-header">
+    <button type="button" class="docs-nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <a class="docs-header__logo" href="index.html">
+        <img src="images/star.png" alt="diam Systems">
+        <span>developer</span>
+        <span class="docs-header__domain">diamsystems.co.uk</span>
+    </a>
+    <span class="docs-header__spacer"></span>
+    <a class="docs-header__link" href="https://diamsystems.co.uk">diamsystems.co.uk</a>
+    <button type="button" class="docs-header__btn" id="theme-toggle" aria-label="Toggle dark mode">
+        <svg id="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <svg id="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    </button>
+</header>
+<div class="docs-shell">
+<nav class="docs-nav" id="docs-nav" aria-label="Documentation">
+<div class="docs-nav__section"><span class="docs-nav__label">Getting started</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link is-active" href="developing-apps.html">Developing for diamOS</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Tutorials</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="tutorials/hello-world.html">Tutorial: Hello World Driver</a></li>
+<li><a class="docs-nav__link" href="tutorials/filesystem-driver.html">Tutorial: User-Space Filesystem Driver</a></li>
+<li><a class="docs-nav__link" href="tutorials/block-encryption.html">Tutorial: Block Encryption Driver</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Era</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="era/overview.html">Era — language overview</a></li>
+<li><a class="docs-nav__link" href="era/backstage.html">Backstage API reference</a></li>
+<li><a class="docs-nav__link" href="era/language.html">Era language reference</a></li>
+<li><a class="docs-nav__link" href="era/systemstarter.html">SystemStarter — service management for Era daemons</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">DriverKit</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="driverkit/getting-started.html">Getting Started with DriverKit</a></li>
+<li><a class="docs-nav__link" href="driverkit/DKDictionary.html">DKDictionary — Property Dictionary</a></li>
+<li><a class="docs-nav__link" href="driverkit/DKObject.html">DKObject — Reference-Counted Base Class</a></li>
+<li><a class="docs-nav__link" href="driverkit/DKService.html">DKService — Base Driver Class</a></li>
+<li><a class="docs-nav__link" href="driverkit/DKWorkLoop.html">DKWorkLoop — Event Dispatch Loop</a></li>
+<li><a class="docs-nav__link" href="driverkit/logging.html">Logging</a></li>
+<li><a class="docs-nav__link" href="driverkit/registration.html">Driver Registration</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Portal</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="portal/overview.html">Portal Overview</a></li>
+<li><a class="docs-nav__link" href="portal/api-libportal.html">libportal API Reference</a></li>
+<li><a class="docs-nav__link" href="portal/api-portal-h.html">portal.h API Reference</a></li>
+<li><a class="docs-nav__link" href="portal/capabilities.html">Capability System</a></li>
+<li><a class="docs-nav__link" href="portal/priority.html">Priority &amp; QoS</a></li>
+<li><a class="docs-nav__link" href="portal/wire-protocol.html">Wire Protocol</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Shims</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="shims/overview.html">Kernel Shims Overview</a></li>
+<li><a class="docs-nav__link" href="shims/blk.html">portal_blk — Block Device Shim</a></li>
+<li><a class="docs-nav__link" href="shims/input.html">portal_input — Input Device Shim</a></li>
+<li><a class="docs-nav__link" href="shims/net.html">portal_net — Network Shim</a></li>
+<li><a class="docs-nav__link" href="shims/vfs.html">portal_vfs — Filesystem Shim</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">diamFS</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="diamfs/api.html">diamFS API</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">diamOS Server</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="server/backup.html">diamOS™ Server — backups with diambackup</a></li>
+<li><a class="docs-nav__link" href="server/console.html">diamOS™ Console — administrator guide</a></li>
+<li><a class="docs-nav__link" href="server/directory.html">diamOS™ Server — directory services</a></li>
+<li><a class="docs-nav__link" href="server/first-boot.html">diamOS™ Server — your first 10 minutes</a></li>
+<li><a class="docs-nav__link" href="server/hardening.html">diamOS™ Server — hardening checklist</a></li>
+<li><a class="docs-nav__link" href="server/high-availability.html">diamOS™ Server — high availability</a></li>
+<li><a class="docs-nav__link" href="server/monitoring.html">diamOS™ Server — monitoring</a></li>
+<li><a class="docs-nav__link" href="server/remote-access.html">diamOS™ Server — remote access &amp; VPN</a></li>
+<li><a class="docs-nav__link" href="server/roles.html">diamOS™ Server — role catalog</a></li>
+<li><a class="docs-nav__link" href="server/storage.html">diamOS™ Server — storage guide</a></li>
+<li><a class="docs-nav__link" href="server/upgrades.html">diamOS™ Server — system updates &amp; rollback</a></li>
+<li><a class="docs-nav__link" href="server/virtualization.html">diamOS™ Server — virtualization</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Updates</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="updates/channels.html">Update channels</a></li>
+<li><a class="docs-nav__link" href="updates/format.html">Update Bundle Format</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Whitepaper</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="whitepaper/whitepaper.html">diamOS™ Bloom — Core Technologies Overview</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Legal</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="legal/TERMS_AND_CONDITIONS.html">diamOS™ Terms and Conditions</a></li>
+</ul></div>
+</nav>
+<div class="docs-nav-backdrop" id="nav-backdrop"></div>
+<main class="docs-article">
+<div class="docs-breadcrumb"><a href="index.html">Docs</a><span class="docs-breadcrumb__sep">/</span><a href="index.html#start">Getting started</a><span class="docs-breadcrumb__sep">/</span>Developing for diamOS</div>
+<article class="prose">
+<h1 id="developing-for-diamos">Developing for diamOS</h1>
+<p>diamOS Bloom is built on <strong>elementary OS 8.1</strong> — a GTK 3 + Vala desktop.
+That means writing a diamOS app is the same job as writing an elementary
+app: pick the toolkit, learn the framework docs once, and your app runs
+on both.</p>
+<h2 id="the-stack">The stack</h2>
+<div class="prose__table-wrap"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Technology</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Language</td>
+<td>Vala (compiles to C via the Vala compiler)</td>
+</tr>
+<tr>
+<td>UI toolkit</td>
+<td>GTK 3 + Granite widgets + libhandy</td>
+</tr>
+<tr>
+<td>Build system</td>
+<td>Meson + Ninja</td>
+</tr>
+<tr>
+<td>Packaging</td>
+<td><code>.deb</code> via AppCenter, or Flatpak</td>
+</tr>
+<tr>
+<td>Theming</td>
+<td>elementary stylesheet + stylesheet-tint</td>
+</tr>
+</tbody>
+</table></div>
+<p>You don't need to learn anything diamOS-specific to ship a GUI app —
+the platform APIs are upstream elementary/GTK. What <em>is</em> diamOS-specific:</p>
+<ul>
+<li><strong>The portal</strong> — hardware services (filesystem, network, block, input)
+are reached through <code>/dev/portal</code> rings instead of raw syscalls. See
+<a href="portal/overview.html">portal overview</a>.</li>
+<li><strong>DriverKit</strong> — C++17 driver framework with D-Bus services. See
+<a href="driverkit/getting-started.html">DriverKit</a>.</li>
+<li><strong>Era</strong> — our own language for system daemons, compiled by <code>erac</code>.
+See <a href="era/overview.html">Era overview</a>.</li>
+<li><strong>diamFS</strong> — the filesystem index daemon behind file search. See
+<a href="diamfs/api.html">diamFS API</a>.</li>
+</ul>
+<h2 id="learning-resources-elementary">Learning resources (elementary)</h2>
+<p>These are the canonical docs — diamOS inherits the whole stack:</p>
+<ul>
+<li><strong>App development guide</strong> —
+<a href="https://docs.elementary.io/develop">https://docs.elementary.io/develop</a> — walkthroughs for Vala/GTK apps,
+AppCenter submission, translations, and Flatpak packaging. There's a
+machine-readable index at <a href="https://docs.elementary.io/develop/llms.txt">https://docs.elementary.io/develop/llms.txt</a>.</li>
+<li><strong>Vala language &amp; API docs</strong> — <a href="https://valadoc.org">https://valadoc.org</a> — generated API
+reference for GTK, Granite, libhandy, and the whole Vala ecosystem.</li>
+<li><strong>Granite widgets</strong> — the elementary widget library
+(<code>Granite.Header</code>, <code>Granite.Dialog</code>, <code>Granite.Welcome</code>, …) documented
+on docs.elementary.io and valadoc.org.</li>
+<li><strong>Code editor</strong> — the in-tree <code>src/code</code> app is a working Vala/GTK4
+editor; <code>src/files</code>, <code>src/music</code>, <code>src/lexi</code> are complete Vala app
+examples with meson builds you can copy.</li>
+</ul>
+<h2 id="minimal-app-shape">Minimal app shape</h2>
+<pre><code>myapp/
+├── meson.build          # project + executable + gresources + desktop file
+├── src/
+│   └── Main.vala        # Gtk.Application entry point
+├── data/
+│   ├── com.diamos.myapp.desktop
+│   └── com.diamos.myapp.gschema.xml   # settings schema
+└── po/                  # translations (optional at first)
+</code></pre>
+<pre><code class="language-vala">public class MyApp : Gtk.Application {
+    public MyApp () {
+        Object (application_id: &quot;com.diamos.myapp&quot;);
+    }
+    protected override void activate () {
+        var win = new Gtk.ApplicationWindow (this);
+        win.title = &quot;My App&quot;;
+        win.default_width = 600;
+        win.default_height = 400;
+        win.show ();
+    }
+}
+
+int main (string[] args) {
+    return new MyApp ().run (args);
+}
+</code></pre>
+<p>Build inside the diamOS tree like any other component (see <code>AGENTS.md</code>
+for the component-build system), or standalone:</p>
+<pre><code class="language-bash">meson setup build --prefix=/usr
+ninja -C build
+sudo ninja -C build install
+</code></pre>
+<h2 id="conventions-to-follow">Conventions to follow</h2>
+<ul>
+<li><strong>Application ID</strong>: <code>com.diamos.&lt;name&gt;</code> for first-party apps;
+reverse-DNS for third-party (<code>org.example.myapp</code>).</li>
+<li><strong>Window chrome</strong>: use <code>Granite.HeaderBar</code> / <code>ApplicationWindow</code>
+header-bar layout — no legacy menu bars.</li>
+<li><strong>Settings</strong>: GSettings with a compiled gschema under
+<code>glib-2.0/schemas/</code>.</li>
+<li><strong>Strings</strong>: wrap user-visible text in <code>_()</code> and ship a <code>po/</code> dir —
+the build regenerates translations.</li>
+<li><strong>Icons</strong>: symbolic icons via <code>icon-name</code> properties; full-color
+icons in the app's hicolor tree.</li>
+</ul>
+<h2 id="publishing">Publishing</h2>
+<ul>
+<li><strong>AppCenter</strong> is the in-distro store; native <code>.deb</code>-style packages
+and curated Flatpaks both appear there, with &quot;Built for diamOS&quot;
+badges on reviewed native packages. See the
+<a href="portal/overview.html">portal</a> docs if your app needs hardware access.</li>
+<li><strong>Flatpak</strong> works for sandboxed distribution — Flathub remotes are
+pre-configured on Bloom.</li>
+</ul>
+<h2 id="where-to-start-reading-in-this-repo">Where to start reading in this repo</h2>
+<div class="prose__table-wrap"><table>
+<thead>
+<tr>
+<th>If you want…</th>
+<th>Read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A complete small Vala app</td>
+<td><code>src/files/</code> (image tools), <code>src/lexi/</code> (popover UI)</td>
+</tr>
+<tr>
+<td>A C++ driver</td>
+<td><code>src/driverkit/</code> + <a href="driverkit/getting-started.html">DriverKit docs</a></td>
+</tr>
+<tr>
+<td>A system daemon</td>
+<td><code>src/diamos-thermal/daemon/era/</code> + <a href="era/overview.html">Era docs</a></td>
+</tr>
+<tr>
+<td>A new init service</td>
+<td><code>overlay/System/Library/StartupItems/</code> + <a href="era/systemstarter.html">SystemStarter</a></td>
+</tr>
+<tr>
+<td>The portal wire protocol</td>
+<td><a href="portal/overview.html">portal docs</a></td>
+</tr>
+</tbody>
+</table></div>
+
+</article>
+<nav class="docs-pager" aria-label="Pagination">
+<span></span>
+<a class="docs-pager__next" href="tutorials/hello-world.html"><span class="docs-pager__dir">Next</span><span class="docs-pager__title">Tutorial: Hello World Driver</span></a>
+</nav>
+</main>
+<aside class="docs-toc"><span class="docs-toc__label">On this page</span><ul><li><a class="" href="#the-stack">The stack</a></li><li><a class="" href="#learning-resources-elementary">Learning resources (elementary)</a></li><li><a class="" href="#minimal-app-shape">Minimal app shape</a></li><li><a class="" href="#conventions-to-follow">Conventions to follow</a></li><li><a class="" href="#publishing">Publishing</a></li><li><a class="" href="#where-to-start-reading-in-this-repo">Where to start reading in this repo</a></li></ul></aside>
+</div>
+<footer class="docs-footer">
+    <span>&copy; diam Systems Ltd</span>
+    <span>
+        <a href="https://diamsystems.co.uk">diamsystems.co.uk</a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://diamsystems.co.uk/legal/terms">Terms</a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://diamsystems.co.uk/privacy">Privacy</a>
+    </span>
+</footer>
+<script>
+(function() {
+    var root = document.documentElement;
+    var moon = document.getElementById('theme-icon-moon');
+    var sun = document.getElementById('theme-icon-sun');
+    function syncIcon() {
+        var dark = root.getAttribute('data-theme') === 'dark';
+        moon.style.display = dark ? 'none' : '';
+        sun.style.display = dark ? '' : 'none';
+    }
+    syncIcon();
+    document.getElementById('theme-toggle').addEventListener('click', function() {
+        var dark = root.getAttribute('data-theme') === 'dark';
+        if (dark) {
+            root.removeAttribute('data-theme');
+            localStorage.removeItem('diam_dark_mode');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff');
+        } else {
+            root.setAttribute('data-theme', 'dark');
+            localStorage.setItem('diam_dark_mode', '1');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#111111');
+        }
+        syncIcon();
+    });
+
+    var toggle = document.getElementById('nav-toggle');
+    var nav = document.getElementById('docs-nav');
+    var backdrop = document.getElementById('nav-backdrop');
+    if (toggle && nav) {
+        function setNav(open) {
+            nav.classList.toggle('is-open', open);
+            backdrop.classList.toggle('is-open', open);
+            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        toggle.addEventListener('click', function() { setNav(!nav.classList.contains('is-open')); });
+        backdrop.addEventListener('click', function() { setNav(false); });
+    }
+
+    var search = document.getElementById('docs-search');
+    var results = document.getElementById('docs-search-results');
+    if (search && results && window.DOCS_PAGES) {
+        var pages = window.DOCS_PAGES;
+        var activeIndex = -1;
+
+        function hideResults() {
+            results.hidden = true;
+            results.innerHTML = '';
+            activeIndex = -1;
+            search.setAttribute('aria-expanded', 'false');
+        }
+
+        function renderResults(query) {
+            var q = query.trim().toLowerCase();
+            if (!q) { hideResults(); return; }
+            var matches = pages.filter(function(p) {
+                return p.t.toLowerCase().indexOf(q) !== -1 ||
+                       p.s.toLowerCase().indexOf(q) !== -1;
+            }).slice(0, 8);
+            if (!matches.length) {
+                results.innerHTML = '<div class="docs-home__result-empty">No pages found</div>';
+            } else {
+                results.innerHTML = matches.map(function(p, i) {
+                    return '<a class="docs-home__result" href="' + p.u + '" data-i="' + i + '">' +
+                        '<span class="docs-home__result-title"></span>' +
+                        '<span class="docs-home__result-section"></span></a>';
+                }).join('');
+                var links = results.querySelectorAll('.docs-home__result');
+                links.forEach(function(a, i) {
+                    var p = matches[i];
+                    a.querySelector('.docs-home__result-title').textContent = p.t;
+                    a.querySelector('.docs-home__result-section').textContent = p.s;
+                });
+            }
+            results.hidden = false;
+            search.setAttribute('aria-expanded', 'true');
+            activeIndex = -1;
+        }
+
+        search.addEventListener('input', function() { renderResults(search.value); });
+        search.addEventListener('keydown', function(e) {
+            var links = results.querySelectorAll('.docs-home__result');
+            if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                if (!links.length) return;
+                activeIndex = e.key === 'ArrowDown'
+                    ? (activeIndex + 1) % links.length
+                    : (activeIndex - 1 + links.length) % links.length;
+                links.forEach(function(a, i) { a.classList.toggle('is-active', i === activeIndex); });
+            } else if (e.key === 'Enter' && activeIndex >= 0 && links[activeIndex]) {
+                window.location.href = links[activeIndex].getAttribute('href');
+            } else if (e.key === 'Escape') {
+                hideResults();
+            }
+        });
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.docs-home__search')) hideResults();
+        });
+    }
+})();
+</script>
+</body>
+</html>

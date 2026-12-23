@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Era language reference — diam Systems Developer</title>
+<meta name="description" content="Era language reference — Era — diam Systems developer documentation">
+<link rel="icon" type="image/png" href="../images/favicon.png">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="../assets/docs.css">
+<script>
+    (function() {
+        if (localStorage.getItem('diam_dark_mode') === '1') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#111111');
+        }
+    })();
+</script>
+</head>
+<body>
+<header class="docs-header">
+    <button type="button" class="docs-nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <a class="docs-header__logo" href="../index.html">
+        <img src="../images/star.png" alt="diam Systems">
+        <span>developer</span>
+        <span class="docs-header__domain">diamsystems.co.uk</span>
+    </a>
+    <span class="docs-header__spacer"></span>
+    <a class="docs-header__link" href="https://diamsystems.co.uk">diamsystems.co.uk</a>
+    <button type="button" class="docs-header__btn" id="theme-toggle" aria-label="Toggle dark mode">
+        <svg id="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <svg id="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    </button>
+</header>
+<div class="docs-shell">
+<nav class="docs-nav" id="docs-nav" aria-label="Documentation">
+<div class="docs-nav__section"><span class="docs-nav__label">Getting started</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../developing-apps.html">Developing for diamOS</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Tutorials</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../tutorials/hello-world.html">Tutorial: Hello World Driver</a></li>
+<li><a class="docs-nav__link" href="../tutorials/filesystem-driver.html">Tutorial: User-Space Filesystem Driver</a></li>
+<li><a class="docs-nav__link" href="../tutorials/block-encryption.html">Tutorial: Block Encryption Driver</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Era</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../era/overview.html">Era — language overview</a></li>
+<li><a class="docs-nav__link" href="../era/backstage.html">Backstage API reference</a></li>
+<li><a class="docs-nav__link is-active" href="../era/language.html">Era language reference</a></li>
+<li><a class="docs-nav__link" href="../era/systemstarter.html">SystemStarter — service management for Era daemons</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">DriverKit</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../driverkit/getting-started.html">Getting Started with DriverKit</a></li>
+<li><a class="docs-nav__link" href="../driverkit/DKDictionary.html">DKDictionary — Property Dictionary</a></li>
+<li><a class="docs-nav__link" href="../driverkit/DKObject.html">DKObject — Reference-Counted Base Class</a></li>
+<li><a class="docs-nav__link" href="../driverkit/DKService.html">DKService — Base Driver Class</a></li>
+<li><a class="docs-nav__link" href="../driverkit/DKWorkLoop.html">DKWorkLoop — Event Dispatch Loop</a></li>
+<li><a class="docs-nav__link" href="../driverkit/logging.html">Logging</a></li>
+<li><a class="docs-nav__link" href="../driverkit/registration.html">Driver Registration</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Portal</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../portal/overview.html">Portal Overview</a></li>
+<li><a class="docs-nav__link" href="../portal/api-libportal.html">libportal API Reference</a></li>
+<li><a class="docs-nav__link" href="../portal/api-portal-h.html">portal.h API Reference</a></li>
+<li><a class="docs-nav__link" href="../portal/capabilities.html">Capability System</a></li>
+<li><a class="docs-nav__link" href="../portal/priority.html">Priority &amp; QoS</a></li>
+<li><a class="docs-nav__link" href="../portal/wire-protocol.html">Wire Protocol</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Shims</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../shims/overview.html">Kernel Shims Overview</a></li>
+<li><a class="docs-nav__link" href="../shims/blk.html">portal_blk — Block Device Shim</a></li>
+<li><a class="docs-nav__link" href="../shims/input.html">portal_input — Input Device Shim</a></li>
+<li><a class="docs-nav__link" href="../shims/net.html">portal_net — Network Shim</a></li>
+<li><a class="docs-nav__link" href="../shims/vfs.html">portal_vfs — Filesystem Shim</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">diamFS</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../diamfs/api.html">diamFS API</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">diamOS Server</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../server/backup.html">diamOS™ Server — backups with diambackup</a></li>
+<li><a class="docs-nav__link" href="../server/console.html">diamOS™ Console — administrator guide</a></li>
+<li><a class="docs-nav__link" href="../server/directory.html">diamOS™ Server — directory services</a></li>
+<li><a class="docs-nav__link" href="../server/first-boot.html">diamOS™ Server — your first 10 minutes</a></li>
+<li><a class="docs-nav__link" href="../server/hardening.html">diamOS™ Server — hardening checklist</a></li>
+<li><a class="docs-nav__link" href="../server/high-availability.html">diamOS™ Server — high availability</a></li>
+<li><a class="docs-nav__link" href="../server/monitoring.html">diamOS™ Server — monitoring</a></li>
+<li><a class="docs-nav__link" href="../server/remote-access.html">diamOS™ Server — remote access &amp; VPN</a></li>
+<li><a class="docs-nav__link" href="../server/roles.html">diamOS™ Server — role catalog</a></li>
+<li><a class="docs-nav__link" href="../server/storage.html">diamOS™ Server — storage guide</a></li>
+<li><a class="docs-nav__link" href="../server/upgrades.html">diamOS™ Server — system updates &amp; rollback</a></li>
+<li><a class="docs-nav__link" href="../server/virtualization.html">diamOS™ Server — virtualization</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Updates</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../updates/channels.html">Update channels</a></li>
+<li><a class="docs-nav__link" href="../updates/format.html">Update Bundle Format</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Whitepaper</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../whitepaper/whitepaper.html">diamOS™ Bloom — Core Technologies Overview</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Legal</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../legal/TERMS_AND_CONDITIONS.html">diamOS™ Terms and Conditions</a></li>
+</ul></div>
+</nav>
+<div class="docs-nav-backdrop" id="nav-backdrop"></div>
+<main class="docs-article">
+<div class="docs-breadcrumb"><a href="../index.html">Docs</a><span class="docs-breadcrumb__sep">/</span><a href="../index.html#era">Era</a><span class="docs-breadcrumb__sep">/</span>Era language reference</div>
+<article class="prose">
+<h1 id="era-language-reference">Era language reference</h1>
+<p>A condensed reference for the Era language. The authoritative,
+example-checked guide lives in <code>toolchain/era/docs/language-guide.md</code>;
+this page covers everything needed to write daemons and tools.</p>
+<h2 id="program-structure">Program structure</h2>
+<pre><code class="language-era">use Backstage.
+
+era MyDaemon {
+    // global state shared by this era's tracks
+    string state = &quot;init&quot;.
+
+    track void(main) -&gt; int {
+        [Backstage sing: &quot;running&quot;].
+        return 0.
+    }
+}
+</code></pre>
+<ul>
+<li>Statements end with <code>.</code> — including <code>return 0.</code></li>
+<li>Comments: <code>// line</code> and <code>/* block */</code></li>
+<li>One or more <code>era</code> blocks per file; <code>main</code> is the entry point</li>
+</ul>
+<h2 id="types">Types</h2>
+<div class="prose__table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int</code></td>
+<td>64-bit integer</td>
+</tr>
+<tr>
+<td><code>double</code></td>
+<td>floating point</td>
+</tr>
+<tr>
+<td><code>string</code></td>
+<td>text; <code>+</code> concatenates, <code>==</code>/<code>!=</code> compare</td>
+</tr>
+<tr>
+<td><code>bool</code></td>
+<td><code>true</code> / <code>false</code></td>
+</tr>
+<tr>
+<td><code>void</code></td>
+<td>return/parameter lists only</td>
+</tr>
+<tr>
+<td><code>T name[n]</code></td>
+<td>fixed-size array</td>
+</tr>
+<tr>
+<td><code>struct</code> / <code>record</code></td>
+<td>user-defined value types</td>
+</tr>
+<tr>
+<td><code>list[T]</code></td>
+<td>growable list (see <code>toolchain/era/docs/</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>No cast syntax; <code>int</code>/<code>double</code> mix in arithmetic like C.</p>
+<h2 id="tracks-functions">Tracks (functions)</h2>
+<p>Parameters first, name in parentheses last:</p>
+<pre><code class="language-era">track int a, int b(add) -&gt; int { return a + b. }
+track void(main) -&gt; int { ... }
+track string name(greet) -&gt; void { ... }
+</code></pre>
+<p>Call spellings are equivalent: <code>add(2, 3)</code>, <code>[add 4, 5]</code>,
+<code>greet(&quot;Al&quot;)</code>, <code>[greet: &quot;Al&quot;]</code>, <code>hello()</code>, <code>[hello]</code>.</p>
+<p>Global variables declared directly inside an <code>era</code> are shared by all
+its tracks. Tracks can be recursive and see each other regardless of
+order.</p>
+<h3 id="forward-declarations">Forward declarations</h3>
+<pre><code class="language-era">@declarations {
+    - track void(main) -&gt; int.
+}
+
+era Forward {
+    + track void(main) -&gt; int {
+        return 0.
+    }
+}
+</code></pre>
+<h2 id="control-flow">Control flow</h2>
+<pre><code class="language-era">if n &gt; 3 {
+    ...
+} else {
+    ...          // else-if unsupported — nest ifs
+}
+
+for i in 0..4 {   // i = 0..3, end exclusive
+    if i == 1 { continue. }
+    ...
+}
+
+while true {
+    if done { break. }
+    ...
+}
+</code></pre>
+<p><code>try/catch/finally</code> parses but errors can't be raised yet.</p>
+<h2 id="structs-records-methods">Structs, records, methods</h2>
+<pre><code class="language-era">struct Point {
+    int x.
+    int y.
+
+    track int nx, int ny(new) -&gt; Point {   // constructor
+        Point p.
+        p.x = nx.
+        p.y = ny.
+        return p.
+    }
+
+    track int dx, int dy(move) -&gt; void {
+        this.x = this.x + dx.
+        this.y = this.y + dy.
+    }
+}
+
+Point p = Point(10, 20).
+p.move(5, 5).          // or [p move: 5, 5]
+</code></pre>
+<ul>
+<li><code>new</code> inside a struct is its constructor</li>
+<li><code>this</code> refers to the instance inside methods</li>
+<li>One level of member access only: <code>p.x</code> and <code>this.x</code> work;
+<code>a.b.c</code> does not (known limitation)</li>
+</ul>
+<h2 id="modules">Modules</h2>
+<p>Each file holds <code>era</code> blocks; call across files as <code>Era.track(...)</code>:</p>
+<pre><code class="language-era">// main.era
+use Backstage.
+use Math.            // Math.era next to this file
+use ..utils.         // ../utils.era relative to this file
+use ..lib.text.      // ../lib/text.era
+</code></pre>
+<p>Compile only the entry file: <code>erac main.era</code>. File-name resolution
+tries <code>Name.era</code>, <code>name.era</code>, <code>Name.era</code> capitalized variants.</p>
+<h2 id="talking-to-c">Talking to C</h2>
+<p>Two mechanisms:</p>
+<p><strong><code>extern track</code></strong> — declare a C function that exists at link time:</p>
+<pre><code class="language-era">extern track double x(sqrt) -&gt; double.
+</code></pre>
+<p><strong><code>c { }</code> blocks</strong> — raw C at era level (globals, helpers) or inside a
+track (statements). This is how Era daemons embed GDBus servers:</p>
+<pre><code class="language-era">extern track void(my_dbus_serve) -&gt; void.
+
+c {
+    #include &lt;gio/gio.h&gt;
+    void my_dbus_serve(void) { /* GDBus main loop */ }
+}
+
+track void(main) -&gt; int {
+    my_dbus_serve().
+    return 0.
+}
+</code></pre>
+<p>C functions are reached from Era tracks directly by name. For the
+reverse direction (C calling into Era), declare an <code>extern track</code> in
+Era and provide the C-callable symbol — see
+<code>src/diamos-thermal/daemon/era/main.era</code> for a complete GDBus-shim
+example.</p>
+<h2 id="arrays">Arrays</h2>
+<pre><code class="language-era">int scores[3] = [90, 80, 70].
+scores[1] = 85.
+</code></pre>
+<p>Index with <code>[]</code>; bounds are the declared size.</p>
+<h2 id="format-strings">Format strings</h2>
+<p><code>sing</code>/<code>log</code> accept <code>%d</code> (int), <code>%s</code> (string), <code>%f</code> (double), <code>%b</code>
+(bool), <code>%%</code>. Escapes: <code>\n</code>, <code>\t</code>, <code>\&quot;</code>, <code>\\</code>. <code>%c</code>/<code>%x</code> unsupported.</p>
+<h2 id="compiling">Compiling</h2>
+<pre><code class="language-bash">erac file.era [-o name] [--gtk] [--libs &quot;...&quot;]
+</code></pre>
+<p><code>erac</code> runs lexer → parser → module resolution → type checker → C
+transpiler → system C compiler with the Era runtime
+(<code>backstage.c</code> + <code>gc.c</code>) linked in.</p>
+
+</article>
+<nav class="docs-pager" aria-label="Pagination">
+<a href="../era/backstage.html"><span class="docs-pager__dir">Previous</span><span class="docs-pager__title">Backstage API reference</span></a>
+<a class="docs-pager__next" href="../era/systemstarter.html"><span class="docs-pager__dir">Next</span><span class="docs-pager__title">SystemStarter — service management for Era daemons</span></a>
+</nav>
+</main>
+<aside class="docs-toc"><span class="docs-toc__label">On this page</span><ul><li><a class="" href="#program-structure">Program structure</a></li><li><a class="" href="#types">Types</a></li><li><a class="" href="#tracks-functions">Tracks (functions)</a></li><li><a class="toc-h3" href="#forward-declarations">Forward declarations</a></li><li><a class="" href="#control-flow">Control flow</a></li><li><a class="" href="#structs-records-methods">Structs, records, methods</a></li><li><a class="" href="#modules">Modules</a></li><li><a class="" href="#talking-to-c">Talking to C</a></li><li><a class="" href="#arrays">Arrays</a></li><li><a class="" href="#format-strings">Format strings</a></li><li><a class="" href="#compiling">Compiling</a></li></ul></aside>
+</div>
+<footer class="docs-footer">
+    <span>&copy; diam Systems Ltd</span>
+    <span>
+        <a href="https://diamsystems.co.uk">diamsystems.co.uk</a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://diamsystems.co.uk/legal/terms">Terms</a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://diamsystems.co.uk/privacy">Privacy</a>
+    </span>
+</footer>
+<script>
+(function() {
+    var root = document.documentElement;
+    var moon = document.getElementById('theme-icon-moon');
+    var sun = document.getElementById('theme-icon-sun');
+    function syncIcon() {
+        var dark = root.getAttribute('data-theme') === 'dark';
+        moon.style.display = dark ? 'none' : '';
+        sun.style.display = dark ? '' : 'none';
+    }
+    syncIcon();
+    document.getElementById('theme-toggle').addEventListener('click', function() {
+        var dark = root.getAttribute('data-theme') === 'dark';
+        if (dark) {
+            root.removeAttribute('data-theme');
+            localStorage.removeItem('diam_dark_mode');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff');
+        } else {
+            root.setAttribute('data-theme', 'dark');
+            localStorage.setItem('diam_dark_mode', '1');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#111111');
+        }
+        syncIcon();
+    });
+
+    var toggle = document.getElementById('nav-toggle');
+    var nav = document.getElementById('docs-nav');
+    var backdrop = document.getElementById('nav-backdrop');
+    if (toggle && nav) {
+        function setNav(open) {
+            nav.classList.toggle('is-open', open);
+            backdrop.classList.toggle('is-open', open);
+            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        toggle.addEventListener('click', function() { setNav(!nav.classList.contains('is-open')); });
+        backdrop.addEventListener('click', function() { setNav(false); });
+    }
+
+    var search = document.getElementById('docs-search');
+    var results = document.getElementById('docs-search-results');
+    if (search && results && window.DOCS_PAGES) {
+        var pages = window.DOCS_PAGES;
+        var activeIndex = -1;
+
+        function hideResults() {
+            results.hidden = true;
+            results.innerHTML = '';
+            activeIndex = -1;
+            search.setAttribute('aria-expanded', 'false');
+        }
+
+        function renderResults(query) {
+            var q = query.trim().toLowerCase();
+            if (!q) { hideResults(); return; }
+            var matches = pages.filter(function(p) {
+                return p.t.toLowerCase().indexOf(q) !== -1 ||
+                       p.s.toLowerCase().indexOf(q) !== -1;
+            }).slice(0, 8);
+            if (!matches.length) {
+                results.innerHTML = '<div class="docs-home__result-empty">No pages found</div>';
+            } else {
+                results.innerHTML = matches.map(function(p, i) {
+                    return '<a class="docs-home__result" href="' + p.u + '" data-i="' + i + '">' +
+                        '<span class="docs-home__result-title"></span>' +
+                        '<span class="docs-home__result-section"></span></a>';
+                }).join('');
+                var links = results.querySelectorAll('.docs-home__result');
+                links.forEach(function(a, i) {
+                    var p = matches[i];
+                    a.querySelector('.docs-home__result-title').textContent = p.t;
+                    a.querySelector('.docs-home__result-section').textContent = p.s;
+                });
+            }
+            results.hidden = false;
+            search.setAttribute('aria-expanded', 'true');
+            activeIndex = -1;
+        }
+
+        search.addEventListener('input', function() { renderResults(search.value); });
+        search.addEventListener('keydown', function(e) {
+            var links = results.querySelectorAll('.docs-home__result');
+            if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                if (!links.length) return;
+                activeIndex = e.key === 'ArrowDown'
+                    ? (activeIndex + 1) % links.length
+                    : (activeIndex - 1 + links.length) % links.length;
+                links.forEach(function(a, i) { a.classList.toggle('is-active', i === activeIndex); });
+            } else if (e.key === 'Enter' && activeIndex >= 0 && links[activeIndex]) {
+                window.location.href = links[activeIndex].getAttribute('href');
+            } else if (e.key === 'Escape') {
+                hideResults();
+            }
+        });
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.docs-home__search')) hideResults();
+        });
+    }
+})();
+</script>
+</body>
+</html>

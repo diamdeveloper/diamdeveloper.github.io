@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>portal.h API Reference — diam Systems Developer</title>
+<meta name="description" content="portal.h API Reference — Portal — diam Systems developer documentation">
+<link rel="icon" type="image/png" href="../images/favicon.png">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="../assets/docs.css">
+<script>
+    (function() {
+        if (localStorage.getItem('diam_dark_mode') === '1') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#111111');
+        }
+    })();
+</script>
+</head>
+<body>
+<header class="docs-header">
+    <button type="button" class="docs-nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <a class="docs-header__logo" href="../index.html">
+        <img src="../images/star.png" alt="diam Systems">
+        <span>developer</span>
+        <span class="docs-header__domain">diamsystems.co.uk</span>
+    </a>
+    <span class="docs-header__spacer"></span>
+    <a class="docs-header__link" href="https://diamsystems.co.uk">diamsystems.co.uk</a>
+    <button type="button" class="docs-header__btn" id="theme-toggle" aria-label="Toggle dark mode">
+        <svg id="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <svg id="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    </button>
+</header>
+<div class="docs-shell">
+<nav class="docs-nav" id="docs-nav" aria-label="Documentation">
+<div class="docs-nav__section"><span class="docs-nav__label">Getting started</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../developing-apps.html">Developing for diamOS</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Tutorials</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../tutorials/hello-world.html">Tutorial: Hello World Driver</a></li>
+<li><a class="docs-nav__link" href="../tutorials/filesystem-driver.html">Tutorial: User-Space Filesystem Driver</a></li>
+<li><a class="docs-nav__link" href="../tutorials/block-encryption.html">Tutorial: Block Encryption Driver</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Era</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../era/overview.html">Era — language overview</a></li>
+<li><a class="docs-nav__link" href="../era/backstage.html">Backstage API reference</a></li>
+<li><a class="docs-nav__link" href="../era/language.html">Era language reference</a></li>
+<li><a class="docs-nav__link" href="../era/systemstarter.html">SystemStarter — service management for Era daemons</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">DriverKit</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../driverkit/getting-started.html">Getting Started with DriverKit</a></li>
+<li><a class="docs-nav__link" href="../driverkit/DKDictionary.html">DKDictionary — Property Dictionary</a></li>
+<li><a class="docs-nav__link" href="../driverkit/DKObject.html">DKObject — Reference-Counted Base Class</a></li>
+<li><a class="docs-nav__link" href="../driverkit/DKService.html">DKService — Base Driver Class</a></li>
+<li><a class="docs-nav__link" href="../driverkit/DKWorkLoop.html">DKWorkLoop — Event Dispatch Loop</a></li>
+<li><a class="docs-nav__link" href="../driverkit/logging.html">Logging</a></li>
+<li><a class="docs-nav__link" href="../driverkit/registration.html">Driver Registration</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Portal</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../portal/overview.html">Portal Overview</a></li>
+<li><a class="docs-nav__link" href="../portal/api-libportal.html">libportal API Reference</a></li>
+<li><a class="docs-nav__link is-active" href="../portal/api-portal-h.html">portal.h API Reference</a></li>
+<li><a class="docs-nav__link" href="../portal/capabilities.html">Capability System</a></li>
+<li><a class="docs-nav__link" href="../portal/priority.html">Priority &amp; QoS</a></li>
+<li><a class="docs-nav__link" href="../portal/wire-protocol.html">Wire Protocol</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Shims</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../shims/overview.html">Kernel Shims Overview</a></li>
+<li><a class="docs-nav__link" href="../shims/blk.html">portal_blk — Block Device Shim</a></li>
+<li><a class="docs-nav__link" href="../shims/input.html">portal_input — Input Device Shim</a></li>
+<li><a class="docs-nav__link" href="../shims/net.html">portal_net — Network Shim</a></li>
+<li><a class="docs-nav__link" href="../shims/vfs.html">portal_vfs — Filesystem Shim</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">diamFS</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../diamfs/api.html">diamFS API</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">diamOS Server</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../server/backup.html">diamOS™ Server — backups with diambackup</a></li>
+<li><a class="docs-nav__link" href="../server/console.html">diamOS™ Console — administrator guide</a></li>
+<li><a class="docs-nav__link" href="../server/directory.html">diamOS™ Server — directory services</a></li>
+<li><a class="docs-nav__link" href="../server/first-boot.html">diamOS™ Server — your first 10 minutes</a></li>
+<li><a class="docs-nav__link" href="../server/hardening.html">diamOS™ Server — hardening checklist</a></li>
+<li><a class="docs-nav__link" href="../server/high-availability.html">diamOS™ Server — high availability</a></li>
+<li><a class="docs-nav__link" href="../server/monitoring.html">diamOS™ Server — monitoring</a></li>
+<li><a class="docs-nav__link" href="../server/remote-access.html">diamOS™ Server — remote access &amp; VPN</a></li>
+<li><a class="docs-nav__link" href="../server/roles.html">diamOS™ Server — role catalog</a></li>
+<li><a class="docs-nav__link" href="../server/storage.html">diamOS™ Server — storage guide</a></li>
+<li><a class="docs-nav__link" href="../server/upgrades.html">diamOS™ Server — system updates &amp; rollback</a></li>
+<li><a class="docs-nav__link" href="../server/virtualization.html">diamOS™ Server — virtualization</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Updates</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../updates/channels.html">Update channels</a></li>
+<li><a class="docs-nav__link" href="../updates/format.html">Update Bundle Format</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Whitepaper</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../whitepaper/whitepaper.html">diamOS™ Bloom — Core Technologies Overview</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Legal</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../legal/TERMS_AND_CONDITIONS.html">diamOS™ Terms and Conditions</a></li>
+</ul></div>
+</nav>
+<div class="docs-nav-backdrop" id="nav-backdrop"></div>
+<main class="docs-article">
+<div class="docs-breadcrumb"><a href="../index.html">Docs</a><span class="docs-breadcrumb__sep">/</span><a href="../index.html#portal">Portal</a><span class="docs-breadcrumb__sep">/</span>portal.h API Reference</div>
+<article class="prose">
+<h1 id="portal-h-api-reference">portal.h API Reference</h1>
+<p><code>portal.h</code> is the shared header used by both the kernel module and user-space library. It defines all structures, constants, and ioctl commands.</p>
+<h2 id="constants">Constants</h2>
+<pre><code class="language-c">#define PORTAL_MAGIC           0x504F5254   // &quot;PORT&quot;
+#define PORTAL_VERSION         3
+#define PORTAL_DEVICE_NAME     &quot;portal&quot;
+#define PORTAL_DEVICE_PATH     &quot;/dev/portal&quot;
+#define PORTAL_MAX_SERVERS     16
+#define PORTAL_RING_SLOTS      16           // normal ring depth
+#define PORTAL_URGENT_SLOTS    4            // urgent ring depth
+#define PORTAL_MAX_PAYLOAD     4096         // max payload bytes per message
+#define PORTAL_SERVER_NAME_LEN 32           // max server name length
+</code></pre>
+<h2 id="capability-defines">Capability Defines</h2>
+<pre><code class="language-c">PORTAL_CAP_FS         (1U &lt;&lt;  0)   // Filesystem
+PORTAL_CAP_NET        (1U &lt;&lt;  1)   // Network
+PORTAL_CAP_BLOCK      (1U &lt;&lt;  2)   // Block device
+PORTAL_CAP_INPUT      (1U &lt;&lt;  3)   // Input / HID
+PORTAL_CAP_DISPLAY    (1U &lt;&lt;  4)   // Display / GPU
+PORTAL_CAP_AUDIO      (1U &lt;&lt;  5)   // Audio
+PORTAL_CAP_USB        (1U &lt;&lt;  6)   // USB
+PORTAL_CAP_SENSOR     (1U &lt;&lt;  7)   // Sensors
+PORTAL_CAP_POWER      (1U &lt;&lt;  8)   // Power management
+PORTAL_CAP_SECURITY   (1U &lt;&lt;  9)   // Security / crypto
+PORTAL_CAP_MONITOR    (1U &lt;&lt; 30)   // Passive monitor (tee copies via TAP flag)
+PORTAL_CAP_CUSTOM     (1U &lt;&lt; 31)   // Custom / vendor
+PORTAL_CAP_ALL        0xFFFFFFFF   // All domains
+</code></pre>
+<h2 id="priority-levels">Priority Levels</h2>
+<pre><code class="language-c">PORTAL_PRIO_NORMAL    0   // Normal ring
+PORTAL_PRIO_HIGH      1   // Normal ring (higher logical priority)
+PORTAL_PRIO_URGENT    2   // Urgent ring
+</code></pre>
+<h2 id="message-flags">Message Flags</h2>
+<pre><code class="language-c">PORTAL_MSG_FLAG_NONE      0x00
+PORTAL_MSG_FLAG_URGENT    0x01   // Delivered via urgent ring
+PORTAL_MSG_FLAG_RESPONSE  0x02   // Response to a previous upcall
+PORTAL_MSG_FLAG_LAST      0x04   // Last in a multi-part sequence
+PORTAL_MSG_FLAG_BROADCAST 0x08   // Sent to all capable servers
+PORTAL_MSG_FLAG_TAP     0x10   // Monitor tee copy (CAP_MONITOR)
+</code></pre>
+<h2 id="request-types-portal-msg-type-t">Request Types (<code>portal_msg_type_t</code>)</h2>
+<h3 id="filesystem-0x01xx">Filesystem (0x01xx)</h3>
+<div class="prose__table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PORTAL_REQ_FS_READ</code></td>
+<td>0x0100</td>
+<td>Read file data</td>
+</tr>
+<tr>
+<td><code>PORTAL_REQ_FS_WRITE</code></td>
+<td>0x0101</td>
+<td>Write file data</td>
+</tr>
+<tr>
+<td><code>PORTAL_REQ_FS_STAT</code></td>
+<td>0x0102</td>
+<td>Get file attributes</td>
+</tr>
+<tr>
+<td><code>PORTAL_REQ_FS_SYNC</code></td>
+<td>0x0103</td>
+<td>Sync to storage</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="network-0x02xx">Network (0x02xx)</h3>
+<div class="prose__table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PORTAL_REQ_NET_TX</code></td>
+<td>0x0200</td>
+<td>Transmit packet</td>
+</tr>
+<tr>
+<td><code>PORTAL_REQ_NET_RX</code></td>
+<td>0x0201</td>
+<td>Receive packet</td>
+</tr>
+<tr>
+<td><code>PORTAL_REQ_NET_CTRL</code></td>
+<td>0x0202</td>
+<td>Control / config</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="block-0x03xx">Block (0x03xx)</h3>
+<div class="prose__table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PORTAL_REQ_BLK_READ</code></td>
+<td>0x0300</td>
+<td>Read sectors</td>
+</tr>
+<tr>
+<td><code>PORTAL_REQ_BLK_WRITE</code></td>
+<td>0x0301</td>
+<td>Write sectors</td>
+</tr>
+<tr>
+<td><code>PORTAL_REQ_BLK_FLUSH</code></td>
+<td>0x0302</td>
+<td>Flush write cache</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="input-0x04xx">Input (0x04xx)</h3>
+<div class="prose__table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PORTAL_REQ_INPUT_EVENT</code></td>
+<td>0x0400</td>
+<td>Input event (key/axis/button)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="display-0x05xx">Display (0x05xx)</h3>
+<div class="prose__table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PORTAL_REQ_DISP_FLIP</code></td>
+<td>0x0500</td>
+<td>Page flip / vsync</td>
+</tr>
+<tr>
+<td><code>PORTAL_REQ_DISP_MODE</code></td>
+<td>0x0501</td>
+<td>Mode set</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="audio-0x06xx">Audio (0x06xx)</h3>
+<div class="prose__table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PORTAL_REQ_AUDIO_WRITE</code></td>
+<td>0x0600</td>
+<td>Write audio samples</td>
+</tr>
+<tr>
+<td><code>PORTAL_REQ_AUDIO_READ</code></td>
+<td>0x0601</td>
+<td>Read audio samples</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="usb-0x07xx">USB (0x07xx)</h3>
+<div class="prose__table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PORTAL_REQ_USB_XFER</code></td>
+<td>0x0700</td>
+<td>USB transfer</td>
+</tr>
+<tr>
+<td><code>PORTAL_REQ_USB_CTRL</code></td>
+<td>0x0701</td>
+<td>USB control message</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="power-0x08xx">Power (0x08xx)</h3>
+<div class="prose__table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PORTAL_REQ_PWR_STATE</code></td>
+<td>0x0800</td>
+<td>Power state change</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="security-0x09xx">Security (0x09xx)</h3>
+<div class="prose__table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PORTAL_REQ_SEC_AUTH</code></td>
+<td>0x0900</td>
+<td>Authentication request</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="custom-0xf0xx">Custom (0xF0xx)</h3>
+<div class="prose__table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PORTAL_REQ_CUSTOM_BASE</code></td>
+<td>0xF000</td>
+<td>Start of custom range</td>
+</tr>
+<tr>
+<td><code>PORTAL_REQ_CUSTOM_CMD</code></td>
+<td>0xF001</td>
+<td>Generic custom command</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="responses-0xffxx">Responses (0xFFxx)</h3>
+<div class="prose__table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PORTAL_RESP_OK</code></td>
+<td>0xFF00</td>
+<td>Success</td>
+</tr>
+<tr>
+<td><code>PORTAL_RESP_ERROR</code></td>
+<td>0xFF01</td>
+<td>Error (payload = error message)</td>
+</tr>
+<tr>
+<td><code>PORTAL_RESP_BUSY</code></td>
+<td>0xFF02</td>
+<td>Server busy, retry later</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="ioctl-commands">ioctl Commands</h2>
+<h3 id="portal-ioc-register">PORTAL_IOC_REGISTER</h3>
+<p>Register as a server with a capability mask.</p>
+<pre><code class="language-c">struct portal_register_args {
+    uint32_t capabilities;                    // in: PORTAL_CAP_* bitmask
+    char     name[PORTAL_SERVER_NAME_LEN];    // in: human-readable name
+    uint32_t server_id;                       // out: assigned slot 0–15
+    uint32_t shm_size;                        // out: mmap size in bytes
+};
+ioctl(fd, PORTAL_IOC_REGISTER, &amp;args);
+</code></pre>
+<h3 id="portal-ioc-unregister">PORTAL_IOC_UNREGISTER</h3>
+<p>Unregister this server. Sets <code>server_alive = 0</code>.</p>
+<pre><code class="language-c">ioctl(fd, PORTAL_IOC_UNREGISTER);
+</code></pre>
+<h3 id="portal-ioc-kick">PORTAL_IOC_KICK</h3>
+<p>Wake the kernel wait queue (signal that responses have been posted).</p>
+<pre><code class="language-c">ioctl(fd, PORTAL_IOC_KICK);
+</code></pre>
+<h3 id="portal-ioc-wait">PORTAL_IOC_WAIT</h3>
+<p>Block until a message arrives (normal or urgent).</p>
+<pre><code class="language-c">struct portal_wait_args {
+    uint32_t timeout_ms;     // in: 0 = infinite
+    uint32_t woke_urgent;    // out: 1 if urgent message waiting
+};
+ioctl(fd, PORTAL_IOC_WAIT, &amp;args);
+</code></pre>
+<p>Returns <code>-ETIMEDOUT</code> on timeout, <code>-EINTR</code> on signal.</p>
+<h3 id="portal-ioc-stats">PORTAL_IOC_STATS</h3>
+<p>Get per-server statistics.</p>
+<pre><code class="language-c">struct portal_stats {
+    uint32_t server_id;
+    uint32_t capabilities;
+    uint32_t k2u_pending;
+    uint32_t k2u_urg_pending;
+    uint32_t u2k_pending;
+    uint32_t total_upcalls;
+    uint32_t total_urgent;
+    uint32_t total_responses;
+    char     name[PORTAL_SERVER_NAME_LEN];
+};
+ioctl(fd, PORTAL_IOC_STATS, &amp;stats);
+</code></pre>
+<h3 id="portal-ioc-update-caps">PORTAL_IOC_UPDATE_CAPS</h3>
+<p>Change capabilities at runtime.</p>
+<pre><code class="language-c">struct portal_caps_args {
+    uint32_t capabilities;   // new PORTAL_CAP_* bitmask
+};
+ioctl(fd, PORTAL_IOC_UPDATE_CAPS, &amp;args);
+</code></pre>
+<h3 id="portal-ioc-post">PORTAL_IOC_POST</h3>
+<p>Post a message into another server's k2u ring (server→server via the
+kernel). This is the ctl channel portalfs uses: it writes commands to a
+server's ctl file, which lands here and reaches the driver as a normal
+upcall.</p>
+<pre><code class="language-c">struct portal_post_args {
+    uint32_t server_id;           // in: destination slot
+    uint32_t type;                // in: portal_msg_type_t
+    uint32_t priority;            // in: PORTAL_PRIO_*
+    uint32_t payload_len;         // in: bytes in payload[]
+    uint8_t  payload[PORTAL_MAX_PAYLOAD];
+};
+ioctl(fd, PORTAL_IOC_POST, &amp;args);
+</code></pre>
+<h3 id="portal-ioc-peer-stats">PORTAL_IOC_PEER_STATS</h3>
+<p>Fetch ring statistics for a specific server by slot id — unlike
+<code>PORTAL_IOC_STATS</code>, which is self-only. <code>server_id</code> is IN (the arg is
+read before being filled).</p>
+<pre><code class="language-c">ioctl(fd, PORTAL_IOC_PEER_STATS, &amp;stats);   // stats.server_id set in
+</code></pre>
+<h3 id="portal-ioc-list">PORTAL_IOC_LIST</h3>
+<p>List all connected servers.</p>
+<pre><code class="language-c">struct portal_list_args {
+    uint32_t count;          // in: max; out: actual count
+    uint32_t _reserved;
+    struct portal_server_info servers[PORTAL_MAX_SERVERS];
+};
+ioctl(fd, PORTAL_IOC_LIST, &amp;args);
+</code></pre>
+<h2 id="helper-function">Helper Function</h2>
+<pre><code class="language-c">static inline uint32_t portal_req_to_cap(uint32_t type);
+</code></pre>
+<p>Maps a request type to its capability domain by masking the upper byte. Used by both the kernel (for routing) and user-space (for filtering).</p>
+
+</article>
+<nav class="docs-pager" aria-label="Pagination">
+<a href="../portal/api-libportal.html"><span class="docs-pager__dir">Previous</span><span class="docs-pager__title">libportal API Reference</span></a>
+<a class="docs-pager__next" href="../portal/capabilities.html"><span class="docs-pager__dir">Next</span><span class="docs-pager__title">Capability System</span></a>
+</nav>
+</main>
+<aside class="docs-toc"><span class="docs-toc__label">On this page</span><ul><li><a class="" href="#constants">Constants</a></li><li><a class="" href="#capability-defines">Capability Defines</a></li><li><a class="" href="#priority-levels">Priority Levels</a></li><li><a class="" href="#message-flags">Message Flags</a></li><li><a class="" href="#request-types-portal-msg-type-t">Request Types (<code>portal_msg_type_t</code>)</a></li><li><a class="toc-h3" href="#filesystem-0x01xx">Filesystem (0x01xx)</a></li><li><a class="toc-h3" href="#network-0x02xx">Network (0x02xx)</a></li><li><a class="toc-h3" href="#block-0x03xx">Block (0x03xx)</a></li><li><a class="toc-h3" href="#input-0x04xx">Input (0x04xx)</a></li><li><a class="toc-h3" href="#display-0x05xx">Display (0x05xx)</a></li><li><a class="toc-h3" href="#audio-0x06xx">Audio (0x06xx)</a></li><li><a class="toc-h3" href="#usb-0x07xx">USB (0x07xx)</a></li><li><a class="toc-h3" href="#power-0x08xx">Power (0x08xx)</a></li><li><a class="toc-h3" href="#security-0x09xx">Security (0x09xx)</a></li><li><a class="toc-h3" href="#custom-0xf0xx">Custom (0xF0xx)</a></li><li><a class="toc-h3" href="#responses-0xffxx">Responses (0xFFxx)</a></li><li><a class="" href="#ioctl-commands">ioctl Commands</a></li><li><a class="toc-h3" href="#portal-ioc-register">PORTAL_IOC_REGISTER</a></li><li><a class="toc-h3" href="#portal-ioc-unregister">PORTAL_IOC_UNREGISTER</a></li><li><a class="toc-h3" href="#portal-ioc-kick">PORTAL_IOC_KICK</a></li><li><a class="toc-h3" href="#portal-ioc-wait">PORTAL_IOC_WAIT</a></li><li><a class="toc-h3" href="#portal-ioc-stats">PORTAL_IOC_STATS</a></li><li><a class="toc-h3" href="#portal-ioc-update-caps">PORTAL_IOC_UPDATE_CAPS</a></li><li><a class="toc-h3" href="#portal-ioc-post">PORTAL_IOC_POST</a></li><li><a class="toc-h3" href="#portal-ioc-peer-stats">PORTAL_IOC_PEER_STATS</a></li><li><a class="toc-h3" href="#portal-ioc-list">PORTAL_IOC_LIST</a></li><li><a class="" href="#helper-function">Helper Function</a></li></ul></aside>
+</div>
+<footer class="docs-footer">
+    <span>&copy; diam Systems Ltd</span>
+    <span>
+        <a href="https://diamsystems.co.uk">diamsystems.co.uk</a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://diamsystems.co.uk/legal/terms">Terms</a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://diamsystems.co.uk/privacy">Privacy</a>
+    </span>
+</footer>
+<script>
+(function() {
+    var root = document.documentElement;
+    var moon = document.getElementById('theme-icon-moon');
+    var sun = document.getElementById('theme-icon-sun');
+    function syncIcon() {
+        var dark = root.getAttribute('data-theme') === 'dark';
+        moon.style.display = dark ? 'none' : '';
+        sun.style.display = dark ? '' : 'none';
+    }
+    syncIcon();
+    document.getElementById('theme-toggle').addEventListener('click', function() {
+        var dark = root.getAttribute('data-theme') === 'dark';
+        if (dark) {
+            root.removeAttribute('data-theme');
+            localStorage.removeItem('diam_dark_mode');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff');
+        } else {
+            root.setAttribute('data-theme', 'dark');
+            localStorage.setItem('diam_dark_mode', '1');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#111111');
+        }
+        syncIcon();
+    });
+
+    var toggle = document.getElementById('nav-toggle');
+    var nav = document.getElementById('docs-nav');
+    var backdrop = document.getElementById('nav-backdrop');
+    if (toggle && nav) {
+        function setNav(open) {
+            nav.classList.toggle('is-open', open);
+            backdrop.classList.toggle('is-open', open);
+            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        toggle.addEventListener('click', function() { setNav(!nav.classList.contains('is-open')); });
+        backdrop.addEventListener('click', function() { setNav(false); });
+    }
+
+    var search = document.getElementById('docs-search');
+    var results = document.getElementById('docs-search-results');
+    if (search && results && window.DOCS_PAGES) {
+        var pages = window.DOCS_PAGES;
+        var activeIndex = -1;
+
+        function hideResults() {
+            results.hidden = true;
+            results.innerHTML = '';
+            activeIndex = -1;
+            search.setAttribute('aria-expanded', 'false');
+        }
+
+        function renderResults(query) {
+            var q = query.trim().toLowerCase();
+            if (!q) { hideResults(); return; }
+            var matches = pages.filter(function(p) {
+                return p.t.toLowerCase().indexOf(q) !== -1 ||
+                       p.s.toLowerCase().indexOf(q) !== -1;
+            }).slice(0, 8);
+            if (!matches.length) {
+                results.innerHTML = '<div class="docs-home__result-empty">No pages found</div>';
+            } else {
+                results.innerHTML = matches.map(function(p, i) {
+                    return '<a class="docs-home__result" href="' + p.u + '" data-i="' + i + '">' +
+                        '<span class="docs-home__result-title"></span>' +
+                        '<span class="docs-home__result-section"></span></a>';
+                }).join('');
+                var links = results.querySelectorAll('.docs-home__result');
+                links.forEach(function(a, i) {
+                    var p = matches[i];
+                    a.querySelector('.docs-home__result-title').textContent = p.t;
+                    a.querySelector('.docs-home__result-section').textContent = p.s;
+                });
+            }
+            results.hidden = false;
+            search.setAttribute('aria-expanded', 'true');
+            activeIndex = -1;
+        }
+
+        search.addEventListener('input', function() { renderResults(search.value); });
+        search.addEventListener('keydown', function(e) {
+            var links = results.querySelectorAll('.docs-home__result');
+            if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                if (!links.length) return;
+                activeIndex = e.key === 'ArrowDown'
+                    ? (activeIndex + 1) % links.length
+                    : (activeIndex - 1 + links.length) % links.length;
+                links.forEach(function(a, i) { a.classList.toggle('is-active', i === activeIndex); });
+            } else if (e.key === 'Enter' && activeIndex >= 0 && links[activeIndex]) {
+                window.location.href = links[activeIndex].getAttribute('href');
+            } else if (e.key === 'Escape') {
+                hideResults();
+            }
+        });
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.docs-home__search')) hideResults();
+        });
+    }
+})();
+</script>
+</body>
+</html>

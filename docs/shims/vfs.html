@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>portal_vfs — Filesystem Shim — diam Systems Developer</title>
+<meta name="description" content="portal_vfs — Filesystem Shim — Shims — diam Systems developer documentation">
+<link rel="icon" type="image/png" href="../images/favicon.png">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="../assets/docs.css">
+<script>
+    (function() {
+        if (localStorage.getItem('diam_dark_mode') === '1') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#111111');
+        }
+    })();
+</script>
+</head>
+<body>
+<header class="docs-header">
+    <button type="button" class="docs-nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <a class="docs-header__logo" href="../index.html">
+        <img src="../images/star.png" alt="diam Systems">
+        <span>developer</span>
+        <span class="docs-header__domain">diamsystems.co.uk</span>
+    </a>
+    <span class="docs-header__spacer"></span>
+    <a class="docs-header__link" href="https://diamsystems.co.uk">diamsystems.co.uk</a>
+    <button type="button" class="docs-header__btn" id="theme-toggle" aria-label="Toggle dark mode">
+        <svg id="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <svg id="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    </button>
+</header>
+<div class="docs-shell">
+<nav class="docs-nav" id="docs-nav" aria-label="Documentation">
+<div class="docs-nav__section"><span class="docs-nav__label">Getting started</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../developing-apps.html">Developing for diamOS</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Tutorials</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../tutorials/hello-world.html">Tutorial: Hello World Driver</a></li>
+<li><a class="docs-nav__link" href="../tutorials/filesystem-driver.html">Tutorial: User-Space Filesystem Driver</a></li>
+<li><a class="docs-nav__link" href="../tutorials/block-encryption.html">Tutorial: Block Encryption Driver</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Era</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../era/overview.html">Era — language overview</a></li>
+<li><a class="docs-nav__link" href="../era/backstage.html">Backstage API reference</a></li>
+<li><a class="docs-nav__link" href="../era/language.html">Era language reference</a></li>
+<li><a class="docs-nav__link" href="../era/systemstarter.html">SystemStarter — service management for Era daemons</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">DriverKit</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../driverkit/getting-started.html">Getting Started with DriverKit</a></li>
+<li><a class="docs-nav__link" href="../driverkit/DKDictionary.html">DKDictionary — Property Dictionary</a></li>
+<li><a class="docs-nav__link" href="../driverkit/DKObject.html">DKObject — Reference-Counted Base Class</a></li>
+<li><a class="docs-nav__link" href="../driverkit/DKService.html">DKService — Base Driver Class</a></li>
+<li><a class="docs-nav__link" href="../driverkit/DKWorkLoop.html">DKWorkLoop — Event Dispatch Loop</a></li>
+<li><a class="docs-nav__link" href="../driverkit/logging.html">Logging</a></li>
+<li><a class="docs-nav__link" href="../driverkit/registration.html">Driver Registration</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Portal</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../portal/overview.html">Portal Overview</a></li>
+<li><a class="docs-nav__link" href="../portal/api-libportal.html">libportal API Reference</a></li>
+<li><a class="docs-nav__link" href="../portal/api-portal-h.html">portal.h API Reference</a></li>
+<li><a class="docs-nav__link" href="../portal/capabilities.html">Capability System</a></li>
+<li><a class="docs-nav__link" href="../portal/priority.html">Priority &amp; QoS</a></li>
+<li><a class="docs-nav__link" href="../portal/wire-protocol.html">Wire Protocol</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Shims</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../shims/overview.html">Kernel Shims Overview</a></li>
+<li><a class="docs-nav__link" href="../shims/blk.html">portal_blk — Block Device Shim</a></li>
+<li><a class="docs-nav__link" href="../shims/input.html">portal_input — Input Device Shim</a></li>
+<li><a class="docs-nav__link" href="../shims/net.html">portal_net — Network Shim</a></li>
+<li><a class="docs-nav__link is-active" href="../shims/vfs.html">portal_vfs — Filesystem Shim</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">diamFS</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../diamfs/api.html">diamFS API</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">diamOS Server</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../server/backup.html">diamOS™ Server — backups with diambackup</a></li>
+<li><a class="docs-nav__link" href="../server/console.html">diamOS™ Console — administrator guide</a></li>
+<li><a class="docs-nav__link" href="../server/directory.html">diamOS™ Server — directory services</a></li>
+<li><a class="docs-nav__link" href="../server/first-boot.html">diamOS™ Server — your first 10 minutes</a></li>
+<li><a class="docs-nav__link" href="../server/hardening.html">diamOS™ Server — hardening checklist</a></li>
+<li><a class="docs-nav__link" href="../server/high-availability.html">diamOS™ Server — high availability</a></li>
+<li><a class="docs-nav__link" href="../server/monitoring.html">diamOS™ Server — monitoring</a></li>
+<li><a class="docs-nav__link" href="../server/remote-access.html">diamOS™ Server — remote access &amp; VPN</a></li>
+<li><a class="docs-nav__link" href="../server/roles.html">diamOS™ Server — role catalog</a></li>
+<li><a class="docs-nav__link" href="../server/storage.html">diamOS™ Server — storage guide</a></li>
+<li><a class="docs-nav__link" href="../server/upgrades.html">diamOS™ Server — system updates &amp; rollback</a></li>
+<li><a class="docs-nav__link" href="../server/virtualization.html">diamOS™ Server — virtualization</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Updates</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../updates/channels.html">Update channels</a></li>
+<li><a class="docs-nav__link" href="../updates/format.html">Update Bundle Format</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Whitepaper</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../whitepaper/whitepaper.html">diamOS™ Bloom — Core Technologies Overview</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Legal</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../legal/TERMS_AND_CONDITIONS.html">diamOS™ Terms and Conditions</a></li>
+</ul></div>
+</nav>
+<div class="docs-nav-backdrop" id="nav-backdrop"></div>
+<main class="docs-article">
+<div class="docs-breadcrumb"><a href="../index.html">Docs</a><span class="docs-breadcrumb__sep">/</span><a href="../index.html#shims">Shims</a><span class="docs-breadcrumb__sep">/</span>portal_vfs — Filesystem Shim</div>
+<article class="prose">
+<h1 id="portal-vfs-filesystem-shim">portal_vfs — Filesystem Shim</h1>
+<h2 id="overview">Overview</h2>
+<p><code>portal_vfs.ko</code> registers a filesystem type called <strong>portalfs</strong>. When mounted, all file operations — read, write, lookup, stat, readdir, create, mkdir, unlink — are forwarded through the portal to a user-space <code>PORTAL_CAP_FS</code> server.</p>
+<p>This is similar to FUSE, but uses shared memory ring buffers instead of <code>/dev/fuse</code>, making it lower latency.</p>
+<h2 id="usage">Usage</h2>
+<pre><code class="language-bash"># Load the shim
+modprobe portal_vfs
+
+# Start your filesystem server (must be running before mount)
+sudo ./my-fs-driver &amp;
+
+# Mount
+mount -t portalfs none /mnt/portal
+
+# Use it like any filesystem
+ls /mnt/portal
+echo &quot;hello&quot; &gt; /mnt/portal/test.txt
+cat /mnt/portal/test.txt
+
+# Unmount
+umount /mnt/portal
+</code></pre>
+<h2 id="operations-forwarded">Operations Forwarded</h2>
+<div class="prose__table-wrap"><table>
+<thead>
+<tr>
+<th>VFS Operation</th>
+<th>portal_fs_req.op</th>
+<th>Portal Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lookup()</code></td>
+<td><code>PORTAL_FS_OP_LOOKUP</code> (1)</td>
+<td><code>PORTAL_REQ_FS_READ</code></td>
+</tr>
+<tr>
+<td><code>read()</code></td>
+<td><code>PORTAL_FS_OP_READ</code> (2)</td>
+<td><code>PORTAL_REQ_FS_READ</code></td>
+</tr>
+<tr>
+<td><code>write()</code></td>
+<td><code>PORTAL_FS_OP_WRITE</code> (3)</td>
+<td><code>PORTAL_REQ_FS_WRITE</code></td>
+</tr>
+<tr>
+<td><code>getattr()</code></td>
+<td><code>PORTAL_FS_OP_GETATTR</code> (4)</td>
+<td><code>PORTAL_REQ_FS_STAT</code></td>
+</tr>
+<tr>
+<td><code>setattr()</code></td>
+<td><code>PORTAL_FS_OP_SETATTR</code> (5)</td>
+<td><code>PORTAL_REQ_FS_STAT</code></td>
+</tr>
+<tr>
+<td><code>mkdir()</code></td>
+<td><code>PORTAL_FS_OP_MKDIR</code> (6)</td>
+<td><code>PORTAL_REQ_FS_WRITE</code></td>
+</tr>
+<tr>
+<td><code>rmdir()</code></td>
+<td><code>PORTAL_FS_OP_RMDIR</code> (7)</td>
+<td><code>PORTAL_REQ_FS_WRITE</code></td>
+</tr>
+<tr>
+<td><code>unlink()</code></td>
+<td><code>PORTAL_FS_OP_UNLINK</code> (8)</td>
+<td><code>PORTAL_REQ_FS_WRITE</code></td>
+</tr>
+<tr>
+<td><code>create()</code></td>
+<td><code>PORTAL_FS_OP_CREATE</code> (9)</td>
+<td><code>PORTAL_REQ_FS_WRITE</code></td>
+</tr>
+<tr>
+<td><code>readdir()</code></td>
+<td><code>PORTAL_FS_OP_READDIR</code> (10)</td>
+<td><code>PORTAL_REQ_FS_READ</code></td>
+</tr>
+<tr>
+<td><code>fsync()</code></td>
+<td><code>PORTAL_FS_OP_SYNC</code> (11)</td>
+<td><code>PORTAL_REQ_FS_SYNC</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="request-format">Request Format</h2>
+<pre><code class="language-c">struct portal_fs_req {
+    uint32_t op;           // PORTAL_FS_OP_*
+    uint64_t ino;          // inode number
+    uint64_t offset;       // file offset (for read/write)
+    uint32_t size;         // requested byte count
+    uint32_t flags;        // open flags, mode bits
+    uint32_t name_len;     // filename length (for lookup/create/unlink)
+    // followed by: name bytes (if name_len &gt; 0)
+    // followed by: data bytes (for write)
+};
+</code></pre>
+<h2 id="response-format">Response Format</h2>
+<pre><code class="language-c">struct portal_fs_resp {
+    int32_t  error;        // 0 = success, negative errno on error
+    uint32_t size;         // bytes returned (read) or written (write)
+    uint64_t ino;          // inode number (for lookup/create)
+    uint32_t mode;         // file mode (for getattr/lookup)
+    uint64_t file_size;    // file size in bytes (for getattr)
+    // followed by: data bytes (for read/readdir)
+};
+</code></pre>
+<h2 id="readdir-format">Readdir Format</h2>
+<p>For <code>PORTAL_FS_OP_READDIR</code>, the response data after <code>portal_fs_resp</code> is packed directory entries:</p>
+<pre><code>For each entry:
+  uint64_t ino        (8 bytes)  — inode number
+  uint32_t type       (4 bytes)  — DT_REG, DT_DIR, etc.
+  uint16_t name_len   (2 bytes)  — filename length
+  char     name[]     (variable) — filename (not null-terminated)
+</code></pre>
+<p>Entries are packed back-to-back until <code>portal_fs_resp.size</code> bytes consumed.</p>
+<h2 id="example-in-memory-filesystem-server">Example: In-Memory Filesystem Server</h2>
+<pre><code class="language-cpp">#include &lt;driverkit/DriverKit.h&gt;
+#include &lt;portal_shim.h&gt;
+#include &lt;map&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+
+using namespace dk;
+
+struct File {
+    uint64_t ino;
+    uint32_t mode;
+    std::vector&lt;uint8_t&gt; data;
+    std::string name;
+};
+
+class MemFS : public DKService {
+    std::map&lt;uint64_t, File&gt; files;
+    uint64_t next_ino = 2;
+
+public:
+    bool start() override {
+        // Create root directory
+        files[1] = {1, S_IFDIR | 0755, {}, &quot;/&quot;};
+        DKLogInfo(&quot;in-memory filesystem ready&quot;);
+        return true;
+    }
+
+    DKMessageResult handleMessage(const portal_message &amp;msg) override {
+        auto *req = (portal_fs_req *)msg.payload;
+
+        switch (req-&gt;op) {
+        case PORTAL_FS_OP_LOOKUP:
+            return doLookup(msg, req);
+        case PORTAL_FS_OP_READ:
+            return doRead(msg, req);
+        case PORTAL_FS_OP_WRITE:
+            return doWrite(msg, req);
+        case PORTAL_FS_OP_CREATE:
+            return doCreate(msg, req);
+        // ... implement other ops ...
+        default:
+            return DKMessageResult::NotHandled;
+        }
+    }
+
+    // ... operation implementations ...
+};
+
+DKDRIVER_REGISTER(MemFS, &quot;memfs&quot;, PORTAL_CAP_FS);
+int main(int argc, char *argv[]) { return dk::driverkit_main(argc, argv); }
+</code></pre>
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li><strong>Max file size per read/write</strong>: ~4 KB (limited by <code>PORTAL_MAX_PAYLOAD</code> minus header overhead). Large files require chunked reads.</li>
+<li><strong>No page cache integration</strong>: portalfs does not use the kernel page cache. Every read/write goes through the portal.</li>
+<li><strong>No atime/mtime</strong>: The shim does not track timestamps internally; the server must maintain them.</li>
+</ul>
+
+</article>
+<nav class="docs-pager" aria-label="Pagination">
+<a href="../shims/net.html"><span class="docs-pager__dir">Previous</span><span class="docs-pager__title">portal_net — Network Shim</span></a>
+<a class="docs-pager__next" href="../diamfs/api.html"><span class="docs-pager__dir">Next</span><span class="docs-pager__title">diamFS API</span></a>
+</nav>
+</main>
+<aside class="docs-toc"><span class="docs-toc__label">On this page</span><ul><li><a class="" href="#overview">Overview</a></li><li><a class="" href="#usage">Usage</a></li><li><a class="" href="#operations-forwarded">Operations Forwarded</a></li><li><a class="" href="#request-format">Request Format</a></li><li><a class="" href="#response-format">Response Format</a></li><li><a class="" href="#readdir-format">Readdir Format</a></li><li><a class="" href="#example-in-memory-filesystem-server">Example: In-Memory Filesystem Server</a></li><li><a class="" href="#limitations">Limitations</a></li></ul></aside>
+</div>
+<footer class="docs-footer">
+    <span>&copy; diam Systems Ltd</span>
+    <span>
+        <a href="https://diamsystems.co.uk">diamsystems.co.uk</a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://diamsystems.co.uk/legal/terms">Terms</a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://diamsystems.co.uk/privacy">Privacy</a>
+    </span>
+</footer>
+<script>
+(function() {
+    var root = document.documentElement;
+    var moon = document.getElementById('theme-icon-moon');
+    var sun = document.getElementById('theme-icon-sun');
+    function syncIcon() {
+        var dark = root.getAttribute('data-theme') === 'dark';
+        moon.style.display = dark ? 'none' : '';
+        sun.style.display = dark ? '' : 'none';
+    }
+    syncIcon();
+    document.getElementById('theme-toggle').addEventListener('click', function() {
+        var dark = root.getAttribute('data-theme') === 'dark';
+        if (dark) {
+            root.removeAttribute('data-theme');
+            localStorage.removeItem('diam_dark_mode');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff');
+        } else {
+            root.setAttribute('data-theme', 'dark');
+            localStorage.setItem('diam_dark_mode', '1');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#111111');
+        }
+        syncIcon();
+    });
+
+    var toggle = document.getElementById('nav-toggle');
+    var nav = document.getElementById('docs-nav');
+    var backdrop = document.getElementById('nav-backdrop');
+    if (toggle && nav) {
+        function setNav(open) {
+            nav.classList.toggle('is-open', open);
+            backdrop.classList.toggle('is-open', open);
+            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        toggle.addEventListener('click', function() { setNav(!nav.classList.contains('is-open')); });
+        backdrop.addEventListener('click', function() { setNav(false); });
+    }
+
+    var search = document.getElementById('docs-search');
+    var results = document.getElementById('docs-search-results');
+    if (search && results && window.DOCS_PAGES) {
+        var pages = window.DOCS_PAGES;
+        var activeIndex = -1;
+
+        function hideResults() {
+            results.hidden = true;
+            results.innerHTML = '';
+            activeIndex = -1;
+            search.setAttribute('aria-expanded', 'false');
+        }
+
+        function renderResults(query) {
+            var q = query.trim().toLowerCase();
+            if (!q) { hideResults(); return; }
+            var matches = pages.filter(function(p) {
+                return p.t.toLowerCase().indexOf(q) !== -1 ||
+                       p.s.toLowerCase().indexOf(q) !== -1;
+            }).slice(0, 8);
+            if (!matches.length) {
+                results.innerHTML = '<div class="docs-home__result-empty">No pages found</div>';
+            } else {
+                results.innerHTML = matches.map(function(p, i) {
+                    return '<a class="docs-home__result" href="' + p.u + '" data-i="' + i + '">' +
+                        '<span class="docs-home__result-title"></span>' +
+                        '<span class="docs-home__result-section"></span></a>';
+                }).join('');
+                var links = results.querySelectorAll('.docs-home__result');
+                links.forEach(function(a, i) {
+                    var p = matches[i];
+                    a.querySelector('.docs-home__result-title').textContent = p.t;
+                    a.querySelector('.docs-home__result-section').textContent = p.s;
+                });
+            }
+            results.hidden = false;
+            search.setAttribute('aria-expanded', 'true');
+            activeIndex = -1;
+        }
+
+        search.addEventListener('input', function() { renderResults(search.value); });
+        search.addEventListener('keydown', function(e) {
+            var links = results.querySelectorAll('.docs-home__result');
+            if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                if (!links.length) return;
+                activeIndex = e.key === 'ArrowDown'
+                    ? (activeIndex + 1) % links.length
+                    : (activeIndex - 1 + links.length) % links.length;
+                links.forEach(function(a, i) { a.classList.toggle('is-active', i === activeIndex); });
+            } else if (e.key === 'Enter' && activeIndex >= 0 && links[activeIndex]) {
+                window.location.href = links[activeIndex].getAttribute('href');
+            } else if (e.key === 'Escape') {
+                hideResults();
+            }
+        });
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.docs-home__search')) hideResults();
+        });
+    }
+})();
+</script>
+</body>
+</html>

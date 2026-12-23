@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Update Bundle Format — diam Systems Developer</title>
+<meta name="description" content="Update Bundle Format — Updates — diam Systems developer documentation">
+<link rel="icon" type="image/png" href="../images/favicon.png">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="../assets/docs.css">
+<script>
+    (function() {
+        if (localStorage.getItem('diam_dark_mode') === '1') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#111111');
+        }
+    })();
+</script>
+</head>
+<body>
+<header class="docs-header">
+    <button type="button" class="docs-nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <a class="docs-header__logo" href="../index.html">
+        <img src="../images/star.png" alt="diam Systems">
+        <span>developer</span>
+        <span class="docs-header__domain">diamsystems.co.uk</span>
+    </a>
+    <span class="docs-header__spacer"></span>
+    <a class="docs-header__link" href="https://diamsystems.co.uk">diamsystems.co.uk</a>
+    <button type="button" class="docs-header__btn" id="theme-toggle" aria-label="Toggle dark mode">
+        <svg id="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <svg id="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    </button>
+</header>
+<div class="docs-shell">
+<nav class="docs-nav" id="docs-nav" aria-label="Documentation">
+<div class="docs-nav__section"><span class="docs-nav__label">Getting started</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../developing-apps.html">Developing for diamOS</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Tutorials</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../tutorials/hello-world.html">Tutorial: Hello World Driver</a></li>
+<li><a class="docs-nav__link" href="../tutorials/filesystem-driver.html">Tutorial: User-Space Filesystem Driver</a></li>
+<li><a class="docs-nav__link" href="../tutorials/block-encryption.html">Tutorial: Block Encryption Driver</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Era</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../era/overview.html">Era — language overview</a></li>
+<li><a class="docs-nav__link" href="../era/backstage.html">Backstage API reference</a></li>
+<li><a class="docs-nav__link" href="../era/language.html">Era language reference</a></li>
+<li><a class="docs-nav__link" href="../era/systemstarter.html">SystemStarter — service management for Era daemons</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">DriverKit</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../driverkit/getting-started.html">Getting Started with DriverKit</a></li>
+<li><a class="docs-nav__link" href="../driverkit/DKDictionary.html">DKDictionary — Property Dictionary</a></li>
+<li><a class="docs-nav__link" href="../driverkit/DKObject.html">DKObject — Reference-Counted Base Class</a></li>
+<li><a class="docs-nav__link" href="../driverkit/DKService.html">DKService — Base Driver Class</a></li>
+<li><a class="docs-nav__link" href="../driverkit/DKWorkLoop.html">DKWorkLoop — Event Dispatch Loop</a></li>
+<li><a class="docs-nav__link" href="../driverkit/logging.html">Logging</a></li>
+<li><a class="docs-nav__link" href="../driverkit/registration.html">Driver Registration</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Portal</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../portal/overview.html">Portal Overview</a></li>
+<li><a class="docs-nav__link" href="../portal/api-libportal.html">libportal API Reference</a></li>
+<li><a class="docs-nav__link" href="../portal/api-portal-h.html">portal.h API Reference</a></li>
+<li><a class="docs-nav__link" href="../portal/capabilities.html">Capability System</a></li>
+<li><a class="docs-nav__link" href="../portal/priority.html">Priority &amp; QoS</a></li>
+<li><a class="docs-nav__link" href="../portal/wire-protocol.html">Wire Protocol</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Shims</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../shims/overview.html">Kernel Shims Overview</a></li>
+<li><a class="docs-nav__link" href="../shims/blk.html">portal_blk — Block Device Shim</a></li>
+<li><a class="docs-nav__link" href="../shims/input.html">portal_input — Input Device Shim</a></li>
+<li><a class="docs-nav__link" href="../shims/net.html">portal_net — Network Shim</a></li>
+<li><a class="docs-nav__link" href="../shims/vfs.html">portal_vfs — Filesystem Shim</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">diamFS</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../diamfs/api.html">diamFS API</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">diamOS Server</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../server/backup.html">diamOS™ Server — backups with diambackup</a></li>
+<li><a class="docs-nav__link" href="../server/console.html">diamOS™ Console — administrator guide</a></li>
+<li><a class="docs-nav__link" href="../server/directory.html">diamOS™ Server — directory services</a></li>
+<li><a class="docs-nav__link" href="../server/first-boot.html">diamOS™ Server — your first 10 minutes</a></li>
+<li><a class="docs-nav__link" href="../server/hardening.html">diamOS™ Server — hardening checklist</a></li>
+<li><a class="docs-nav__link" href="../server/high-availability.html">diamOS™ Server — high availability</a></li>
+<li><a class="docs-nav__link" href="../server/monitoring.html">diamOS™ Server — monitoring</a></li>
+<li><a class="docs-nav__link" href="../server/remote-access.html">diamOS™ Server — remote access &amp; VPN</a></li>
+<li><a class="docs-nav__link" href="../server/roles.html">diamOS™ Server — role catalog</a></li>
+<li><a class="docs-nav__link" href="../server/storage.html">diamOS™ Server — storage guide</a></li>
+<li><a class="docs-nav__link" href="../server/upgrades.html">diamOS™ Server — system updates &amp; rollback</a></li>
+<li><a class="docs-nav__link" href="../server/virtualization.html">diamOS™ Server — virtualization</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Updates</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../updates/channels.html">Update channels</a></li>
+<li><a class="docs-nav__link is-active" href="../updates/format.html">Update Bundle Format</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Whitepaper</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../whitepaper/whitepaper.html">diamOS™ Bloom — Core Technologies Overview</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Legal</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../legal/TERMS_AND_CONDITIONS.html">diamOS™ Terms and Conditions</a></li>
+</ul></div>
+</nav>
+<div class="docs-nav-backdrop" id="nav-backdrop"></div>
+<main class="docs-article">
+<div class="docs-breadcrumb"><a href="../index.html">Docs</a><span class="docs-breadcrumb__sep">/</span><a href="../index.html#updates">Updates</a><span class="docs-breadcrumb__sep">/</span>Update Bundle Format</div>
+<article class="prose">
+<h1 id="update-bundle-format">Update Bundle Format</h1>
+<p>How diamOS™ updates are packaged, signed, and served — and how to consume them from a server (e.g. an updates page on a website, a mirror, or a monitoring tool).</p>
+<h2 id="overview">Overview</h2>
+<p>Updates live on a plain HTTPS CDN (GitHub Pages):</p>
+<pre><code>https://diamosupdates.github.io/
+├── updates.json                     ← manifest, single source of truth
+└── releases/
+    ├── update-2.0.1.zip             ← the bundle
+    └── update-2.0.1.zip.sig         ← detached GPG signature (when signed)
+</code></pre>
+<p>Machines poll <code>updates.json</code> on a timer. Servers and tools can do the same — there is no API beyond static files, and no auth.</p>
+<h2 id="the-manifest-updates-json">The manifest: <code>updates.json</code></h2>
+<p>One manifest serves every product. Each machine reads only the block
+matching its product channel (<code>/etc/diamos-product</code>, stamped at image
+build — <code>desktop</code>, <code>server</code>, <code>tablet</code>, <code>iot</code>) and ignores the rest.
+A machine whose product has no block sees &quot;nothing published&quot; and
+never installs another product's bundle — the selection fails closed.</p>
+<pre><code class="language-json">{
+  &quot;latest_version&quot;: &quot;2.0.1&quot;,
+  &quot;products&quot;: {
+    &quot;desktop&quot;: {
+      &quot;latest_version&quot;: &quot;2.0.1&quot;,
+      &quot;min_required_version&quot;: &quot;2.0.0&quot;,
+      &quot;release_date&quot;: &quot;2026-10-30&quot;,
+      &quot;release_notes&quot;: &quot;february 2026\ndiamOS™ Bloom, build 2.0.1\n- bug fixes— ...&quot;,
+      &quot;archive&quot;: {
+        &quot;url&quot;: &quot;https://diamosupdates.github.io/releases/update-2.0.1.zip&quot;,
+        &quot;sha256&quot;: &quot;a6a3eb9b…&quot;,
+        &quot;size_bytes&quot;: 48211392,
+        &quot;signature&quot;: &quot;https://diamosupdates.github.io/releases/update-2.0.1.zip.sig&quot;
+      }
+    },
+    &quot;server&quot;: {
+      &quot;latest_version&quot;: &quot;2027.1&quot;,
+      &quot;min_required_version&quot;: &quot;2027.0&quot;,
+      &quot;release_date&quot;: &quot;2026-10-30&quot;,
+      &quot;release_notes&quot;: &quot;diamOS™ Server 2027.1 — security rollup&quot;,
+      &quot;arches&quot;: [&quot;amd64&quot;, &quot;arm64&quot;],
+      &quot;archive&quot;: {
+        &quot;url&quot;: &quot;https://diamosupdates.github.io/releases/update-server-2027.1.zip&quot;,
+        &quot;sha256&quot;: &quot;b1c4de…&quot;,
+        &quot;size_bytes&quot;: 31200844,
+        &quot;signature&quot;: &quot;https://diamosupdates.github.io/releases/update-server-2027.1.zip.sig&quot;
+      }
+    }
+  }
+}
+</code></pre>
+<p>The top-level <code>latest_version</code> is the <strong>legacy flat form</strong> — daemons
+that predate product channels read it as their update. Keep it
+mirroring the desktop block until the whole fleet is product-aware.</p>
+<h3 id="per-product-fields">Per-product fields</h3>
+<p>Each product block uses the full schema below, plus:</p>
+<div class="prose__table-wrap"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>arches</code></td>
+<td>array, optional</td>
+<td>Debian arch names (<code>amd64</code>, <code>arm64</code>) this block applies to. Absent = all arches. A machine whose arch isn't listed sees nothing published.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="prose__table-wrap"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>latest_version</code></td>
+<td>string</td>
+<td>Version offered to machines. Compared against <code>/etc/diamos-version</code>.</td>
+</tr>
+<tr>
+<td><code>min_required_version</code></td>
+<td>string</td>
+<td>Oldest version that may apply this update. Machines below it are told to update through an intermediate release first.</td>
+</tr>
+<tr>
+<td><code>release_date</code></td>
+<td>string</td>
+<td>ISO 8601 date (<code>YYYY-MM-DD</code>) the bundle was generated.</td>
+</tr>
+<tr>
+<td><code>release_notes</code></td>
+<td>string</td>
+<td>Human-readable release notes, same text as <code>description.txt</code> inside the bundle. Newlines are <code>\n</code>; may be empty.</td>
+</tr>
+<tr>
+<td><code>archive.url</code></td>
+<td>string</td>
+<td>Direct URL to the bundle zip.</td>
+</tr>
+<tr>
+<td><code>archive.sha256</code></td>
+<td>string</td>
+<td>SHA-256 of the zip. Machines verify before applying.</td>
+</tr>
+<tr>
+<td><code>archive.size_bytes</code></td>
+<td>number</td>
+<td>Zip size; used for progress display and sanity checks.</td>
+</tr>
+<tr>
+<td><code>archive.signature</code></td>
+<td>string, optional</td>
+<td>URL of the detached GPG signature. Present when the bundle was signed.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="product-channels">Product channels</h2>
+<p>A machine knows its channel from <code>/etc/diamos-product</code> — one word,
+stamped at image build from the edition (<code>desktop</code>, <code>server</code>,
+<code>tablet</code>, <code>iot</code>). Resolution order for <code>updaterd</code>:</p>
+<ol>
+<li><code>UPDATERD_PRODUCT</code> environment variable (testing)</li>
+<li><code>product=</code> in <code>/Library/Preferences/diamos/updaterd.conf</code> (admin override)</li>
+<li><code>/etc/diamos-product</code> (normal path)</li>
+<li><code>desktop</code> (fallback)</li>
+</ol>
+<p>Every check/status response reports <code>product</code> and <code>arch</code> so tools can
+confirm which channel a machine consumes.</p>
+<h3 id="the-updater-cli">The <code>updater</code> CLI</h3>
+<p><code>updaterd.py</code> speaks JSON; <code>/usr/bin/updater</code> speaks lines — it's the
+human face for SSH sessions and the diamOS™ Console updates view:</p>
+<pre><code class="language-console">$ updater status
+  product         server
+  arch            arm64
+  installed       2027.0
+
+$ updater check
+  product         server
+  installed       2027.0
+  offered         2027.1
+
+  update available — run: sudo updater apply
+</code></pre>
+<p>Verbs: <code>status</code>, <code>check</code>, <code>apply</code> (download + install, root),
+<code>download</code>, <code>defer</code>, <code>rollback</code>, <code>release-notes</code>.</p>
+<h2 id="the-bundle-update-version-zip">The bundle: <code>update-&lt;version&gt;.zip</code></h2>
+<pre><code>update-2.0.1.zip
+├── overlay/                    ← filesystem overlay, applied as cp -avf overlay/. /
+│   └── etc/
+│       └── diamos-version      ← stamped to the new version by the generator
+├── update.sh                   ← entry point: hooks → deploy overlay → daemon-reload
+├── description.txt             ← release notes, plain UTF-8 text
+├── pre-install.sh              ← optional hook, runs before overlay deploy
+└── post-install.sh             ← optional hook, runs after overlay deploy
+</code></pre>
+<h3 id="update-sh-contract"><code>update.sh</code> contract</h3>
+<p>Executed by <code>updaterd</code> from the extracted bundle directory, as root, at boot (before the display manager starts) or when the user picks &quot;Install now&quot;. Must exit <code>0</code> on success. The stock script:</p>
+<ol>
+<li>Runs <code>pre-install.sh</code> if present</li>
+<li><code>cp -avf ./overlay/. /</code></li>
+<li><code>systemctl daemon-reload</code></li>
+<li>Runs <code>post-install.sh</code> if present</li>
+</ol>
+<h3 id="description-txt"><code>description.txt</code></h3>
+<p>Plain UTF-8 text — the release notes, identical to the manifest's <code>release_notes</code>. The house style follows the diamOS 1 announcements:</p>
+<pre><code>february 2026
+diamOS Bloom, build 2.0.1
+- bug fixes— this update includes many bug fixes such as the dock crashing randomly.
+- branding fixes— fixing mismatched branding to create a consistent environment.
+- improved performance— several optimisations that improve responsiveness.
+- improved security— security vulnerabilities have been patched.
+diamOS Bloom, 2.0.1 is now available for download.
+</code></pre>
+<h2 id="signatures">Signatures</h2>
+<p>Bundles produced on the release machine carry a detached ed25519 signature:</p>
+<pre><code>gpg --verify update-2.0.1.zip.sig update-2.0.1.zip
+</code></pre>
+<p>The verifying public key ships inside every diamOS install at <code>/usr/share/updaterd/diamos-release.gpg</code>. <code>updaterd</code> fails closed: bad signature → the bundle is deleted and never applied. Machines running images built before the keyring shipped accept unsigned bundles (<code>require_signature=false</code> in <code>/Library/Preferences/diamos/updaterd.conf</code>) until the fleet carries the key.</p>
+<h2 id="consuming-updates-from-a-server">Consuming updates from a server</h2>
+<h3 id="option-a-manifest-only-cheapest">Option A — manifest only (cheapest)</h3>
+<p>Poll <code>updates.json</code>; when <code>latest_version</code> changes, render <code>release_notes</code> and <code>release_date</code> on your page. One small GET, no zip download.</p>
+<h3 id="option-b-archive-of-every-release">Option B — archive of every release</h3>
+<p>Fetch each <code>releases/update-*.zip</code> and extract the notes without keeping the whole bundle:</p>
+<pre><code class="language-bash">curl -sO https://diamosupdates.github.io/releases/update-2.0.1.zip
+unzip -p update-2.0.1.zip description.txt
+rm update-2.0.1.zip
+</code></pre>
+<p><code>unzip -p</code> streams a single member to stdout — no need to extract the gigabytes of overlay.</p>
+<h3 id="integrity-recommended">Integrity (recommended)</h3>
+<pre><code class="language-bash">curl -sO https://diamosupdates.github.io/releases/update-2.0.1.zip
+echo &quot;$(jq -r .archive.sha256 updates.json)  update-2.0.1.zip&quot; | shasum -a 256 -c -
+</code></pre>
+<h2 id="version-semantics">Version semantics</h2>
+<ul>
+<li>Versions compare component-wise (<code>2.0.1</code> &gt; <code>2.0.0</code> &gt; <code>1.9.9</code>)</li>
+<li>A machine on <code>current</code> sees <code>latest_version</code> when <code>current &lt; latest</code> <strong>and</strong> <code>current &gt;= min_required_version</code></li>
+<li>A machine below <code>min_required_version</code> gets the blocked reason instead of the download — publish an intermediate release rather than widening the floor casually</li>
+</ul>
+
+</article>
+<nav class="docs-pager" aria-label="Pagination">
+<a href="../updates/channels.html"><span class="docs-pager__dir">Previous</span><span class="docs-pager__title">Update channels</span></a>
+<a class="docs-pager__next" href="../whitepaper/whitepaper.html"><span class="docs-pager__dir">Next</span><span class="docs-pager__title">diamOS™ Bloom — Core Technologies Overview</span></a>
+</nav>
+</main>
+<aside class="docs-toc"><span class="docs-toc__label">On this page</span><ul><li><a class="" href="#overview">Overview</a></li><li><a class="" href="#the-manifest-updates-json">The manifest: <code>updates.json</code></a></li><li><a class="toc-h3" href="#per-product-fields">Per-product fields</a></li><li><a class="" href="#product-channels">Product channels</a></li><li><a class="toc-h3" href="#the-updater-cli">The <code>updater</code> CLI</a></li><li><a class="" href="#the-bundle-update-version-zip">The bundle: <code>update-&lt;version&gt;.zip</code></a></li><li><a class="toc-h3" href="#update-sh-contract"><code>update.sh</code> contract</a></li><li><a class="toc-h3" href="#description-txt"><code>description.txt</code></a></li><li><a class="" href="#signatures">Signatures</a></li><li><a class="" href="#consuming-updates-from-a-server">Consuming updates from a server</a></li><li><a class="toc-h3" href="#option-a-manifest-only-cheapest">Option A — manifest only (cheapest)</a></li><li><a class="toc-h3" href="#option-b-archive-of-every-release">Option B — archive of every release</a></li><li><a class="toc-h3" href="#integrity-recommended">Integrity (recommended)</a></li><li><a class="" href="#version-semantics">Version semantics</a></li></ul></aside>
+</div>
+<footer class="docs-footer">
+    <span>&copy; diam Systems Ltd</span>
+    <span>
+        <a href="https://diamsystems.co.uk">diamsystems.co.uk</a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://diamsystems.co.uk/legal/terms">Terms</a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://diamsystems.co.uk/privacy">Privacy</a>
+    </span>
+</footer>
+<script>
+(function() {
+    var root = document.documentElement;
+    var moon = document.getElementById('theme-icon-moon');
+    var sun = document.getElementById('theme-icon-sun');
+    function syncIcon() {
+        var dark = root.getAttribute('data-theme') === 'dark';
+        moon.style.display = dark ? 'none' : '';
+        sun.style.display = dark ? '' : 'none';
+    }
+    syncIcon();
+    document.getElementById('theme-toggle').addEventListener('click', function() {
+        var dark = root.getAttribute('data-theme') === 'dark';
+        if (dark) {
+            root.removeAttribute('data-theme');
+            localStorage.removeItem('diam_dark_mode');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff');
+        } else {
+            root.setAttribute('data-theme', 'dark');
+            localStorage.setItem('diam_dark_mode', '1');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#111111');
+        }
+        syncIcon();
+    });
+
+    var toggle = document.getElementById('nav-toggle');
+    var nav = document.getElementById('docs-nav');
+    var backdrop = document.getElementById('nav-backdrop');
+    if (toggle && nav) {
+        function setNav(open) {
+            nav.classList.toggle('is-open', open);
+            backdrop.classList.toggle('is-open', open);
+            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        toggle.addEventListener('click', function() { setNav(!nav.classList.contains('is-open')); });
+        backdrop.addEventListener('click', function() { setNav(false); });
+    }
+
+    var search = document.getElementById('docs-search');
+    var results = document.getElementById('docs-search-results');
+    if (search && results && window.DOCS_PAGES) {
+        var pages = window.DOCS_PAGES;
+        var activeIndex = -1;
+
+        function hideResults() {
+            results.hidden = true;
+            results.innerHTML = '';
+            activeIndex = -1;
+            search.setAttribute('aria-expanded', 'false');
+        }
+
+        function renderResults(query) {
+            var q = query.trim().toLowerCase();
+            if (!q) { hideResults(); return; }
+            var matches = pages.filter(function(p) {
+                return p.t.toLowerCase().indexOf(q) !== -1 ||
+                       p.s.toLowerCase().indexOf(q) !== -1;
+            }).slice(0, 8);
+            if (!matches.length) {
+                results.innerHTML = '<div class="docs-home__result-empty">No pages found</div>';
+            } else {
+                results.innerHTML = matches.map(function(p, i) {
+                    return '<a class="docs-home__result" href="' + p.u + '" data-i="' + i + '">' +
+                        '<span class="docs-home__result-title"></span>' +
+                        '<span class="docs-home__result-section"></span></a>';
+                }).join('');
+                var links = results.querySelectorAll('.docs-home__result');
+                links.forEach(function(a, i) {
+                    var p = matches[i];
+                    a.querySelector('.docs-home__result-title').textContent = p.t;
+                    a.querySelector('.docs-home__result-section').textContent = p.s;
+                });
+            }
+            results.hidden = false;
+            search.setAttribute('aria-expanded', 'true');
+            activeIndex = -1;
+        }
+
+        search.addEventListener('input', function() { renderResults(search.value); });
+        search.addEventListener('keydown', function(e) {
+            var links = results.querySelectorAll('.docs-home__result');
+            if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                if (!links.length) return;
+                activeIndex = e.key === 'ArrowDown'
+                    ? (activeIndex + 1) % links.length
+                    : (activeIndex - 1 + links.length) % links.length;
+                links.forEach(function(a, i) { a.classList.toggle('is-active', i === activeIndex); });
+            } else if (e.key === 'Enter' && activeIndex >= 0 && links[activeIndex]) {
+                window.location.href = links[activeIndex].getAttribute('href');
+            } else if (e.key === 'Escape') {
+                hideResults();
+            }
+        });
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.docs-home__search')) hideResults();
+        });
+    }
+})();
+</script>
+</body>
+</html>

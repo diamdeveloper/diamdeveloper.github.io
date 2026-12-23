@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>diamFS API — diam Systems Developer</title>
+<meta name="description" content="diamFS API — diamFS — diam Systems developer documentation">
+<link rel="icon" type="image/png" href="../images/favicon.png">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="../assets/docs.css">
+<script>
+    (function() {
+        if (localStorage.getItem('diam_dark_mode') === '1') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#111111');
+        }
+    })();
+</script>
+</head>
+<body>
+<header class="docs-header">
+    <button type="button" class="docs-nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <a class="docs-header__logo" href="../index.html">
+        <img src="../images/star.png" alt="diam Systems">
+        <span>developer</span>
+        <span class="docs-header__domain">diamsystems.co.uk</span>
+    </a>
+    <span class="docs-header__spacer"></span>
+    <a class="docs-header__link" href="https://diamsystems.co.uk">diamsystems.co.uk</a>
+    <button type="button" class="docs-header__btn" id="theme-toggle" aria-label="Toggle dark mode">
+        <svg id="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <svg id="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    </button>
+</header>
+<div class="docs-shell">
+<nav class="docs-nav" id="docs-nav" aria-label="Documentation">
+<div class="docs-nav__section"><span class="docs-nav__label">Getting started</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../developing-apps.html">Developing for diamOS</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Tutorials</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../tutorials/hello-world.html">Tutorial: Hello World Driver</a></li>
+<li><a class="docs-nav__link" href="../tutorials/filesystem-driver.html">Tutorial: User-Space Filesystem Driver</a></li>
+<li><a class="docs-nav__link" href="../tutorials/block-encryption.html">Tutorial: Block Encryption Driver</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Era</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../era/overview.html">Era — language overview</a></li>
+<li><a class="docs-nav__link" href="../era/backstage.html">Backstage API reference</a></li>
+<li><a class="docs-nav__link" href="../era/language.html">Era language reference</a></li>
+<li><a class="docs-nav__link" href="../era/systemstarter.html">SystemStarter — service management for Era daemons</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">DriverKit</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../driverkit/getting-started.html">Getting Started with DriverKit</a></li>
+<li><a class="docs-nav__link" href="../driverkit/DKDictionary.html">DKDictionary — Property Dictionary</a></li>
+<li><a class="docs-nav__link" href="../driverkit/DKObject.html">DKObject — Reference-Counted Base Class</a></li>
+<li><a class="docs-nav__link" href="../driverkit/DKService.html">DKService — Base Driver Class</a></li>
+<li><a class="docs-nav__link" href="../driverkit/DKWorkLoop.html">DKWorkLoop — Event Dispatch Loop</a></li>
+<li><a class="docs-nav__link" href="../driverkit/logging.html">Logging</a></li>
+<li><a class="docs-nav__link" href="../driverkit/registration.html">Driver Registration</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Portal</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../portal/overview.html">Portal Overview</a></li>
+<li><a class="docs-nav__link" href="../portal/api-libportal.html">libportal API Reference</a></li>
+<li><a class="docs-nav__link" href="../portal/api-portal-h.html">portal.h API Reference</a></li>
+<li><a class="docs-nav__link" href="../portal/capabilities.html">Capability System</a></li>
+<li><a class="docs-nav__link" href="../portal/priority.html">Priority &amp; QoS</a></li>
+<li><a class="docs-nav__link" href="../portal/wire-protocol.html">Wire Protocol</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Shims</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../shims/overview.html">Kernel Shims Overview</a></li>
+<li><a class="docs-nav__link" href="../shims/blk.html">portal_blk — Block Device Shim</a></li>
+<li><a class="docs-nav__link" href="../shims/input.html">portal_input — Input Device Shim</a></li>
+<li><a class="docs-nav__link" href="../shims/net.html">portal_net — Network Shim</a></li>
+<li><a class="docs-nav__link" href="../shims/vfs.html">portal_vfs — Filesystem Shim</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">diamFS</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link is-active" href="../diamfs/api.html">diamFS API</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">diamOS Server</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../server/backup.html">diamOS™ Server — backups with diambackup</a></li>
+<li><a class="docs-nav__link" href="../server/console.html">diamOS™ Console — administrator guide</a></li>
+<li><a class="docs-nav__link" href="../server/directory.html">diamOS™ Server — directory services</a></li>
+<li><a class="docs-nav__link" href="../server/first-boot.html">diamOS™ Server — your first 10 minutes</a></li>
+<li><a class="docs-nav__link" href="../server/hardening.html">diamOS™ Server — hardening checklist</a></li>
+<li><a class="docs-nav__link" href="../server/high-availability.html">diamOS™ Server — high availability</a></li>
+<li><a class="docs-nav__link" href="../server/monitoring.html">diamOS™ Server — monitoring</a></li>
+<li><a class="docs-nav__link" href="../server/remote-access.html">diamOS™ Server — remote access &amp; VPN</a></li>
+<li><a class="docs-nav__link" href="../server/roles.html">diamOS™ Server — role catalog</a></li>
+<li><a class="docs-nav__link" href="../server/storage.html">diamOS™ Server — storage guide</a></li>
+<li><a class="docs-nav__link" href="../server/upgrades.html">diamOS™ Server — system updates &amp; rollback</a></li>
+<li><a class="docs-nav__link" href="../server/virtualization.html">diamOS™ Server — virtualization</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Updates</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../updates/channels.html">Update channels</a></li>
+<li><a class="docs-nav__link" href="../updates/format.html">Update Bundle Format</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Whitepaper</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../whitepaper/whitepaper.html">diamOS™ Bloom — Core Technologies Overview</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Legal</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../legal/TERMS_AND_CONDITIONS.html">diamOS™ Terms and Conditions</a></li>
+</ul></div>
+</nav>
+<div class="docs-nav-backdrop" id="nav-backdrop"></div>
+<main class="docs-article">
+<div class="docs-breadcrumb"><a href="../index.html">Docs</a><span class="docs-breadcrumb__sep">/</span><a href="../index.html#diamfs">diamFS</a><span class="docs-breadcrumb__sep">/</span>diamFS API</div>
+<article class="prose">
+<h1 id="diamfs-api">diamFS API</h1>
+<p>diamFS is diamOS's per-user file indexing daemon. It watches your home
+directory with inotify, keeps a SQLite index of every file's name, path,
+type and metadata, and serves queries to any application running as the
+same user — the Files app, Lexi, Music, or your own software.</p>
+<p>This document is the contract for talking to it. Everything here is
+stable enough to build third-party apps on.</p>
+<h2 id="what-ships">What ships</h2>
+<div class="prose__table-wrap"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Path</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>diamfsd</code></td>
+<td><code>/usr/bin/diamfsd</code></td>
+<td>The indexing daemon (runs per-user)</td>
+</tr>
+<tr>
+<td><code>libdiamfs-client.so</code></td>
+<td><code>/usr/lib/libdiamfs-client.so.1</code></td>
+<td>Shared C client library</td>
+</tr>
+<tr>
+<td>Headers</td>
+<td><code>/usr/include/diamfs/</code></td>
+<td><code>client.h</code>, <code>diamfs_types.h</code>, <code>database.h</code></td>
+</tr>
+<tr>
+<td>pkg-config</td>
+<td><code>/usr/lib/pkgconfig/diamfs-client.pc</code></td>
+<td><code>cflags</code>/<code>libs</code> for build systems</td>
+</tr>
+<tr>
+<td><code>diamfs-query</code></td>
+<td><code>/usr/bin/diamfs-query</code></td>
+<td>CLI search tool</td>
+</tr>
+<tr>
+<td><code>diamfs-ctl</code></td>
+<td><code>/usr/bin/diamfs-ctl</code></td>
+<td>CLI daemon control (<code>stats</code>, <code>shutdown</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The daemon is started automatically for every user session by the
+systemd <strong>user</strong> service <code>diamfs.service</code> (enabled in
+<code>default.target.wants</code>). Check it with:</p>
+<pre><code class="language-sh">systemctl --user status diamfs
+</code></pre>
+<h2 id="daemon-layout">Daemon layout</h2>
+<ul>
+<li><strong>Socket:</strong> <code>/tmp/diamfs-&lt;uid&gt;.sock</code> — one per user, mode <code>0600</code></li>
+<li><strong>Index:</strong> <code>~/.local/share/diamfs/diamfs.db</code> (SQLite)</li>
+<li><strong>Scope:</strong> <code>$HOME</code> (override with <code>diamfsd -d &lt;dir&gt;</code>); hidden files
+and the diamFS database itself are excluded</li>
+<li><strong>Updates:</strong> inotify watches keep the index live as files change</li>
+</ul>
+<h2 id="using-the-api">Using the API</h2>
+<p>Pick whichever fits your language. All of them talk to the same daemon.</p>
+<h3 id="command-line">Command line</h3>
+<pre><code class="language-sh">diamfs-query &quot;report&quot;          # substring search on file names
+diamfs-query -t photo vacation # only photos
+diamfs-query -s                # index statistics
+diamfs-ctl stats               # same, via control tool
+diamfs-ctl shutdown            # stop the daemon (systemd restarts it)
+</code></pre>
+<h3 id="c-c-libdiamfs-client">C / C++ — libdiamfs-client</h3>
+<p>Link with <code>pkg-config --cflags --libs diamfs-client</code> (or
+<code>-ldiamfs-client -I/usr/include/diamfs</code>).</p>
+<pre><code class="language-c">#include &lt;diamfs/client.h&gt;
+#include &lt;stdio.h&gt;
+
+int main(void) {
+    diamfs_client_t client;
+    diamfs_query_result_t result;
+    char sock[64];
+    snprintf(sock, sizeof(sock), &quot;/tmp/diamfs-%d.sock&quot;, getuid());
+
+    if (diamfs_client_connect(&amp;client, sock) != 0) {
+        fprintf(stderr, &quot;diamFS not running\n&quot;);
+        return 1;
+    }
+
+    if (diamfs_client_query(&amp;client, &quot;invoice&quot;, &amp;result) == 0) {
+        for (size_t i = 0; i &lt; result.count; i++)
+            printf(&quot;%s\n&quot;, result.objects[i].path);
+        free(result.objects);
+    }
+
+    diamfs_client_disconnect(&amp;client);
+    return 0;
+}
+</code></pre>
+<p>Client functions (<code>client.h</code>):</p>
+<div class="prose__table-wrap"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>diamfs_client_connect(client, socket_path)</code></td>
+<td>Connect to the daemon socket</td>
+</tr>
+<tr>
+<td><code>diamfs_client_disconnect(client)</code></td>
+<td>Close the connection</td>
+</tr>
+<tr>
+<td><code>diamfs_client_query(client, pattern, result)</code></td>
+<td>Substring search on file <strong>names</strong></td>
+</tr>
+<tr>
+<td><code>diamfs_client_get_by_id(client, id, obj)</code></td>
+<td>Fetch one object by index ID</td>
+</tr>
+<tr>
+<td><code>diamfs_client_get_by_path(client, path, obj)</code></td>
+<td>Fetch one object by absolute path</td>
+</tr>
+<tr>
+<td><code>diamfs_client_get_by_type(client, type, result)</code></td>
+<td>All objects of a type (max 1000)</td>
+</tr>
+<tr>
+<td><code>diamfs_client_get_stats(client, stats)</code></td>
+<td>Index statistics</td>
+</tr>
+<tr>
+<td><code>diamfs_client_shutdown(client)</code></td>
+<td>Ask the daemon to exit</td>
+</tr>
+<tr>
+<td><code>diamfs_type_to_string(type)</code></td>
+<td>Human-readable type name</td>
+</tr>
+</tbody>
+</table></div>
+<p>Query results are <code>diamfs_query_result_t</code> — an array of
+<code>diamfs_object_t</code> plus <code>count</code>/<code>capacity</code>. Free the array with
+<code>free(result.objects)</code> when done.</p>
+<h3 id="vala-other-languages-the-wire-protocol">Vala / other languages — the wire protocol</h3>
+<p>If your language can't link the C library, the protocol is a single
+request/response exchange over the Unix socket. It uses native C struct
+layout — same endianness and alignment as the host (little-endian on
+x86-64 and arm64). All integers are fixed-width; <code>time_t</code> and <code>size_t</code>
+are 64-bit.</p>
+<p><strong>Request</strong> — send exactly 536 bytes:</p>
+<pre><code>offset  size  field
+0       4     type          (int32, message type — see table)
+4       4     _pad          (alignment padding)
+8       512   query         (char[], NUL-padded; pattern or path)
+520     4     object_type   (int32, for GET_BY_TYPE)
+524     4     _pad          (alignment padding)
+528     8     object_id     (uint64, for GET_BY_ID)
+</code></pre>
+<p><strong>Response</strong> — 272-byte header, then payload:</p>
+<pre><code>offset  size  field
+0       4     success       (int32, 1 = ok)
+4       4     error_code    (int32, currently unused/-1 on failure)
+8       256   error_msg     (char[], NUL-padded)
+264     8     result_count  (uint64)
+</code></pre>
+<p>Payload follows the header, sized by <code>result_count</code>:</p>
+<ul>
+<li><code>QUERY</code>, <code>GET_BY_TYPE</code> → <code>result_count</code> × 4440-byte objects</li>
+<li><code>GET_BY_ID</code>, <code>GET_BY_PATH</code> → one 4440-byte object</li>
+<li><code>STATS</code> → one 40-byte stats struct</li>
+<li><code>SHUTDOWN</code> → no response; the daemon just exits</li>
+</ul>
+<p><strong>Object record</strong> (4440 bytes each):</p>
+<pre><code>offset  size  field
+0       8     id            (uint64, index ID)
+8       4096  path          (char[], absolute path)
+4104    256   name          (char[], file name)
+4360    32    extension     (char[], e.g. &quot;.pdf&quot; — may be empty)
+4392    4     type          (int32, see type table)
+4400    8     size          (uint64, bytes; 0 for directories)
+4408    8     created       (int64, Unix time)
+4416    8     modified      (int64, Unix time)
+4424    8     indexed       (int64, Unix time)
+4432    4     is_directory  (int32, 0/1)
+</code></pre>
+<p><strong>Stats record</strong> (40 bytes): <code>total_objects</code>, <code>total_files</code>,
+<code>total_directories</code> (uint64 each), <code>indexed_size</code> (uint64 bytes),
+<code>last_index_time</code> (int64 Unix time).</p>
+<p><strong>Message types:</strong></p>
+<div class="prose__table-wrap"><table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Name</th>
+<th><code>query</code> field</th>
+<th><code>object_type</code></th>
+<th><code>object_id</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>QUERY</code></td>
+<td>name substring</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>GET_BY_ID</code></td>
+<td>—</td>
+<td>—</td>
+<td>object ID</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>GET_BY_PATH</code></td>
+<td>absolute path</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>GET_BY_TYPE</code></td>
+<td>—</td>
+<td>type filter</td>
+<td>—</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>STATS</code></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>REINDEX</code></td>
+<td><em>(reserved — not yet implemented)</em></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>SHUTDOWN</code></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Object types:</strong> <code>0</code> Unknown, <code>1</code> Folder, <code>2</code> Audio, <code>3</code> Video,
+<code>4</code> Photo, <code>5</code> Document, <code>6</code> Executable, <code>7</code> Archive, <code>8</code> Text,
+<code>9</code> Code.</p>
+<p>A Python sketch of a raw client:</p>
+<pre><code class="language-python">import socket, struct, os
+
+SOCK = f&quot;/tmp/diamfs-{os.getuid()}.sock&quot;
+# '&lt;' = standard sizes, no alignment padding — the 4x fields below are
+# the explicit padding bytes the C compiler inserts.
+REQ = struct.Struct(&quot;&lt;i4x512si4xQ&quot;)                 # 536 bytes
+HDR = struct.Struct(&quot;&lt;i i 256s Q&quot;)                 # 272 bytes
+OBJ = struct.Struct(&quot;&lt;Q4096s256s32si4xQqqqi4x&quot;)    # 4440 bytes
+
+def _recv_all(s, n):
+    data = b&quot;&quot;
+    while len(data) &lt; n:
+        chunk = s.recv(n - len(data))
+        if not chunk:
+            raise ConnectionError(&quot;diamFS closed early&quot;)
+        data += chunk
+    return data
+
+def query(pattern):
+    s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    s.connect(SOCK)
+    s.sendall(REQ.pack(1, pattern.encode(), 0, 0))
+    ok, err, msg, count = HDR.unpack(_recv_all(s, HDR.size))
+    if not ok:
+        return []
+    data = _recv_all(s, count * OBJ.size)
+    return [OBJ.unpack_from(data, i * OBJ.size) for i in range(count)]
+</code></pre>
+<blockquote>
+<p>The C struct layouts above assume default LP64 alignment with no
+padding surprises — verify against <code>sizeof()</code> if you target an
+unusual platform. When in doubt, link <code>libdiamfs-client</code> instead;
+it's the supported path and absorbs any layout change.</p>
+</blockquote>
+<h2 id="query-semantics">Query semantics</h2>
+<ul>
+<li><code>QUERY</code> matches a <strong>case-insensitive substring of the file name</strong>
+(not the full path). The daemon wraps your pattern in <code>%…%</code> for SQL
+<code>LIKE</code>, so <code>%</code> and <code>_</code> in your pattern act as wildcards.</li>
+<li>Results are ordered by name and capped at <strong>1000</strong> per query.</li>
+<li><code>GET_BY_TYPE</code> returns up to 1000 objects of that type, also by name.</li>
+<li>The index only covers <code>$HOME</code>. Files outside the home directory are
+invisible to the API.</li>
+</ul>
+<h2 id="security-model">Security model</h2>
+<ul>
+<li>The daemon runs <strong>as you, per user session</strong> — it can only ever see
+your files, and the socket is mode <code>0600</code>, so other users on the
+machine cannot connect, query, or shut it down.</li>
+<li>There is no authentication <em>within</em> your session: any process running
+as you can use the API. That's deliberate — it's your index.</li>
+<li><code>SHUTDOWN</code> stops the daemon; systemd restarts it after 5 seconds, so
+it's safe to call but pointless to rely on.</li>
+</ul>
+<h2 id="stability">Stability</h2>
+<p>The socket protocol is <strong>version 1</strong>. The C client library is the
+supported interface for compiled apps; the wire format is documented
+for scripting languages and is not expected to change without notice,
+but new message types may be appended. If you need something the API
+doesn't expose yet, file it — the daemon is small and additions are cheap.</p>
+
+</article>
+<nav class="docs-pager" aria-label="Pagination">
+<a href="../shims/vfs.html"><span class="docs-pager__dir">Previous</span><span class="docs-pager__title">portal_vfs — Filesystem Shim</span></a>
+<a class="docs-pager__next" href="../server/backup.html"><span class="docs-pager__dir">Next</span><span class="docs-pager__title">diamOS™ Server — backups with diambackup</span></a>
+</nav>
+</main>
+<aside class="docs-toc"><span class="docs-toc__label">On this page</span><ul><li><a class="" href="#what-ships">What ships</a></li><li><a class="" href="#daemon-layout">Daemon layout</a></li><li><a class="" href="#using-the-api">Using the API</a></li><li><a class="toc-h3" href="#command-line">Command line</a></li><li><a class="toc-h3" href="#c-c-libdiamfs-client">C / C++ — libdiamfs-client</a></li><li><a class="toc-h3" href="#vala-other-languages-the-wire-protocol">Vala / other languages — the wire protocol</a></li><li><a class="" href="#query-semantics">Query semantics</a></li><li><a class="" href="#security-model">Security model</a></li><li><a class="" href="#stability">Stability</a></li></ul></aside>
+</div>
+<footer class="docs-footer">
+    <span>&copy; diam Systems Ltd</span>
+    <span>
+        <a href="https://diamsystems.co.uk">diamsystems.co.uk</a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://diamsystems.co.uk/legal/terms">Terms</a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://diamsystems.co.uk/privacy">Privacy</a>
+    </span>
+</footer>
+<script>
+(function() {
+    var root = document.documentElement;
+    var moon = document.getElementById('theme-icon-moon');
+    var sun = document.getElementById('theme-icon-sun');
+    function syncIcon() {
+        var dark = root.getAttribute('data-theme') === 'dark';
+        moon.style.display = dark ? 'none' : '';
+        sun.style.display = dark ? '' : 'none';
+    }
+    syncIcon();
+    document.getElementById('theme-toggle').addEventListener('click', function() {
+        var dark = root.getAttribute('data-theme') === 'dark';
+        if (dark) {
+            root.removeAttribute('data-theme');
+            localStorage.removeItem('diam_dark_mode');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff');
+        } else {
+            root.setAttribute('data-theme', 'dark');
+            localStorage.setItem('diam_dark_mode', '1');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#111111');
+        }
+        syncIcon();
+    });
+
+    var toggle = document.getElementById('nav-toggle');
+    var nav = document.getElementById('docs-nav');
+    var backdrop = document.getElementById('nav-backdrop');
+    if (toggle && nav) {
+        function setNav(open) {
+            nav.classList.toggle('is-open', open);
+            backdrop.classList.toggle('is-open', open);
+            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        toggle.addEventListener('click', function() { setNav(!nav.classList.contains('is-open')); });
+        backdrop.addEventListener('click', function() { setNav(false); });
+    }
+
+    var search = document.getElementById('docs-search');
+    var results = document.getElementById('docs-search-results');
+    if (search && results && window.DOCS_PAGES) {
+        var pages = window.DOCS_PAGES;
+        var activeIndex = -1;
+
+        function hideResults() {
+            results.hidden = true;
+            results.innerHTML = '';
+            activeIndex = -1;
+            search.setAttribute('aria-expanded', 'false');
+        }
+
+        function renderResults(query) {
+            var q = query.trim().toLowerCase();
+            if (!q) { hideResults(); return; }
+            var matches = pages.filter(function(p) {
+                return p.t.toLowerCase().indexOf(q) !== -1 ||
+                       p.s.toLowerCase().indexOf(q) !== -1;
+            }).slice(0, 8);
+            if (!matches.length) {
+                results.innerHTML = '<div class="docs-home__result-empty">No pages found</div>';
+            } else {
+                results.innerHTML = matches.map(function(p, i) {
+                    return '<a class="docs-home__result" href="' + p.u + '" data-i="' + i + '">' +
+                        '<span class="docs-home__result-title"></span>' +
+                        '<span class="docs-home__result-section"></span></a>';
+                }).join('');
+                var links = results.querySelectorAll('.docs-home__result');
+                links.forEach(function(a, i) {
+                    var p = matches[i];
+                    a.querySelector('.docs-home__result-title').textContent = p.t;
+                    a.querySelector('.docs-home__result-section').textContent = p.s;
+                });
+            }
+            results.hidden = false;
+            search.setAttribute('aria-expanded', 'true');
+            activeIndex = -1;
+        }
+
+        search.addEventListener('input', function() { renderResults(search.value); });
+        search.addEventListener('keydown', function(e) {
+            var links = results.querySelectorAll('.docs-home__result');
+            if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                if (!links.length) return;
+                activeIndex = e.key === 'ArrowDown'
+                    ? (activeIndex + 1) % links.length
+                    : (activeIndex - 1 + links.length) % links.length;
+                links.forEach(function(a, i) { a.classList.toggle('is-active', i === activeIndex); });
+            } else if (e.key === 'Enter' && activeIndex >= 0 && links[activeIndex]) {
+                window.location.href = links[activeIndex].getAttribute('href');
+            } else if (e.key === 'Escape') {
+                hideResults();
+            }
+        });
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.docs-home__search')) hideResults();
+        });
+    }
+})();
+</script>
+</body>
+</html>

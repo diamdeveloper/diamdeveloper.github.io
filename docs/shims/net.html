@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>portal_net — Network Shim — diam Systems Developer</title>
+<meta name="description" content="portal_net — Network Shim — Shims — diam Systems developer documentation">
+<link rel="icon" type="image/png" href="../images/favicon.png">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="../assets/docs.css">
+<script>
+    (function() {
+        if (localStorage.getItem('diam_dark_mode') === '1') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#111111');
+        }
+    })();
+</script>
+</head>
+<body>
+<header class="docs-header">
+    <button type="button" class="docs-nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <a class="docs-header__logo" href="../index.html">
+        <img src="../images/star.png" alt="diam Systems">
+        <span>developer</span>
+        <span class="docs-header__domain">diamsystems.co.uk</span>
+    </a>
+    <span class="docs-header__spacer"></span>
+    <a class="docs-header__link" href="https://diamsystems.co.uk">diamsystems.co.uk</a>
+    <button type="button" class="docs-header__btn" id="theme-toggle" aria-label="Toggle dark mode">
+        <svg id="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <svg id="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    </button>
+</header>
+<div class="docs-shell">
+<nav class="docs-nav" id="docs-nav" aria-label="Documentation">
+<div class="docs-nav__section"><span class="docs-nav__label">Getting started</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../developing-apps.html">Developing for diamOS</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Tutorials</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../tutorials/hello-world.html">Tutorial: Hello World Driver</a></li>
+<li><a class="docs-nav__link" href="../tutorials/filesystem-driver.html">Tutorial: User-Space Filesystem Driver</a></li>
+<li><a class="docs-nav__link" href="../tutorials/block-encryption.html">Tutorial: Block Encryption Driver</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Era</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../era/overview.html">Era — language overview</a></li>
+<li><a class="docs-nav__link" href="../era/backstage.html">Backstage API reference</a></li>
+<li><a class="docs-nav__link" href="../era/language.html">Era language reference</a></li>
+<li><a class="docs-nav__link" href="../era/systemstarter.html">SystemStarter — service management for Era daemons</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">DriverKit</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../driverkit/getting-started.html">Getting Started with DriverKit</a></li>
+<li><a class="docs-nav__link" href="../driverkit/DKDictionary.html">DKDictionary — Property Dictionary</a></li>
+<li><a class="docs-nav__link" href="../driverkit/DKObject.html">DKObject — Reference-Counted Base Class</a></li>
+<li><a class="docs-nav__link" href="../driverkit/DKService.html">DKService — Base Driver Class</a></li>
+<li><a class="docs-nav__link" href="../driverkit/DKWorkLoop.html">DKWorkLoop — Event Dispatch Loop</a></li>
+<li><a class="docs-nav__link" href="../driverkit/logging.html">Logging</a></li>
+<li><a class="docs-nav__link" href="../driverkit/registration.html">Driver Registration</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Portal</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../portal/overview.html">Portal Overview</a></li>
+<li><a class="docs-nav__link" href="../portal/api-libportal.html">libportal API Reference</a></li>
+<li><a class="docs-nav__link" href="../portal/api-portal-h.html">portal.h API Reference</a></li>
+<li><a class="docs-nav__link" href="../portal/capabilities.html">Capability System</a></li>
+<li><a class="docs-nav__link" href="../portal/priority.html">Priority &amp; QoS</a></li>
+<li><a class="docs-nav__link" href="../portal/wire-protocol.html">Wire Protocol</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Shims</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../shims/overview.html">Kernel Shims Overview</a></li>
+<li><a class="docs-nav__link" href="../shims/blk.html">portal_blk — Block Device Shim</a></li>
+<li><a class="docs-nav__link" href="../shims/input.html">portal_input — Input Device Shim</a></li>
+<li><a class="docs-nav__link is-active" href="../shims/net.html">portal_net — Network Shim</a></li>
+<li><a class="docs-nav__link" href="../shims/vfs.html">portal_vfs — Filesystem Shim</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">diamFS</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../diamfs/api.html">diamFS API</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">diamOS Server</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../server/backup.html">diamOS™ Server — backups with diambackup</a></li>
+<li><a class="docs-nav__link" href="../server/console.html">diamOS™ Console — administrator guide</a></li>
+<li><a class="docs-nav__link" href="../server/directory.html">diamOS™ Server — directory services</a></li>
+<li><a class="docs-nav__link" href="../server/first-boot.html">diamOS™ Server — your first 10 minutes</a></li>
+<li><a class="docs-nav__link" href="../server/hardening.html">diamOS™ Server — hardening checklist</a></li>
+<li><a class="docs-nav__link" href="../server/high-availability.html">diamOS™ Server — high availability</a></li>
+<li><a class="docs-nav__link" href="../server/monitoring.html">diamOS™ Server — monitoring</a></li>
+<li><a class="docs-nav__link" href="../server/remote-access.html">diamOS™ Server — remote access &amp; VPN</a></li>
+<li><a class="docs-nav__link" href="../server/roles.html">diamOS™ Server — role catalog</a></li>
+<li><a class="docs-nav__link" href="../server/storage.html">diamOS™ Server — storage guide</a></li>
+<li><a class="docs-nav__link" href="../server/upgrades.html">diamOS™ Server — system updates &amp; rollback</a></li>
+<li><a class="docs-nav__link" href="../server/virtualization.html">diamOS™ Server — virtualization</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Updates</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../updates/channels.html">Update channels</a></li>
+<li><a class="docs-nav__link" href="../updates/format.html">Update Bundle Format</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Whitepaper</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../whitepaper/whitepaper.html">diamOS™ Bloom — Core Technologies Overview</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Legal</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../legal/TERMS_AND_CONDITIONS.html">diamOS™ Terms and Conditions</a></li>
+</ul></div>
+</nav>
+<div class="docs-nav-backdrop" id="nav-backdrop"></div>
+<main class="docs-article">
+<div class="docs-breadcrumb"><a href="../index.html">Docs</a><span class="docs-breadcrumb__sep">/</span><a href="../index.html#shims">Shims</a><span class="docs-breadcrumb__sep">/</span>portal_net — Network Shim</div>
+<article class="prose">
+<h1 id="portal-net-network-shim">portal_net — Network Shim</h1>
+<h2 id="overview">Overview</h2>
+<p><code>portal_net.ko</code> registers a virtual network interface called <strong>portal0</strong>. Transmitted packets are forwarded to a user-space <code>PORTAL_CAP_NET</code> server. The server can also inject received packets back into the kernel network stack.</p>
+<h2 id="usage">Usage</h2>
+<pre><code class="language-bash"># Load the shim
+modprobe portal_net
+
+# Start your network server
+sudo ./my-net-driver &amp;
+
+# Configure the interface
+ip link set portal0 up
+ip addr add 10.0.0.1/24 dev portal0
+
+# Traffic on portal0 is now handled by your server
+ping 10.0.0.2   # TX goes through your server
+</code></pre>
+<h2 id="data-flow">Data Flow</h2>
+<h3 id="tx-application-server">TX (Application → Server)</h3>
+<pre><code>Application sends packet
+  → kernel routing → portal0 ndo_start_xmit()
+    → portal_post_upcall(PORTAL_REQ_NET_TX, ...)
+      → user-space server receives packet
+</code></pre>
+<h3 id="rx-server-application">RX (Server → Application)</h3>
+<pre><code>User-space server has a packet to deliver
+  → portal_send(PORTAL_NET_OP_RX, ...)
+    → portal_net RX worker reads it
+      → netdev_alloc_skb() → eth_type_trans() → netif_rx()
+        → kernel routing → application receives packet
+</code></pre>
+<h2 id="request-format">Request Format</h2>
+<pre><code class="language-c">struct portal_net_req {
+    uint32_t op;           // PORTAL_NET_OP_TX (1) or PORTAL_NET_OP_RX (2)
+    uint32_t pkt_len;      // packet length in bytes
+    uint32_t ifindex;      // interface index
+    uint16_t protocol;     // ETH_P_* (host byte order)
+    uint16_t _pad;
+    // followed by: raw packet data (Ethernet frame)
+};
+</code></pre>
+<h2 id="operations">Operations</h2>
+<div class="prose__table-wrap"><table>
+<thead>
+<tr>
+<th>Op</th>
+<th>Direction</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PORTAL_NET_OP_TX</code> (1)</td>
+<td>kernel → user</td>
+<td>Outgoing packet from application</td>
+</tr>
+<tr>
+<td><code>PORTAL_NET_OP_RX</code> (2)</td>
+<td>user → kernel</td>
+<td>Incoming packet to inject</td>
+</tr>
+<tr>
+<td><code>PORTAL_NET_OP_LINK_UP</code> (3)</td>
+<td>user → kernel</td>
+<td>Notify link up</td>
+</tr>
+<tr>
+<td><code>PORTAL_NET_OP_LINK_DOWN</code> (4)</td>
+<td>user → kernel</td>
+<td>Notify link down</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="interface-properties">Interface Properties</h2>
+<ul>
+<li><strong>Type</strong>: Ethernet (<code>ether_setup</code>)</li>
+<li><strong>MAC</strong>: Randomly generated on load</li>
+<li><strong>MTU</strong>: 1500 (standard Ethernet)</li>
+<li><strong>Flags</strong>: <code>IFF_NOARP</code> (no ARP — user-space handles it)</li>
+<li><strong>Checksum</strong>: <code>NETIF_F_HW_CSUM</code> (offloaded to server)</li>
+</ul>
+<h2 id="use-cases">Use Cases</h2>
+<ul>
+<li><strong>VPN tunnel</strong>: Server encrypts TX packets, decrypts RX packets</li>
+<li><strong>Packet filter / firewall</strong>: Server inspects and filters traffic</li>
+<li><strong>Network simulator</strong>: Server delays, drops, or reorders packets</li>
+<li><strong>Protocol analyzer</strong>: Server logs all traffic for debugging</li>
+<li><strong>Custom network stack</strong>: Implement your own TCP/IP or mesh protocol</li>
+</ul>
+<h2 id="example-packet-logger">Example: Packet Logger</h2>
+<pre><code class="language-cpp">class PacketLogger : public DKService {
+    DKMessageResult handleMessage(const portal_message &amp;msg) override {
+        auto *hdr = (portal_net_req *)msg.payload;
+
+        if (hdr-&gt;op == PORTAL_NET_OP_TX) {
+            DKLogInfo(&quot;TX %u bytes, proto=0x%04x&quot;,
+                      hdr-&gt;pkt_len, hdr-&gt;protocol);
+            // Forward the packet (echo it back as RX for loopback)
+            // Or drop it, modify it, etc.
+        }
+
+        return DKMessageResult::Handled;
+    }
+};
+
+DKDRIVER_REGISTER(PacketLogger, &quot;pkt-logger&quot;, PORTAL_CAP_NET);
+</code></pre>
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li><strong>Max packet size</strong>: ~4 KB (<code>PORTAL_MAX_PAYLOAD</code> minus header). Jumbo frames not supported.</li>
+<li><strong>Single interface</strong>: Only one <code>portal0</code> device is created. Multiple virtual NICs would need shim changes.</li>
+<li><strong>No TSO/GSO</strong>: Segmentation offload not implemented.</li>
+</ul>
+
+</article>
+<nav class="docs-pager" aria-label="Pagination">
+<a href="../shims/input.html"><span class="docs-pager__dir">Previous</span><span class="docs-pager__title">portal_input — Input Device Shim</span></a>
+<a class="docs-pager__next" href="../shims/vfs.html"><span class="docs-pager__dir">Next</span><span class="docs-pager__title">portal_vfs — Filesystem Shim</span></a>
+</nav>
+</main>
+<aside class="docs-toc"><span class="docs-toc__label">On this page</span><ul><li><a class="" href="#overview">Overview</a></li><li><a class="" href="#usage">Usage</a></li><li><a class="" href="#data-flow">Data Flow</a></li><li><a class="toc-h3" href="#tx-application-server">TX (Application → Server)</a></li><li><a class="toc-h3" href="#rx-server-application">RX (Server → Application)</a></li><li><a class="" href="#request-format">Request Format</a></li><li><a class="" href="#operations">Operations</a></li><li><a class="" href="#interface-properties">Interface Properties</a></li><li><a class="" href="#use-cases">Use Cases</a></li><li><a class="" href="#example-packet-logger">Example: Packet Logger</a></li><li><a class="" href="#limitations">Limitations</a></li></ul></aside>
+</div>
+<footer class="docs-footer">
+    <span>&copy; diam Systems Ltd</span>
+    <span>
+        <a href="https://diamsystems.co.uk">diamsystems.co.uk</a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://diamsystems.co.uk/legal/terms">Terms</a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://diamsystems.co.uk/privacy">Privacy</a>
+    </span>
+</footer>
+<script>
+(function() {
+    var root = document.documentElement;
+    var moon = document.getElementById('theme-icon-moon');
+    var sun = document.getElementById('theme-icon-sun');
+    function syncIcon() {
+        var dark = root.getAttribute('data-theme') === 'dark';
+        moon.style.display = dark ? 'none' : '';
+        sun.style.display = dark ? '' : 'none';
+    }
+    syncIcon();
+    document.getElementById('theme-toggle').addEventListener('click', function() {
+        var dark = root.getAttribute('data-theme') === 'dark';
+        if (dark) {
+            root.removeAttribute('data-theme');
+            localStorage.removeItem('diam_dark_mode');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff');
+        } else {
+            root.setAttribute('data-theme', 'dark');
+            localStorage.setItem('diam_dark_mode', '1');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#111111');
+        }
+        syncIcon();
+    });
+
+    var toggle = document.getElementById('nav-toggle');
+    var nav = document.getElementById('docs-nav');
+    var backdrop = document.getElementById('nav-backdrop');
+    if (toggle && nav) {
+        function setNav(open) {
+            nav.classList.toggle('is-open', open);
+            backdrop.classList.toggle('is-open', open);
+            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        toggle.addEventListener('click', function() { setNav(!nav.classList.contains('is-open')); });
+        backdrop.addEventListener('click', function() { setNav(false); });
+    }
+
+    var search = document.getElementById('docs-search');
+    var results = document.getElementById('docs-search-results');
+    if (search && results && window.DOCS_PAGES) {
+        var pages = window.DOCS_PAGES;
+        var activeIndex = -1;
+
+        function hideResults() {
+            results.hidden = true;
+            results.innerHTML = '';
+            activeIndex = -1;
+            search.setAttribute('aria-expanded', 'false');
+        }
+
+        function renderResults(query) {
+            var q = query.trim().toLowerCase();
+            if (!q) { hideResults(); return; }
+            var matches = pages.filter(function(p) {
+                return p.t.toLowerCase().indexOf(q) !== -1 ||
+                       p.s.toLowerCase().indexOf(q) !== -1;
+            }).slice(0, 8);
+            if (!matches.length) {
+                results.innerHTML = '<div class="docs-home__result-empty">No pages found</div>';
+            } else {
+                results.innerHTML = matches.map(function(p, i) {
+                    return '<a class="docs-home__result" href="' + p.u + '" data-i="' + i + '">' +
+                        '<span class="docs-home__result-title"></span>' +
+                        '<span class="docs-home__result-section"></span></a>';
+                }).join('');
+                var links = results.querySelectorAll('.docs-home__result');
+                links.forEach(function(a, i) {
+                    var p = matches[i];
+                    a.querySelector('.docs-home__result-title').textContent = p.t;
+                    a.querySelector('.docs-home__result-section').textContent = p.s;
+                });
+            }
+            results.hidden = false;
+            search.setAttribute('aria-expanded', 'true');
+            activeIndex = -1;
+        }
+
+        search.addEventListener('input', function() { renderResults(search.value); });
+        search.addEventListener('keydown', function(e) {
+            var links = results.querySelectorAll('.docs-home__result');
+            if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                if (!links.length) return;
+                activeIndex = e.key === 'ArrowDown'
+                    ? (activeIndex + 1) % links.length
+                    : (activeIndex - 1 + links.length) % links.length;
+                links.forEach(function(a, i) { a.classList.toggle('is-active', i === activeIndex); });
+            } else if (e.key === 'Enter' && activeIndex >= 0 && links[activeIndex]) {
+                window.location.href = links[activeIndex].getAttribute('href');
+            } else if (e.key === 'Escape') {
+                hideResults();
+            }
+        });
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.docs-home__search')) hideResults();
+        });
+    }
+})();
+</script>
+</body>
+</html>

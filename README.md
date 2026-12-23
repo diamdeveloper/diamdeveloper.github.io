@@ -1,7 +1,7 @@
 # developer.diamsystems.co.uk
 
 Static documentation site for diamOS. Markdown sources live in
-`static/public/`; `build.py` renders them to plain HTML/CSS in `site/`.
+`static/public/`; `build.py` renders them to plain HTML/CSS in `docs/`.
 
 ## Build
 
@@ -15,13 +15,13 @@ Requires `markdown-it-py` (already in the main project's requirements).
 ## Preview locally
 
 ```bash
-cd site && python3 -m http.server 8000
+cd docs && python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
 ## Deploy
 
-Upload the contents of `site/` to whatever hosts
+Upload the contents of `docs/` to whatever hosts
 developer.diamsystems.co.uk (static host, S3+CDN, nginx, etc.). The site
 is fully static — no server-side code.
 

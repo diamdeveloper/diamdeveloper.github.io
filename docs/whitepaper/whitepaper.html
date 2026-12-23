@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>diamOS™ Bloom — Core Technologies Overview — diam Systems Developer</title>
+<meta name="description" content="diamOS™ Bloom — Core Technologies Overview — Whitepaper — diam Systems developer documentation">
+<link rel="icon" type="image/png" href="../images/favicon.png">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="../assets/docs.css">
+<script>
+    (function() {
+        if (localStorage.getItem('diam_dark_mode') === '1') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#111111');
+        }
+    })();
+</script>
+</head>
+<body>
+<header class="docs-header">
+    <button type="button" class="docs-nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <a class="docs-header__logo" href="../index.html">
+        <img src="../images/star.png" alt="diam Systems">
+        <span>developer</span>
+        <span class="docs-header__domain">diamsystems.co.uk</span>
+    </a>
+    <span class="docs-header__spacer"></span>
+    <a class="docs-header__link" href="https://diamsystems.co.uk">diamsystems.co.uk</a>
+    <button type="button" class="docs-header__btn" id="theme-toggle" aria-label="Toggle dark mode">
+        <svg id="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <svg id="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    </button>
+</header>
+<div class="docs-shell">
+<nav class="docs-nav" id="docs-nav" aria-label="Documentation">
+<div class="docs-nav__section"><span class="docs-nav__label">Getting started</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../developing-apps.html">Developing for diamOS</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Tutorials</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../tutorials/hello-world.html">Tutorial: Hello World Driver</a></li>
+<li><a class="docs-nav__link" href="../tutorials/filesystem-driver.html">Tutorial: User-Space Filesystem Driver</a></li>
+<li><a class="docs-nav__link" href="../tutorials/block-encryption.html">Tutorial: Block Encryption Driver</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Era</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../era/overview.html">Era — language overview</a></li>
+<li><a class="docs-nav__link" href="../era/backstage.html">Backstage API reference</a></li>
+<li><a class="docs-nav__link" href="../era/language.html">Era language reference</a></li>
+<li><a class="docs-nav__link" href="../era/systemstarter.html">SystemStarter — service management for Era daemons</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">DriverKit</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../driverkit/getting-started.html">Getting Started with DriverKit</a></li>
+<li><a class="docs-nav__link" href="../driverkit/DKDictionary.html">DKDictionary — Property Dictionary</a></li>
+<li><a class="docs-nav__link" href="../driverkit/DKObject.html">DKObject — Reference-Counted Base Class</a></li>
+<li><a class="docs-nav__link" href="../driverkit/DKService.html">DKService — Base Driver Class</a></li>
+<li><a class="docs-nav__link" href="../driverkit/DKWorkLoop.html">DKWorkLoop — Event Dispatch Loop</a></li>
+<li><a class="docs-nav__link" href="../driverkit/logging.html">Logging</a></li>
+<li><a class="docs-nav__link" href="../driverkit/registration.html">Driver Registration</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Portal</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../portal/overview.html">Portal Overview</a></li>
+<li><a class="docs-nav__link" href="../portal/api-libportal.html">libportal API Reference</a></li>
+<li><a class="docs-nav__link" href="../portal/api-portal-h.html">portal.h API Reference</a></li>
+<li><a class="docs-nav__link" href="../portal/capabilities.html">Capability System</a></li>
+<li><a class="docs-nav__link" href="../portal/priority.html">Priority &amp; QoS</a></li>
+<li><a class="docs-nav__link" href="../portal/wire-protocol.html">Wire Protocol</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Shims</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../shims/overview.html">Kernel Shims Overview</a></li>
+<li><a class="docs-nav__link" href="../shims/blk.html">portal_blk — Block Device Shim</a></li>
+<li><a class="docs-nav__link" href="../shims/input.html">portal_input — Input Device Shim</a></li>
+<li><a class="docs-nav__link" href="../shims/net.html">portal_net — Network Shim</a></li>
+<li><a class="docs-nav__link" href="../shims/vfs.html">portal_vfs — Filesystem Shim</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">diamFS</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../diamfs/api.html">diamFS API</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">diamOS Server</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../server/backup.html">diamOS™ Server — backups with diambackup</a></li>
+<li><a class="docs-nav__link" href="../server/console.html">diamOS™ Console — administrator guide</a></li>
+<li><a class="docs-nav__link" href="../server/directory.html">diamOS™ Server — directory services</a></li>
+<li><a class="docs-nav__link" href="../server/first-boot.html">diamOS™ Server — your first 10 minutes</a></li>
+<li><a class="docs-nav__link" href="../server/hardening.html">diamOS™ Server — hardening checklist</a></li>
+<li><a class="docs-nav__link" href="../server/high-availability.html">diamOS™ Server — high availability</a></li>
+<li><a class="docs-nav__link" href="../server/monitoring.html">diamOS™ Server — monitoring</a></li>
+<li><a class="docs-nav__link" href="../server/remote-access.html">diamOS™ Server — remote access &amp; VPN</a></li>
+<li><a class="docs-nav__link" href="../server/roles.html">diamOS™ Server — role catalog</a></li>
+<li><a class="docs-nav__link" href="../server/storage.html">diamOS™ Server — storage guide</a></li>
+<li><a class="docs-nav__link" href="../server/upgrades.html">diamOS™ Server — system updates &amp; rollback</a></li>
+<li><a class="docs-nav__link" href="../server/virtualization.html">diamOS™ Server — virtualization</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Updates</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../updates/channels.html">Update channels</a></li>
+<li><a class="docs-nav__link" href="../updates/format.html">Update Bundle Format</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Whitepaper</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link is-active" href="../whitepaper/whitepaper.html">diamOS™ Bloom — Core Technologies Overview</a></li>
+</ul></div>
+<div class="docs-nav__section"><span class="docs-nav__label">Legal</span><ul class="docs-nav__list">
+<li><a class="docs-nav__link" href="../legal/TERMS_AND_CONDITIONS.html">diamOS™ Terms and Conditions</a></li>
+</ul></div>
+</nav>
+<div class="docs-nav-backdrop" id="nav-backdrop"></div>
+<main class="docs-article">
+<div class="docs-breadcrumb"><a href="../index.html">Docs</a><span class="docs-breadcrumb__sep">/</span><a href="../index.html#whitepaper">Whitepaper</a><span class="docs-breadcrumb__sep">/</span>diamOS™ Bloom — Core Technologies Overview</div>
+<article class="prose">
+<h1 id="diamos-bloom-core-technologies-overview">diamOS™ Bloom — Core Technologies Overview</h1>
+<p><strong>Version:</strong> 2.0
+<strong>Codename:</strong> Bloom
+<strong>Release:</strong> 2026</p>
+<hr>
+<h2 id="contents">Contents</h2>
+<div class="prose__table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Introduction</strong></td>
+<td>What diamOS™ is, and how the stack fits together</td>
+</tr>
+<tr>
+<td><strong>System Startup</strong></td>
+<td>Boot, the immutable core, the system layout</td>
+</tr>
+<tr>
+<td><strong>Process Management</strong></td>
+<td>SystemStarter, scheduling, app suspension, memory, prediction</td>
+</tr>
+<tr>
+<td><strong>DriverKit</strong></td>
+<td>System X™ — real drivers written in user space</td>
+</tr>
+<tr>
+<td><strong>Applications</strong></td>
+<td>/Applications, bundles, folders, the App Installer</td>
+</tr>
+<tr>
+<td><strong>The Era Programming Language</strong></td>
+<td>diamOS's own language — transpiled to C, native binaries, our daemons</td>
+</tr>
+<tr>
+<td><strong>Search</strong></td>
+<td>diamFS indexing, Lexi, smart folders</td>
+</tr>
+<tr>
+<td><strong>The Desktop</strong></td>
+<td>Files, Dashboard, window tinting</td>
+</tr>
+<tr>
+<td><strong>Spaces</strong></td>
+<td>Named focus contexts — wallpaper, desktops, apps, websites</td>
+</tr>
+<tr>
+<td><strong>Software Updates</strong></td>
+<td>updaterd — verified, deferred, recoverable</td>
+</tr>
+<tr>
+<td><strong>Security</strong></td>
+<td>Immutability, signed updates, local-first design</td>
+</tr>
+<tr>
+<td><strong>Editions and Platforms</strong></td>
+<td>One OS, four form factors, two architectures</td>
+</tr>
+<tr>
+<td><strong>For More Information</strong></td>
+<td>Where the deep documentation lives</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="introduction">Introduction</h2>
+<p>diamOS is a desktop operating system designed to behave like an appliance, not a platform you administer. Every layer of the system — from the way drivers are written, to the way the desktop finds your files, to the way updates land while you sleep — is engineered as one product rather than assembled from independent parts.</p>
+<p>Bloom runs a modern 64-bit kernel and ships the full Ubuntu software ecosystem for compatibility, so the applications people already rely on run unmodified. What makes it diamOS is everything layered above that foundation: a hybrid-kernel driver stack called <strong>System X</strong>, a launchd-inspired service layer called <strong>SystemStarter</strong> with eleven self-tuning daemons, a per-user file index called <strong>diamFS</strong>, a macOS-style application layer, and an update system, <strong>updaterd</strong>, designed so that a bad update is boring rather than bricking.</p>
+<p>This document walks the whole stack — from firmware to the apps on the dock — the way the system is actually built.</p>
+<hr>
+<h2 id="system-startup">System Startup</h2>
+<h3 id="boot">Boot</h3>
+<p>When a diam Systems™ machine powers on, control passes from firmware to a branded GRUB boot loader, then to Plymouth, which carries the diamOS boot animation through to the login screen. Branding runs continuously from firmware to desktop — the machine never shows another operating system's identity.</p>
+<h3 id="the-system-layout">The system layout</h3>
+<p>diamOS organises the filesystem the way a user thinks about it, not the way a package manager does:</p>
+<pre><code>/                           (root)
+├── System/                 (immutable core — OS files only)
+│   └── Library/
+│       ├── StartupItems/   (SystemStarter service plists)
+│       └── Frameworks/     (system frameworks)
+├── Library/                (system-wide shared resources)
+│   ├── Preferences/
+│   ├── Caches/
+│   └── Logs/
+├── Applications/           (every installed app, browsable)
+├── etc/  usr/  var/        (platform plumbing, hidden from the UI)
+</code></pre>
+<p><strong>/System is immutable.</strong> At install time the core is locked with <code>chattr -R +i</code> — no process, not even one running as root, can modify it outside the update tooling that unlocks and relocks it around changes. This is the same trust model as macOS System Integrity Protection: the OS itself is off-limits.</p>
+<p><strong>/Applications is shared space.</strong> Every visible installed app appears here as a browsable entry, world-writable so anyone can organise it (see <em>Applications</em>).</p>
+<p><strong>The root view is curated.</strong> Traditional system directories (<code>/etc</code>, <code>/usr</code>, <code>/var</code>, <code>/boot</code>) are hidden from the file manager via a <code>/.hidden</code> overlay — the single source of truth for what the root listing shows. The file manager imposes no filtering of its own, so what you see at <code>/</code> is exactly what the OS intends: <code>Applications</code>, <code>System</code>, <code>Library</code>, <code>Users</code>, and nothing else.</p>
+<h3 id="updates-apply-before-the-session-starts">Updates apply before the session starts</h3>
+<p>One part of startup is special: if an update is staged, <code>com.diamos.updaterd-apply.service</code> runs before the display manager — the new files land while nothing is using them, then the machine continues into the new version. The user experience is that the update simply happened. (See <em>Software Updates</em>.)</p>
+<hr>
+<h2 id="process-management">Process Management</h2>
+<p>diamOS replaces the traditional web of init scripts, cron jobs and per-daemon conventions with <strong>SystemStarter</strong> — a service manager inspired by macOS launchd — plus a layer of daemons that continuously tune the machine the way a person with <code>top</code> open never could.</p>
+<h3 id="systemstarter">SystemStarter</h3>
+<p>SystemStarter manages every diamOS daemon from declarative XML plists in <code>/System/Library/StartupItems</code>. Services declare <code>Requires</code> and <code>After</code> keys for ordering, and <code>KeepAlive</code> for supervision. systemd retains early boot and platform services; SystemStarter sits above it, product-side.</p>
+<ul>
+<li><strong>Watchdog with exponential backoff</strong> — a crashed service restarts automatically, with increasing delays so a crash loop can't thrash the machine</li>
+<li><strong>Written in Era</strong> — SystemStarter and a growing set of daemons are implemented in diamOS's own language (see <em>The Era Programming Language</em>), compiling to small native binaries with no interpreter in the loop</li>
+<li><strong>D-Bus API</strong> — <code>List</code>, <code>Status</code>, <code>Start</code>, <code>Stop</code>, <code>Restart</code> on <code>com.diamos.SystemStarter</code>; the <code>SystemStarter</code> CLI renders the same table</li>
+<li><strong>Independent fallback</strong> — every daemon also carries a plain systemd unit, so it runs even if SystemStarter itself is down</li>
+</ul>
+<h3 id="scheduling-diamos-sched">Scheduling — diamos-sched</h3>
+<p>diamOS keeps the desktop responsive by adjusting process priorities continuously rather than letting the user feel contention:</p>
+<ul>
+<li><strong>Foreground boost</strong> — the focused window's process gets elevated priority</li>
+<li><strong>Auto-nicing</strong> — background CPU hogs are deprioritised after sustained load</li>
+<li><strong>I/O throttling</strong> — heavy writers get <code>ionice</code>d so disk activity can't stall the UI</li>
+<li><strong>OOM guard</strong> — runaway processes are reaped before the kernel freezes</li>
+<li><strong>Realtime audio</strong> — audio pipelines get scheduling priority, so no dropouts under load</li>
+<li><strong>Memory relief</strong> — caches are dropped and swap is managed ahead of critical pressure</li>
+</ul>
+<h3 id="app-suspension-diamos-ghost">App suspension — diamos-ghost</h3>
+<p>Apps you're not using shouldn't burn CPU. diamos-ghost watches window focus and usage: an app unfocused for 15 seconds and running under 0.5% CPU is frozen with <code>SIGSTOP</code>, and thawed instantly with <code>SIGCONT</code> when you return to it. Frozen apps consume zero CPU and zero power. An immunity list protects music players, downloads, and system processes — an app is only ever frozen when freezing is invisible to the user.</p>
+<h3 id="memory-compression-diamos-mem">Memory compression — diamos-mem</h3>
+<p>When memory fills, diamOS compresses it rather than swapping to disk. zram and zswap are configured with <code>zstd</code> (falling back to <code>lz4</code>), with VM tuning — swappiness, watermarks, compaction — adjusted to prefer compression over eviction. The result is that an 8 GB machine behaves like it has substantially more RAM, and swap thrashing effectively disappears. Compressed, active, inactive and wired figures are published on D-Bus at <code>com.diamos.Mem</code>.</p>
+<h3 id="instant-wake-diamos-sleep">Instant wake — diamos-sleep</h3>
+<p>diamOS prefers <code>s2idle</code> (suspend-to-idle) so a laptop wakes in under half a second, switching to deep sleep automatically when the battery drops below 15%. On wake, display, network, audio, Bluetooth and USB are restored in parallel on a thread pool. Closing the lid and opening it behaves like it does on a phone — instant, and without the beachball.</p>
+<h3 id="thermal-intelligence-diamos-thermal">Thermal intelligence — diamos-thermal</h3>
+<p>Fans stay quiet until they're needed. diamos-thermal reads <code>/sys/class/thermal</code> and drives PWM fans through <code>/sys/class/hwmon</code> with proactive curves — the CPU is ramped <em>before</em> thermal limits rather than after — with Quiet, Balanced and Performance profiles switchable over D-Bus at <code>com.diamos.Thermal</code> (and from Settings). RAPL/TDP limits are applied per-profile.</p>
+<h3 id="prediction-diamos-reflex-and-diamos-prefetch">Prediction — diamos-reflex and diamos-prefetch</h3>
+<p>Two daemons learn how the machine is used and pre-warm what you'll want next:</p>
+<ul>
+<li><strong>diamos-reflex</strong> builds a Markov model of app-switching patterns plus time-of-day habits. When it predicts an app, it pre-resolves its DNS, warms its config directories into the page cache, and pre-forks a shell if a terminal is coming. All learning is local — patterns live in <code>/Library/Caches/diamos/reflex/</code>; nothing leaves the machine.</li>
+<li><strong>diamos-prefetch</strong> maps which files each app actually reads at launch (up to 200 files per app, 8 apps, 512 MB cap) and prefetches the predicted set at session start with <code>posix_fadvise</code>. Frequently used apps open near-instantly because their code is already in RAM.</li>
+</ul>
+<h3 id="filesystem-compression-diamos-compress">Filesystem compression — diamos-compress</h3>
+<p>Files untouched for 30+ days are transparently compressed with <code>zstd</code> in the background — only while the machine is idle — tracked in a SQLite database, and decompressed on access. Disk space is reclaimed without the user doing or noticing anything.</p>
+<h3 id="gpu-tuning-reaper-graphics">GPU tuning — reaper-graphics</h3>
+<p>The GPU is detected at boot and tuned for its vendor and model: Mesa environment, compositor settings (triple-buffering, threaded GL), a persistent shader cache under <code>/var/cache/reaper-shaders</code>, and frame-timing monitoring that adjusts on jank. Animations stay smooth because the compositor is configured for the silicon it actually runs on.</p>
+<hr>
+<h2 id="driverkit-drivers-in-user-space">DriverKit — Drivers in User Space</h2>
+<p>System X is diamOS's answer to a question desktop operating systems never answered well: <em>why must drivers live in kernel space?</em> It lets third parties write real drivers — filesystems, network devices, block devices, input devices — as ordinary user-space programs, with an object-oriented C++ framework called DriverKit playing the role I/O Kit plays on macOS.</p>
+<h3 id="the-portal">The Portal</h3>
+<p><code>portal.ko</code> exposes <code>/dev/portal</code> — a bidirectional IPC bridge between kernel and user space built for driver-class latency:</p>
+<ul>
+<li><strong>Zero-copy shared memory</strong> — mmap'd ring buffers; no syscall per message</li>
+<li><strong>Multi-server</strong> — up to 16 concurrent user-space servers</li>
+<li><strong>Capability routing</strong> — the kernel dispatches each message to the server registered for its capability domain</li>
+<li><strong>Three priority levels</strong> — Normal, High, Urgent, with a dedicated urgent ring</li>
+<li><strong>Broadcast and sync/async delivery</strong> — poll, blocking-with-timeout, or one-to-many</li>
+</ul>
+<h3 id="kernel-shims">Kernel shims</h3>
+<p>Thin kernel modules convert subsystem events into Portal messages, so a user-space server <em>is</em> the driver:</p>
+<div class="prose__table-wrap"><table>
+<thead>
+<tr>
+<th>Shim</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>portal_vfs</code></td>
+<td>User-space filesystems via the <code>portalfs</code> mount type</td>
+</tr>
+<tr>
+<td><code>portal_net</code></td>
+<td>Virtual NICs backed by user-space servers</td>
+</tr>
+<tr>
+<td><code>portal_blk</code></td>
+<td>Virtual block devices</td>
+</tr>
+<tr>
+<td><code>portal_input</code></td>
+<td>Virtual HID devices</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="the-driverkit-framework">The DriverKit framework</h3>
+<p>A C++ framework over libportal provides <code>DKService</code> lifecycle, <code>DKWorkLoop</code> event dispatch, a <code>DKDictionary</code>/<code>DKObject</code> data model, and a <code>DKDRIVER_REGISTER</code> entry-point macro. A working filesystem driver is about 150 lines of C++; the tutorials go from hello-world to an encrypted block device in three steps.</p>
+<hr>
+<h2 id="applications">Applications</h2>
+<h3 id="applications-where-apps-live">/Applications — where apps live</h3>
+<p>On diamOS, every app lives in one place. <code>/Applications</code> is a real directory at the filesystem root containing every visible installed application — native packages, Flatpaks, elementary apps, diamOS apps — presented as browsable, double-clickable bundles in Files, exactly like macOS.</p>
+<p>Each app is a <strong>bundle directory</strong>:</p>
+<pre><code>/Applications/Calculator.app/
+├── Info.json      {&quot;bundle_id&quot;, &quot;display_name&quot;, &quot;category&quot;, &quot;exec&quot;, &quot;source&quot;}
+└── icon.svg       (or icon.png)
+</code></pre>
+<p>Files shows each bundle as a single application entry — its icon and name in the ordinary file grid — not as a folder of text files. Double-clicking launches it.</p>
+<h3 id="keeping-it-in-sync-diam-appsync">Keeping it in sync — diam-appsync</h3>
+<p>A small service maintains the mirror continuously. It enumerates the same application set the launcher menu uses — <code>Gio.AppInfo.get_all()</code> filtered by <code>should_show()</code> with Flatpak exports included — resolves each app's icon through the icon theme, and writes or refreshes its bundle. A manifest at <code>/Applications/.appsync</code> records what the sync manages: stale mirrors are removed, while anything a user places in the folder is left alone. The sync runs at boot and re-runs automatically whenever an app directory changes.</p>
+<h3 id="launching-diamapp">Launching — diamapp</h3>
+<p>One launch path serves Files, the applications menu, and Lexi: <code>diamapp launch &lt;bundle&gt;</code> reads the bundle's <code>Info.json</code> and launches through <code>GDesktopAppInfo</code>, so full desktop-entry semantics — <code>Exec</code> field codes, <code>Terminal</code>, startup notification — apply to every bundle.</p>
+<h3 id="folders-macos-style">Folders, macOS-style</h3>
+<p>A subdirectory of <code>/Applications</code> is a folder — in Files and in the apps menu. Each subfolder appears in the launcher as an expandable group, and its apps leave the flat grid entirely. Technical and utility apps — htop, IBus and Mozc configuration, GParted, ImageMagick, TeXInfo, the OS installer, and similar — are automatically demoted into <code>/Applications/Utilities</code>, so the everyday grid stays clean while everything remains searchable.</p>
+<p>Users can create their own folders and drag apps between them; the sync records and respects those arrangements. And because <code>/Applications</code> is world-writable shared space, reorganising is safe by construction — bundles are views onto the real, root-owned app registrations, so nothing a user does in <code>/Applications</code> can uninstall or damage an app.</p>
+<h3 id="the-apps-menu">The apps menu</h3>
+<p>The wingpanel launcher gains the folder groups above and deduplicates bundles against real app registrations by <code>bundle_id</code>, so no app ever appears twice. <code>diamos-webapps</code> additionally provides installable web apps (pywebview/WebKitGTK) that land in the same view.</p>
+<h3 id="installing-software-app-installer">Installing software — App Installer</h3>
+<p>When a user downloads a <code>.deb</code> — Chrome, Discord, a vendor tool — and double-clicks it, <strong>App Installer</strong> opens. It is a small GTK4/Granite dialog, not a package manager: the app's real icon extracted from the package payload, its name and developer, and a clear trust warning — <em>&quot;This app isn't from the AppCenter. Only install it if you trust the developer.&quot;</em> — in the spirit of Gatekeeper's informed-consent model.</p>
+<p>Pressing <strong>Install</strong> runs the install through PackageKit with a progress bar fed by real transaction phases — dependency resolution, verification, authentication (via <code>pantheon-agent-polkit</code>), install — and finishes on a confirmation page. Cancelling mid-install unwinds cleanly. App Installer is the default handler for every <code>.deb</code> MIME type, so the download-to-installed path is: double-click, read, trust, done — no terminal involved.</p>
+<h3 id="messages">Messages</h3>
+<p>A native Messages app (GTK4/Granite) is planned: a pluggable backend interface with a local SQLite store, designed so multiple message transports can sit behind one conversation UI. It is deferred past the Bloom release while the desktop suite takes priority.</p>
+<hr>
+<h2 id="the-era-programming-language">The Era Programming Language</h2>
+<p>diamOS ships its own programming language: <strong>Era</strong>. Era looks like a modern managed language — message-send syntax, automatic memory management, first-class lists and strings — but compiles to plain C and then to a native machine-code binary. There is no VM, no runtime dependency beyond libc, and no interpreter sitting between your code and the CPU.</p>
+<p>The compiler, <code>erac</code>, is deliberately small: a lexer, a parser, a type checker, and a transpiler that emits C, backed by a compact runtime (<code>Backstage</code>) providing strings, lists, file and process helpers, JSON navigation, and a precise garbage collector. Because the output is ordinary C, Era programs link against the same system libraries as everything else — GTK, D-Bus, POSIX — through explicit <code>c { }</code> escape hatches when the language doesn't reach far enough.</p>
+<p>Era is already the implementation language for diamOS's own daemons. SystemStarter, diamos-prefetch and diamos-sleep are written in Era and compile to small native binaries — no Python interpreter in the service layer. The toolchain itself lives under <code>/System/Library/Era</code> inside the immutable core, with <code>erac</code> linked onto the PATH, and <strong>diamOS Code</strong> — the included IDE — can scaffold, build and run Era projects from its new-project templates.</p>
+<p>The language is young and evolving alongside the OS: features are added to <code>erac</code> as real components need them, which is exactly how a platform language should be grown — by porting real software to it.</p>
+<hr>
+<h2 id="search">Search</h2>
+<h3 id="diamfs-the-file-index">diamFS — the file index</h3>
+<p>diamOS keeps a per-user index of the filesystem so that searching never scans. <code>diamfsd</code> maintains a SQLite database at <code>~/.local/share/diamfs/diamfs.db</code>, kept current in real time through inotify watches. A dedicated API thread answers queries while indexing continues, so search stays instant even during the first scan.</p>
+<p>Clients talk to the daemon over a compact binary protocol on <code>/tmp/diamfs-&lt;uid&gt;.sock</code> — by name, by type category (audio, video, photo, document, code), by metadata. <code>libdiamfs-client.so</code> is the public client library with headers in <code>/usr/include/diamfs/</code>; <code>diamfs-query</code> and <code>diamfs-ctl</code> are the command-line tools. The daemon runs as an unprivileged systemd user service — one index per user, hardened so a client disconnecting mid-response can't take it down.</p>
+<h3 id="files">Files</h3>
+<p>Files integrates the index directly: the headerbar search queries diamFS rather than walking the filesystem, and saved queries become <strong>smart folders</strong> in the sidebar — browsable virtual directories served over <code>diamfs://</code> URIs, so a search result set behaves like an ordinary folder you can open, sort, and reopen later.</p>
+<h3 id="lexi-one-search-for-everything">Lexi — one search for everything</h3>
+<p>Lexi is the system-wide launcher: a wingpanel indicator, opened with a keystroke, returning categorised results in a Spotlight-style popover. Apps, files (served from the diamFS index over the same socket protocol, with a transparent fallback when the daemon isn't running), inline calculation, weather, flight status by IATA code, currency conversion, unit conversion, Wikipedia knowledge cards — a recognised entity gets its article summary and image alongside the regular results — media cards for films, TV and music with infobox facts and related works (sequels, series siblings) pulled from Wikidata, stock quotes, date math, percent maths, biography facts read from article infoboxes, dev tools, and web search. One field, everything answerable.</p>
+<hr>
+<h2 id="the-desktop">The Desktop</h2>
+<h3 id="files-2">Files</h3>
+<p>Files is the elementary file manager extended for diamOS — diamFS search and smart folders, <code>.app</code> bundle presentation, <code>/Applications</code> as a first-class location in the sidebar, and the <code>.deb</code> → App Installer handoff. The root directory shows the curated system layout via <code>/.hidden</code> with no artificial filtering of its own.</p>
+<h3 id="dashboard">Dashboard</h3>
+<p>Dashboard is a fullscreen widget layer in the spirit of macOS's widget experience: an undecorated overlay that slides a canvas in from the right edge over a translucent backdrop and closes on Esc or a click away. Built on GTK4 and Granite 7, it ships Clock, Calendar, Calculator and Sticky Notes widgets as rounded cards on a persistent board, reached from a wingpanel indicator.</p>
+<h3 id="window-tinting">Window tinting</h3>
+<p>Settings → Appearance extends the accent system to the whole window. A row of <strong>Titlebar Colour</strong> swatches — Default, Bubblegum, Mint, Lavender, Peach, Sky, Slate, Graphite — recolours every headerbar; the <strong>Tint Window Backgrounds</strong> switch washes the same colour through all window backgrounds, in both light and dark.</p>
+<p>The mechanism is layered so no upstream package is ever modified. At build time, tinted variants of the elementary stylesheet are compiled for every swatch, scheme and GTK version. At runtime, the settings daemon composes the chosen tint with the user's accent into a shadow theme under <code>~/.local/share/themes/</code> — keeping the <em>stock</em> theme name so Flatpak apps keep resolving — writes a marker-guarded CSS override for the titlebar itself with a properly dimmed unfocused state, and performs a sub-second theme flip so the change applies live. Choosing <em>Mint</em> retints every window on the desktop as it happens.</p>
+<h3 id="first-boot-and-onboarding">First boot and onboarding</h3>
+<p><code>initial-setup</code> handles account creation, language and network before the first login; <code>onboarding</code> follows with a short welcome tour greeting the user to the system. No cloud account is required, offered, or implied.</p>
+<hr>
+<h2 id="spaces">Spaces</h2>
+<p>diamOS ships <strong>Spaces</strong> — named focus contexts that sit one level above virtual desktops. A Space is a complete environment: its own wallpaper, its own set of virtual desktops, its own collection of applications. Where most operating systems offer workspaces that differ only in window placement, a diamOS Space changes the <em>context</em> of the machine.</p>
+<p>A user might keep a <strong>Home</strong> space with the default wallpaper and everything available, a <strong>Study</strong> space that opens Documents and notes on entry while blocking social apps and websites, and a <strong>Wind down</strong> space with a dimmed evening wallpaper and entertainment apps ready. Spaces are created, renamed, and deleted directly in the multitasking overview — the same gesture surface that manages desktops — and managed in detail from Settings → Spaces, which offers templates (Blank, Study, Wind down) so a new context is seconds away.</p>
+<p>Spaces are enforced, not cosmetic:</p>
+<ul>
+<li><strong>Workspace ownership</strong> — every virtual desktop belongs to exactly one Space, tracked through compositor window properties, so switching Spaces switches the entire desktop layout.</li>
+<li><strong>Wallpaper</strong> — each Space carries a light and dark wallpaper applied on entry through the desktop's background settings.</li>
+<li><strong>Auto-launch</strong> — a Space can open a chosen set of applications when entered.</li>
+<li><strong>App blocking</strong> — blocked applications are filtered out of every launcher surface diamOS controls: the dock, the applications menu, and Lexi refuse to start them while their Space is active.</li>
+<li><strong>Website blocking</strong> — <code>spaces-web</code>, a companion Firefox extension shipped on the image, receives per-Space blocklists over native messaging and enforces them with <code>declarativeNetRequest</code>. Blocked navigations land on a styled page naming the Space; subresources are hard-blocked.</li>
+</ul>
+<p>The architecture follows the System X pattern: <code>spacesd</code>, a session daemon speaking <code>com.diamos.Spaces</code> over D-Bus, owns the state (<code>~/.local/share/diamos/spaces/spaces.json</code>) and emits <code>SpaceChanged</code>/<code>SpaceUpdated</code> signals. The vendored compositor (Gala) maps desktops to Spaces and routes activation through the daemon; the dock and launchers query it before spawning anything. Because the compositor is ours, Spaces is a platform feature — not an app that merely asks nicely.</p>
+<hr>
+<h2 id="software-updates-updaterd">Software Updates — updaterd</h2>
+<p>diamOS updates the way ChromeOS does: <strong>never overwrite a running system.</strong></p>
+<h3 id="the-flow">The flow</h3>
+<pre><code>systemd timer ──→ check manifest ──→ download bundle + signature
+                              ──→ verify SHA-256 + GPG
+                              ──→ mark pending
+
+next boot ──→ updaterd-apply (before the display manager)
+        ──→ back up every file the overlay will overwrite
+        ──→ deploy the overlay
+        ──→ success: version bump, pending cleared
+        ──→ failure: state recorded, backup retained
+</code></pre>
+<p>Updates download silently in the background, then apply pre-session at the next boot — the machine simply comes up newer. A manual &quot;install now&quot; path runs the same logic immediately.</p>
+<h3 id="the-bundle">The bundle</h3>
+<p>An update is deliberately simple — a ZIP anyone can build in one command:</p>
+<pre><code>update-2.0.1.zip
+├── overlay/             ← deployed file-for-file over /
+├── update.sh            ← hooks → deploy → daemon-reload
+└── description.txt      ← release notes
+</code></pre>
+<p>Bundles are served from a static CDN — no update server infrastructure. The manifest carries version, <code>min_required_version</code>, release date, release notes, checksum, size, and signature URL.</p>
+<h3 id="safety-properties">Safety properties</h3>
+<div class="prose__table-wrap"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Mechanism</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Integrity</strong></td>
+<td>SHA-256 verified before staging</td>
+</tr>
+<tr>
+<td><strong>Authenticity</strong></td>
+<td>Detached ed25519 GPG signature against a keyring baked into the image — verification fails closed</td>
+</tr>
+<tr>
+<td><strong>Ordering</strong></td>
+<td><code>min_required_version</code> gates updates that need an intermediate release</td>
+</tr>
+<tr>
+<td><strong>Recoverability</strong></td>
+<td>File-level backup of every overwritten file; <code>updaterd rollback</code> restores it; Btrfs installs get a subvolume snapshot as well</td>
+</tr>
+<tr>
+<td><strong>Privilege separation</strong></td>
+<td>Check and download run unprivileged; only apply needs root</td>
+</tr>
+</tbody>
+</table></div>
+<p>Release notes surface in Settings → System, where users can also check for updates, watch progress, and roll back. Full format reference: <code>docs/public/updates/format.md</code>.</p>
+<hr>
+<h2 id="security">Security</h2>
+<p><strong>Immutable core.</strong> <code>/System</code> is locked with <code>chattr -R +i</code> at install; update tooling unlocks and relocks around changes. OS files cannot be modified by any running process, including root.</p>
+<p><strong>Signed updates.</strong> Every bundle carries a detached ed25519 signature verified against a keyring baked into the image; the private key never leaves the release machine. A bad signature means the bundle is deleted, not applied — a compromised CDN cannot push malicious updates.</p>
+<p><strong>Informed installation.</strong> App Installer presents the developer and a trust warning before any third-party package installs, and authentication goes through polkit rather than ambient root.</p>
+<p><strong>Safe suspension.</strong> diamos-ghost never freezes audio, networking, display, or active operations — an app is suspended only when suspension is invisible.</p>
+<p><strong>Local-first.</strong> All learning — app predictions, file index, prefetch maps — stays on the device in <code>/Library/Caches</code> and per-user stores. There are no accounts, no analytics, and nothing to opt out of.</p>
+<hr>
+<h2 id="editions-and-platforms">Editions and Platforms</h2>
+<p>One build pipeline produces four editions — each inherits the base and adjusts package and component sets:</p>
+<div class="prose__table-wrap"><table>
+<thead>
+<tr>
+<th>Edition</th>
+<th>Target</th>
+<th>Highlights</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>desktop</strong></td>
+<td>PCs, laptops</td>
+<td>The full experience: Pantheon, all daemons, Firefox</td>
+</tr>
+<tr>
+<td><strong>tablet</strong></td>
+<td>Tablets, 2-in-1s</td>
+<td>Touch-optimised; drops components that don't suit touch</td>
+</tr>
+<tr>
+<td><strong>server</strong></td>
+<td>Headless systems</td>
+<td>Subiquity installer, diamOS Console web admin, <code>diamos-role</code> server roles, SMB/NFS + Docker + System X out of the box</td>
+</tr>
+<tr>
+<td><strong>iot</strong></td>
+<td>Embedded devices</td>
+<td>Minimal footprint, mosquitto MQTT</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>diamOS Server 2027</strong> is a product in its own right, not a trimmed
+desktop: it builds from the Ubuntu live-server layered image, merges
+the two payload layers into the diamOS rootfs (leaving the installer
+layers stock), and ships a branded Subiquity that installs the system
+straight to bare-metal SSDs. The daemon set carries over minus
+sleep/suspend management; SSH is on and UFW is locked to SSH-only
+inbound before first boot.</p>
+<p>It is built to stand against Windows Server class products:</p>
+<ul>
+<li><strong>diamOS Console</strong> — a browser admin surface (<code>diamdash</code>) on port
+9090 over self-signed TLS generated at first boot: live system
+gauges, processes, systemd services, storage, network, local user
+administration, journal, containers, updater status, a full web
+terminal over WebSocket, and reboot/shutdown. Authentication is real
+PAM against local accounts — Server Manager in a browser, without an
+RDP client.</li>
+<li><strong>diamos-role</strong> — the &quot;Add Roles and Features&quot; answer. Declarative
+role definitions apply package bundles, enable services, and open
+firewall rules in one command or one Console click: <code>file-server</code>
+(SMB + NFS), <code>directory-controller</code> (Samba AD DC — diamOS can <em>be</em>
+the Windows domain controller), <code>hypervisor</code> (KVM/libvirt), <code>lemp</code>,
+<code>database</code>, <code>mail</code>, <code>dns</code>, <code>dhcp</code>, <code>monitoring</code>, <code>backup-node</code>,
+<code>ha</code> (keepalived + haproxy), <code>vpn-gateway</code>, <code>pki</code>, <code>dev</code>, and
+<code>print-server</code>.</li>
+<li><strong>Windows interop</strong> — sssd, realmd, adcli and krb5 ship on the
+image, so a diamOS Server joins an existing Active Directory domain
+out of the box; the directory-controller role provisions a new one.</li>
+<li><strong>Server payload</strong> — Samba/Winbind and NFS serving preinstalled,
+WireGuard, certbot with the nginx plugin (Let's Encrypt out of the
+box), restic, prometheus-node-exporter, ZFS tooling, SMART and
+sensor monitoring, chrony, fwupd firmware updates, and the aide +
+lynis audit pair — alongside Docker Engine and Compose.</li>
+<li><strong>System X on headless</strong> — the portal kernel layer and DriverKit
+framework are delivered through DKMS: module source registers at
+image build and compiles against whichever kernel the installer
+selects (GA or HWE), rebuilding on every future kernel update.</li>
+<li><strong>Operations</strong> — <code>diambackup</code> schedules encrypted restic snapshots;
+updaterd provides GPG-verified updates with rollback; a dynamic
+MOTD shows health, pending updates, and the Console URL on every
+login; a first-boot wizard offers hostname and role selection; and
+unattended security updates plus needrestart close the loop.</li>
+</ul>
+<p>Both <strong>amd64 and arm64</strong> are first-class — the same pipeline produces <code>diamos-bloom-2.0-&lt;arch&gt;.iso</code> for each. diamOS is designed for diam Systems hardware, and it runs on the PCs people already own — free for personal and non-commercial use, with flat commercial licensing for the server edition.</p>
+<hr>
+<h2 id="for-more-information">For More Information</h2>
+<ul>
+<li><strong>System X / Portal</strong> — <code>docs/public/portal/</code>: wire protocol, capabilities, priorities, the <code>portal.h</code> and libportal API references</li>
+<li><strong>Kernel shims</strong> — <code>docs/public/shims/</code>: vfs, net, blk, input</li>
+<li><strong>DriverKit</strong> — <code>docs/public/driverkit/</code> plus <code>docs/public/tutorials/</code> (hello-world → filesystem → encrypted block device)</li>
+<li><strong>Update bundles</strong> — <code>docs/public/updates/format.md</code>: <code>updates.json</code> schema, layout, signatures</li>
+<li><strong>diamOS Server</strong> — <code>docs/public/server/</code>: Console administrator guide + role catalog</li>
+<li><strong>diamFS</strong> — <code>docs/internal/architecture/diamfs.md</code></li>
+<li><strong>Spaces</strong> — <code>docs/internal/architecture/spaces.md</code>: daemon API, enforcement model, phasing</li>
+<li><strong>The applications layer</strong> — <code>docs/internal/architecture/applications.md</code></li>
+<li><strong>Architecture internals</strong> — <code>docs/internal/architecture/</code>: overview, security model</li>
+</ul>
+<hr>
+<p><strong>diamOS Bloom — Core Technologies Overview</strong>
+Document version 2.2 · December 2026 · diam Systems</p>
+
+</article>
+<nav class="docs-pager" aria-label="Pagination">
+<a href="../updates/format.html"><span class="docs-pager__dir">Previous</span><span class="docs-pager__title">Update Bundle Format</span></a>
+<a class="docs-pager__next" href="../legal/TERMS_AND_CONDITIONS.html"><span class="docs-pager__dir">Next</span><span class="docs-pager__title">diamOS™ Terms and Conditions</span></a>
+</nav>
+</main>
+<aside class="docs-toc"><span class="docs-toc__label">On this page</span><ul><li><a class="" href="#contents">Contents</a></li><li><a class="" href="#introduction">Introduction</a></li><li><a class="" href="#system-startup">System Startup</a></li><li><a class="toc-h3" href="#boot">Boot</a></li><li><a class="toc-h3" href="#the-system-layout">The system layout</a></li><li><a class="toc-h3" href="#updates-apply-before-the-session-starts">Updates apply before the session starts</a></li><li><a class="" href="#process-management">Process Management</a></li><li><a class="toc-h3" href="#systemstarter">SystemStarter</a></li><li><a class="toc-h3" href="#scheduling-diamos-sched">Scheduling — diamos-sched</a></li><li><a class="toc-h3" href="#app-suspension-diamos-ghost">App suspension — diamos-ghost</a></li><li><a class="toc-h3" href="#memory-compression-diamos-mem">Memory compression — diamos-mem</a></li><li><a class="toc-h3" href="#instant-wake-diamos-sleep">Instant wake — diamos-sleep</a></li><li><a class="toc-h3" href="#thermal-intelligence-diamos-thermal">Thermal intelligence — diamos-thermal</a></li><li><a class="toc-h3" href="#prediction-diamos-reflex-and-diamos-prefetch">Prediction — diamos-reflex and diamos-prefetch</a></li><li><a class="toc-h3" href="#filesystem-compression-diamos-compress">Filesystem compression — diamos-compress</a></li><li><a class="toc-h3" href="#gpu-tuning-reaper-graphics">GPU tuning — reaper-graphics</a></li><li><a class="" href="#driverkit-drivers-in-user-space">DriverKit — Drivers in User Space</a></li><li><a class="toc-h3" href="#the-portal">The Portal</a></li><li><a class="toc-h3" href="#kernel-shims">Kernel shims</a></li><li><a class="toc-h3" href="#the-driverkit-framework">The DriverKit framework</a></li><li><a class="" href="#applications">Applications</a></li><li><a class="toc-h3" href="#applications-where-apps-live">/Applications — where apps live</a></li><li><a class="toc-h3" href="#keeping-it-in-sync-diam-appsync">Keeping it in sync — diam-appsync</a></li><li><a class="toc-h3" href="#launching-diamapp">Launching — diamapp</a></li><li><a class="toc-h3" href="#folders-macos-style">Folders, macOS-style</a></li><li><a class="toc-h3" href="#the-apps-menu">The apps menu</a></li><li><a class="toc-h3" href="#installing-software-app-installer">Installing software — App Installer</a></li><li><a class="toc-h3" href="#messages">Messages</a></li><li><a class="" href="#the-era-programming-language">The Era Programming Language</a></li><li><a class="" href="#search">Search</a></li><li><a class="toc-h3" href="#diamfs-the-file-index">diamFS — the file index</a></li><li><a class="toc-h3" href="#files">Files</a></li><li><a class="toc-h3" href="#lexi-one-search-for-everything">Lexi — one search for everything</a></li><li><a class="" href="#the-desktop">The Desktop</a></li><li><a class="toc-h3" href="#files-2">Files</a></li><li><a class="toc-h3" href="#dashboard">Dashboard</a></li><li><a class="toc-h3" href="#window-tinting">Window tinting</a></li><li><a class="toc-h3" href="#first-boot-and-onboarding">First boot and onboarding</a></li><li><a class="" href="#spaces">Spaces</a></li><li><a class="" href="#software-updates-updaterd">Software Updates — updaterd</a></li><li><a class="toc-h3" href="#the-flow">The flow</a></li><li><a class="toc-h3" href="#the-bundle">The bundle</a></li><li><a class="toc-h3" href="#safety-properties">Safety properties</a></li><li><a class="" href="#security">Security</a></li><li><a class="" href="#editions-and-platforms">Editions and Platforms</a></li><li><a class="" href="#for-more-information">For More Information</a></li></ul></aside>
+</div>
+<footer class="docs-footer">
+    <span>&copy; diam Systems Ltd</span>
+    <span>
+        <a href="https://diamsystems.co.uk">diamsystems.co.uk</a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://diamsystems.co.uk/legal/terms">Terms</a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://diamsystems.co.uk/privacy">Privacy</a>
+    </span>
+</footer>
+<script>
+(function() {
+    var root = document.documentElement;
+    var moon = document.getElementById('theme-icon-moon');
+    var sun = document.getElementById('theme-icon-sun');
+    function syncIcon() {
+        var dark = root.getAttribute('data-theme') === 'dark';
+        moon.style.display = dark ? 'none' : '';
+        sun.style.display = dark ? '' : 'none';
+    }
+    syncIcon();
+    document.getElementById('theme-toggle').addEventListener('click', function() {
+        var dark = root.getAttribute('data-theme') === 'dark';
+        if (dark) {
+            root.removeAttribute('data-theme');
+            localStorage.removeItem('diam_dark_mode');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff');
+        } else {
+            root.setAttribute('data-theme', 'dark');
+            localStorage.setItem('diam_dark_mode', '1');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#111111');
+        }
+        syncIcon();
+    });
+
+    var toggle = document.getElementById('nav-toggle');
+    var nav = document.getElementById('docs-nav');
+    var backdrop = document.getElementById('nav-backdrop');
+    if (toggle && nav) {
+        function setNav(open) {
+            nav.classList.toggle('is-open', open);
+            backdrop.classList.toggle('is-open', open);
+            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        toggle.addEventListener('click', function() { setNav(!nav.classList.contains('is-open')); });
+        backdrop.addEventListener('click', function() { setNav(false); });
+    }
+
+    var search = document.getElementById('docs-search');
+    var results = document.getElementById('docs-search-results');
+    if (search && results && window.DOCS_PAGES) {
+        var pages = window.DOCS_PAGES;
+        var activeIndex = -1;
+
+        function hideResults() {
+            results.hidden = true;
+            results.innerHTML = '';
+            activeIndex = -1;
+            search.setAttribute('aria-expanded', 'false');
+        }
+
+        function renderResults(query) {
+            var q = query.trim().toLowerCase();
+            if (!q) { hideResults(); return; }
+            var matches = pages.filter(function(p) {
+                return p.t.toLowerCase().indexOf(q) !== -1 ||
+                       p.s.toLowerCase().indexOf(q) !== -1;
+            }).slice(0, 8);
+            if (!matches.length) {
+                results.innerHTML = '<div class="docs-home__result-empty">No pages found</div>';
+            } else {
+                results.innerHTML = matches.map(function(p, i) {
+                    return '<a class="docs-home__result" href="' + p.u + '" data-i="' + i + '">' +
+                        '<span class="docs-home__result-title"></span>' +
+                        '<span class="docs-home__result-section"></span></a>';
+                }).join('');
+                var links = results.querySelectorAll('.docs-home__result');
+                links.forEach(function(a, i) {
+                    var p = matches[i];
+                    a.querySelector('.docs-home__result-title').textContent = p.t;
+                    a.querySelector('.docs-home__result-section').textContent = p.s;
+                });
+            }
+            results.hidden = false;
+            search.setAttribute('aria-expanded', 'true');
+            activeIndex = -1;
+        }
+
+        search.addEventListener('input', function() { renderResults(search.value); });
+        search.addEventListener('keydown', function(e) {
+            var links = results.querySelectorAll('.docs-home__result');
+            if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                if (!links.length) return;
+                activeIndex = e.key === 'ArrowDown'
+                    ? (activeIndex + 1) % links.length
+                    : (activeIndex - 1 + links.length) % links.length;
+                links.forEach(function(a, i) { a.classList.toggle('is-active', i === activeIndex); });
+            } else if (e.key === 'Enter' && activeIndex >= 0 && links[activeIndex]) {
+                window.location.href = links[activeIndex].getAttribute('href');
+            } else if (e.key === 'Escape') {
+                hideResults();
+            }
+        });
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.docs-home__search')) hideResults();
+        });
+    }
+})();
+</script>
+</body>
+</html>

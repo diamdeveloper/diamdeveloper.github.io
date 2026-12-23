@@ -4,11 +4,12 @@
 Renders every Markdown file under static/public/ into HTML using
 markdown-it-py, wraps it in the site template (docs.css), generates
 the sidebar navigation and index page, and copies static assets
-(fonts, images, legal documents) into site/.
+(fonts, images, legal documents) into docs/ — the folder GitHub Pages
+serves when the repo's Pages source is set to "/docs".
 
 Usage:
-    python3 build.py          # build into ./site
-    python3 build.py --clean  # wipe ./site first
+    python3 build.py          # build into ./docs
+    python3 build.py --clean  # wipe ./docs first
 """
 
 from __future__ import annotations
@@ -23,7 +24,7 @@ from markdown_it import MarkdownIt
 
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "static" / "public"
-OUT = ROOT / "site"
+OUT = ROOT / "docs"  # GitHub Pages can serve the /docs folder
 MAIN_STATIC = ROOT.parent / "static"
 
 SITE_DOMAIN = "https://developer.diamsystems.co.uk"
@@ -674,6 +675,9 @@ def main() -> int:
     shutil.copy2(ROOT / "docs.css", assets / "docs.css")
 
     copy_static_assets()
+
+    # GitHub Pages custom domain
+    (OUT / "CNAME").write_text("developer.diamsystems.co.uk\n", encoding="utf-8")
 
     print(f"Built {len(pages)} documentation pages into {OUT}")
     return 0
