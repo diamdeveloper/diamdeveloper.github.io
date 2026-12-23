@@ -1,0 +1,9 @@
+# Generated static site output (run build.py to regenerate)
+site/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# OS files
+.DS_Store
